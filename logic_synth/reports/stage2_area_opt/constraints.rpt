@@ -1,0 +1,16 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+        -max_delay
+        -max_capacitance
+        -max_fanout
+        -max_transition
+Design : bds_bb_6ch_pad_top
+Version: R-2020.09
+Date   : Sun Nov 15 13:38:06 2026
+****************************************
+
+This design has no violated constraints.
+
+1

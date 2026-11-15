@@ -58,13 +58,27 @@ module tb_six_signal;
       checked[c]++;
     end
   end
+  integer power_cycles;
   initial begin
+    if ($test$plusargs("VCD")) begin
+      $dumpfile("activity/run.vcd");
+      $dumpvars(0, dut);
+    end
+    if ($test$plusargs("GLS")) begin
+      $sdf_annotate("output/core_bds_bb_6ch_hold/core_tt.sdf", dut, , "logs/sdf_annotate.log", "MAXIMUM");
+    end
     $readmemh("sim/prn_reference.hex",chips);
     for(int c=0;c<6;c++) begin checked[c]=0;polarity[c]=-1;end
     repeat(4) @(negedge clk);rst_n=1;
     for(int c=0;c<6;c++) begin
       @(negedge clk);cfg_valid=1;cfg_channel=3'(c);cfg_prn=6'(c+6);
       @(negedge clk);cfg_valid=0;
+    end
+    if (!$value$plusargs("POWER_CYCLES=%d", power_cycles)) power_cycles = 0;
+    if (power_cycles > 0) begin
+      wait (n >= power_cycles);
+      $display("POWER_WINDOW cycles=%0d time_ns=%0f", power_cycles, $realtime);
+      $finish;
     end
     wait(n>=16368000);
     @(negedge clk);

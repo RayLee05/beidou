@@ -1,0 +1,889 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 20
+Design : bds_bb_6ch_pad_top
+Version: R-2020.09
+Date   : Sun Nov 15 13:38:03 2026
+****************************************
+
+Operating Conditions: ssg0p81v125c   Library: tcbn28hpcplusbwp40p140ssg0p81v125c
+Wire Load Model Mode: segmented
+
+  Startpoint: u_core/g_ch[5].u_channel/u_nh/synced_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: nav_valid[5]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.437456   1.437456
+  u_core/g_ch[5].u_channel/u_nh/synced_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.437456 r
+  u_core/g_ch[5].u_channel/u_nh/synced_reg/Q (DFCNQD1BWP40P140)
+                                                      0.091295   1.528751 r
+  u_core/g_ch[5].u_channel/u_nh/synced (nh_bit_sync)  0.000000   1.528751 r
+  u_core/g_ch[5].u_channel/U827/ZN (INR2D1BWP40P140)  0.153854   1.682605 r
+  u_core/g_ch[5].u_channel/U828/Z (AN2D0BWP40P140)    0.184574   1.867178 r
+  u_core/g_ch[5].u_channel/nav_valid (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.867178 r
+  u_core/nav_valid[5] (bds_bb_6ch_core)               0.000000   1.867178 r
+  g_output_pad[5].u_pad/PAD (PDDW04SDGZ_H_G)          1.884178   3.751356 r
+  nav_valid[5] (out)                                  0.000000   3.751356 r
+  data arrival time                                              3.751356
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.751356
+  --------------------------------------------------------------------------
+  slack (MET)                                                    51.843460
+
+
+  Startpoint: u_core/g_ch[4].u_channel/u_nh/synced_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: nav_valid[4]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.437456   1.437456
+  u_core/g_ch[4].u_channel/u_nh/synced_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.437456 r
+  u_core/g_ch[4].u_channel/u_nh/synced_reg/Q (DFCNQD1BWP40P140)
+                                                      0.091295   1.528751 r
+  u_core/g_ch[4].u_channel/u_nh/synced (nh_bit_sync)  0.000000   1.528751 r
+  u_core/g_ch[4].u_channel/U827/ZN (INR2D1BWP40P140)  0.153854   1.682605 r
+  u_core/g_ch[4].u_channel/U828/Z (AN2D0BWP40P140)    0.184574   1.867178 r
+  u_core/g_ch[4].u_channel/nav_valid (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.867178 r
+  u_core/nav_valid[4] (bds_bb_6ch_core)               0.000000   1.867178 r
+  g_output_pad[4].u_pad/PAD (PDDW04SDGZ_H_G)          1.884178   3.751356 r
+  nav_valid[4] (out)                                  0.000000   3.751356 r
+  data arrival time                                              3.751356
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.751356
+  --------------------------------------------------------------------------
+  slack (MET)                                                    51.843460
+
+
+  Startpoint: u_core/g_ch[2].u_channel/u_nh/synced_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: nav_valid[2]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.437456   1.437456
+  u_core/g_ch[2].u_channel/u_nh/synced_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.437456 r
+  u_core/g_ch[2].u_channel/u_nh/synced_reg/Q (DFCNQD1BWP40P140)
+                                                      0.091295   1.528751 r
+  u_core/g_ch[2].u_channel/u_nh/synced (nh_bit_sync)  0.000000   1.528751 r
+  u_core/g_ch[2].u_channel/U827/ZN (INR2D1BWP40P140)  0.153854   1.682605 r
+  u_core/g_ch[2].u_channel/U828/Z (AN2D0BWP40P140)    0.184574   1.867178 r
+  u_core/g_ch[2].u_channel/nav_valid (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.867178 r
+  u_core/nav_valid[2] (bds_bb_6ch_core)               0.000000   1.867178 r
+  g_output_pad[2].u_pad/PAD (PDDW04SDGZ_H_G)          1.884178   3.751356 r
+  nav_valid[2] (out)                                  0.000000   3.751356 r
+  data arrival time                                              3.751356
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.751356
+  --------------------------------------------------------------------------
+  slack (MET)                                                    51.843460
+
+
+  Startpoint: u_core/g_ch[1].u_channel/u_nh/synced_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: nav_valid[1]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.437456   1.437456
+  u_core/g_ch[1].u_channel/u_nh/synced_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.437456 r
+  u_core/g_ch[1].u_channel/u_nh/synced_reg/Q (DFCNQD1BWP40P140)
+                                                      0.091295   1.528751 r
+  u_core/g_ch[1].u_channel/u_nh/synced (nh_bit_sync)  0.000000   1.528751 r
+  u_core/g_ch[1].u_channel/U827/ZN (INR2D1BWP40P140)  0.153854   1.682605 r
+  u_core/g_ch[1].u_channel/U828/Z (AN2D0BWP40P140)    0.184574   1.867178 r
+  u_core/g_ch[1].u_channel/nav_valid (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.867178 r
+  u_core/nav_valid[1] (bds_bb_6ch_core)               0.000000   1.867178 r
+  g_output_pad[1].u_pad/PAD (PDDW04SDGZ_H_G)          1.884178   3.751356 r
+  nav_valid[1] (out)                                  0.000000   3.751356 r
+  data arrival time                                              3.751356
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.751356
+  --------------------------------------------------------------------------
+  slack (MET)                                                    51.843460
+
+
+  Startpoint: u_core/g_ch[0].u_channel/u_nh/synced_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: nav_valid[0]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.437456   1.437456
+  u_core/g_ch[0].u_channel/u_nh/synced_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.437456 r
+  u_core/g_ch[0].u_channel/u_nh/synced_reg/Q (DFCNQD1BWP40P140)
+                                                      0.091295   1.528751 r
+  u_core/g_ch[0].u_channel/u_nh/synced (nh_bit_sync)  0.000000   1.528751 r
+  u_core/g_ch[0].u_channel/U827/ZN (INR2D1BWP40P140)  0.153854   1.682605 r
+  u_core/g_ch[0].u_channel/U828/Z (AN2D0BWP40P140)    0.184574   1.867178 r
+  u_core/g_ch[0].u_channel/nav_valid (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.867178 r
+  u_core/nav_valid[0] (bds_bb_6ch_core)               0.000000   1.867178 r
+  g_output_pad[0].u_pad/PAD (PDDW04SDGZ_H_G)          1.884178   3.751356 r
+  nav_valid[0] (out)                                  0.000000   3.751356 r
+  data arrival time                                              3.751356
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.751356
+  --------------------------------------------------------------------------
+  slack (MET)                                                    51.843460
+
+
+  Startpoint: u_core/g_ch[3].u_channel/u_nh/synced_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: nav_valid[3]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.370741   1.370741
+  u_core/g_ch[3].u_channel/u_nh/synced_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.370741 r
+  u_core/g_ch[3].u_channel/u_nh/synced_reg/Q (DFCNQD1BWP40P140)
+                                                      0.091295   1.462036 r
+  u_core/g_ch[3].u_channel/u_nh/synced (nh_bit_sync)  0.000000   1.462036 r
+  u_core/g_ch[3].u_channel/U827/ZN (INR2D1BWP40P140)  0.153854   1.615890 r
+  u_core/g_ch[3].u_channel/U828/Z (AN2D0BWP40P140)    0.184574   1.800464 r
+  u_core/g_ch[3].u_channel/nav_valid (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.800464 r
+  u_core/nav_valid[3] (bds_bb_6ch_core)               0.000000   1.800464 r
+  g_output_pad[3].u_pad/PAD (PDDW04SDGZ_H_G)          1.884178   3.684641 r
+  nav_valid[3] (out)                                  0.000000   3.684641 r
+  data arrival time                                              3.684641
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.684641
+  --------------------------------------------------------------------------
+  slack (MET)                                                    51.910175
+
+
+  Startpoint: u_core/g_ch[5].u_channel/u_nh/synced_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: bit_sync_ok[5]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.437456   1.437456
+  u_core/g_ch[5].u_channel/u_nh/synced_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.437456 r
+  u_core/g_ch[5].u_channel/u_nh/synced_reg/Q (DFCNQD1BWP40P140)
+                                                      0.091295   1.528751 r
+  u_core/g_ch[5].u_channel/u_nh/synced (nh_bit_sync)  0.000000   1.528751 r
+  u_core/g_ch[5].u_channel/U827/ZN (INR2D1BWP40P140)  0.153854   1.682605 r
+  u_core/g_ch[5].u_channel/bit_sync_ok (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.682605 r
+  u_core/bit_sync_ok[5] (bds_bb_6ch_core)             0.000000   1.682605 r
+  g_output_pad[17].u_pad/PAD (PDDW04SDGZ_H_G)         1.883004   3.565609 r
+  bit_sync_ok[5] (out)                                0.000000   3.565609 r
+  data arrival time                                              3.565609
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.565609
+  --------------------------------------------------------------------------
+  slack (MET)                                                    52.029209
+
+
+  Startpoint: u_core/g_ch[4].u_channel/u_nh/synced_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: bit_sync_ok[4]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.437456   1.437456
+  u_core/g_ch[4].u_channel/u_nh/synced_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.437456 r
+  u_core/g_ch[4].u_channel/u_nh/synced_reg/Q (DFCNQD1BWP40P140)
+                                                      0.091295   1.528751 r
+  u_core/g_ch[4].u_channel/u_nh/synced (nh_bit_sync)  0.000000   1.528751 r
+  u_core/g_ch[4].u_channel/U827/ZN (INR2D1BWP40P140)  0.153854   1.682605 r
+  u_core/g_ch[4].u_channel/bit_sync_ok (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.682605 r
+  u_core/bit_sync_ok[4] (bds_bb_6ch_core)             0.000000   1.682605 r
+  g_output_pad[16].u_pad/PAD (PDDW04SDGZ_H_G)         1.883004   3.565609 r
+  bit_sync_ok[4] (out)                                0.000000   3.565609 r
+  data arrival time                                              3.565609
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.565609
+  --------------------------------------------------------------------------
+  slack (MET)                                                    52.029209
+
+
+  Startpoint: u_core/g_ch[2].u_channel/u_nh/synced_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: bit_sync_ok[2]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.437456   1.437456
+  u_core/g_ch[2].u_channel/u_nh/synced_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.437456 r
+  u_core/g_ch[2].u_channel/u_nh/synced_reg/Q (DFCNQD1BWP40P140)
+                                                      0.091295   1.528751 r
+  u_core/g_ch[2].u_channel/u_nh/synced (nh_bit_sync)  0.000000   1.528751 r
+  u_core/g_ch[2].u_channel/U827/ZN (INR2D1BWP40P140)  0.153854   1.682605 r
+  u_core/g_ch[2].u_channel/bit_sync_ok (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.682605 r
+  u_core/bit_sync_ok[2] (bds_bb_6ch_core)             0.000000   1.682605 r
+  g_output_pad[14].u_pad/PAD (PDDW04SDGZ_H_G)         1.883004   3.565609 r
+  bit_sync_ok[2] (out)                                0.000000   3.565609 r
+  data arrival time                                              3.565609
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.565609
+  --------------------------------------------------------------------------
+  slack (MET)                                                    52.029209
+
+
+  Startpoint: u_core/g_ch[1].u_channel/u_nh/synced_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: bit_sync_ok[1]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.437456   1.437456
+  u_core/g_ch[1].u_channel/u_nh/synced_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.437456 r
+  u_core/g_ch[1].u_channel/u_nh/synced_reg/Q (DFCNQD1BWP40P140)
+                                                      0.091295   1.528751 r
+  u_core/g_ch[1].u_channel/u_nh/synced (nh_bit_sync)  0.000000   1.528751 r
+  u_core/g_ch[1].u_channel/U827/ZN (INR2D1BWP40P140)  0.153854   1.682605 r
+  u_core/g_ch[1].u_channel/bit_sync_ok (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.682605 r
+  u_core/bit_sync_ok[1] (bds_bb_6ch_core)             0.000000   1.682605 r
+  g_output_pad[13].u_pad/PAD (PDDW04SDGZ_H_G)         1.883004   3.565609 r
+  bit_sync_ok[1] (out)                                0.000000   3.565609 r
+  data arrival time                                              3.565609
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.565609
+  --------------------------------------------------------------------------
+  slack (MET)                                                    52.029209
+
+
+  Startpoint: u_core/g_ch[0].u_channel/u_nh/synced_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: bit_sync_ok[0]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.437456   1.437456
+  u_core/g_ch[0].u_channel/u_nh/synced_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.437456 r
+  u_core/g_ch[0].u_channel/u_nh/synced_reg/Q (DFCNQD1BWP40P140)
+                                                      0.091295   1.528751 r
+  u_core/g_ch[0].u_channel/u_nh/synced (nh_bit_sync)  0.000000   1.528751 r
+  u_core/g_ch[0].u_channel/U827/ZN (INR2D1BWP40P140)  0.153854   1.682605 r
+  u_core/g_ch[0].u_channel/bit_sync_ok (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.682605 r
+  u_core/bit_sync_ok[0] (bds_bb_6ch_core)             0.000000   1.682605 r
+  g_output_pad[12].u_pad/PAD (PDDW04SDGZ_H_G)         1.883004   3.565609 r
+  bit_sync_ok[0] (out)                                0.000000   3.565609 r
+  data arrival time                                              3.565609
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.565609
+  --------------------------------------------------------------------------
+  slack (MET)                                                    52.029209
+
+
+  Startpoint: u_core/g_ch[3].u_channel/u_nh/synced_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: bit_sync_ok[3]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.370741   1.370741
+  u_core/g_ch[3].u_channel/u_nh/synced_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.370741 r
+  u_core/g_ch[3].u_channel/u_nh/synced_reg/Q (DFCNQD1BWP40P140)
+                                                      0.091295   1.462036 r
+  u_core/g_ch[3].u_channel/u_nh/synced (nh_bit_sync)  0.000000   1.462036 r
+  u_core/g_ch[3].u_channel/U827/ZN (INR2D1BWP40P140)  0.153854   1.615890 r
+  u_core/g_ch[3].u_channel/bit_sync_ok (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.615890 r
+  u_core/bit_sync_ok[3] (bds_bb_6ch_core)             0.000000   1.615890 r
+  g_output_pad[15].u_pad/PAD (PDDW04SDGZ_H_G)         1.883004   3.498894 r
+  bit_sync_ok[3] (out)                                0.000000   3.498894 r
+  data arrival time                                              3.498894
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.498894
+  --------------------------------------------------------------------------
+  slack (MET)                                                    52.095924
+
+
+  Startpoint: u_core/g_ch[5].u_channel/u_nh/bit_val_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: nav_data[5]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.435811   1.435811
+  u_core/g_ch[5].u_channel/u_nh/bit_val_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.435811 r
+  u_core/g_ch[5].u_channel/u_nh/bit_val_reg/Q (DFCNQD1BWP40P140)
+                                                      0.166180   1.601991 f
+  u_core/g_ch[5].u_channel/u_nh/bit_val (nh_bit_sync) 0.000000   1.601991 f
+  u_core/g_ch[5].u_channel/nav_data (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.601991 f
+  u_core/nav_data[5] (bds_bb_6ch_core)                0.000000   1.601991 f
+  g_output_pad[11].u_pad/PAD (PDDW04SDGZ_H_G)         1.877771   3.479762 f
+  nav_data[5] (out)                                   0.000000   3.479762 f
+  data arrival time                                              3.479762
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.479762
+  --------------------------------------------------------------------------
+  slack (MET)                                                    52.115055
+
+
+  Startpoint: u_core/g_ch[4].u_channel/u_nh/bit_val_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: nav_data[4]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.435811   1.435811
+  u_core/g_ch[4].u_channel/u_nh/bit_val_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.435811 r
+  u_core/g_ch[4].u_channel/u_nh/bit_val_reg/Q (DFCNQD1BWP40P140)
+                                                      0.166180   1.601991 f
+  u_core/g_ch[4].u_channel/u_nh/bit_val (nh_bit_sync) 0.000000   1.601991 f
+  u_core/g_ch[4].u_channel/nav_data (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.601991 f
+  u_core/nav_data[4] (bds_bb_6ch_core)                0.000000   1.601991 f
+  g_output_pad[10].u_pad/PAD (PDDW04SDGZ_H_G)         1.877771   3.479762 f
+  nav_data[4] (out)                                   0.000000   3.479762 f
+  data arrival time                                              3.479762
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.479762
+  --------------------------------------------------------------------------
+  slack (MET)                                                    52.115055
+
+
+  Startpoint: u_core/g_ch[2].u_channel/u_nh/bit_val_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: nav_data[2]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.435811   1.435811
+  u_core/g_ch[2].u_channel/u_nh/bit_val_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.435811 r
+  u_core/g_ch[2].u_channel/u_nh/bit_val_reg/Q (DFCNQD1BWP40P140)
+                                                      0.166180   1.601991 f
+  u_core/g_ch[2].u_channel/u_nh/bit_val (nh_bit_sync) 0.000000   1.601991 f
+  u_core/g_ch[2].u_channel/nav_data (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.601991 f
+  u_core/nav_data[2] (bds_bb_6ch_core)                0.000000   1.601991 f
+  g_output_pad[8].u_pad/PAD (PDDW04SDGZ_H_G)          1.877771   3.479762 f
+  nav_data[2] (out)                                   0.000000   3.479762 f
+  data arrival time                                              3.479762
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.479762
+  --------------------------------------------------------------------------
+  slack (MET)                                                    52.115055
+
+
+  Startpoint: u_core/g_ch[1].u_channel/u_nh/bit_val_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: nav_data[1]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.435811   1.435811
+  u_core/g_ch[1].u_channel/u_nh/bit_val_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.435811 r
+  u_core/g_ch[1].u_channel/u_nh/bit_val_reg/Q (DFCNQD1BWP40P140)
+                                                      0.166180   1.601991 f
+  u_core/g_ch[1].u_channel/u_nh/bit_val (nh_bit_sync) 0.000000   1.601991 f
+  u_core/g_ch[1].u_channel/nav_data (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.601991 f
+  u_core/nav_data[1] (bds_bb_6ch_core)                0.000000   1.601991 f
+  g_output_pad[7].u_pad/PAD (PDDW04SDGZ_H_G)          1.877771   3.479762 f
+  nav_data[1] (out)                                   0.000000   3.479762 f
+  data arrival time                                              3.479762
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.479762
+  --------------------------------------------------------------------------
+  slack (MET)                                                    52.115055
+
+
+  Startpoint: u_core/g_ch[0].u_channel/u_nh/bit_val_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: nav_data[0]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.435811   1.435811
+  u_core/g_ch[0].u_channel/u_nh/bit_val_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.435811 r
+  u_core/g_ch[0].u_channel/u_nh/bit_val_reg/Q (DFCNQD1BWP40P140)
+                                                      0.166180   1.601991 f
+  u_core/g_ch[0].u_channel/u_nh/bit_val (nh_bit_sync) 0.000000   1.601991 f
+  u_core/g_ch[0].u_channel/nav_data (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.601991 f
+  u_core/nav_data[0] (bds_bb_6ch_core)                0.000000   1.601991 f
+  g_output_pad[6].u_pad/PAD (PDDW04SDGZ_H_G)          1.877771   3.479762 f
+  nav_data[0] (out)                                   0.000000   3.479762 f
+  data arrival time                                              3.479762
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.479762
+  --------------------------------------------------------------------------
+  slack (MET)                                                    52.115055
+
+
+  Startpoint: u_core/g_ch[3].u_channel/u_nh/bit_val_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: nav_data[3]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  nh_bit_sync        ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.369096   1.369096
+  u_core/g_ch[3].u_channel/u_nh/bit_val_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.369096 r
+  u_core/g_ch[3].u_channel/u_nh/bit_val_reg/Q (DFCNQD1BWP40P140)
+                                                      0.166180   1.535276 f
+  u_core/g_ch[3].u_channel/u_nh/bit_val (nh_bit_sync) 0.000000   1.535276 f
+  u_core/g_ch[3].u_channel/nav_data (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.535276 f
+  u_core/nav_data[3] (bds_bb_6ch_core)                0.000000   1.535276 f
+  g_output_pad[9].u_pad/PAD (PDDW04SDGZ_H_G)          1.877771   3.413047 f
+  nav_data[3] (out)                                   0.000000   3.413047 f
+  data arrival time                                              3.413047
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.413047
+  --------------------------------------------------------------------------
+  slack (MET)                                                    52.181770
+
+
+  Startpoint: u_core/g_ch[1].u_channel/capture_ok_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: capture_ok[1]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.103555   1.103555
+  u_core/g_ch[1].u_channel/capture_ok_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.103555 r
+  u_core/g_ch[1].u_channel/capture_ok_reg/Q (DFCNQD1BWP40P140)
+                                                      0.169660   1.273215 f
+  u_core/g_ch[1].u_channel/capture_ok (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.273215 f
+  u_core/capture_ok[1] (bds_bb_6ch_core)              0.000000   1.273215 f
+  g_output_pad[19].u_pad/PAD (PDDW04SDGZ_H_G)         1.877682   3.150897 f
+  capture_ok[1] (out)                                 0.000000   3.150897 f
+  data arrival time                                              3.150897
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.150897
+  --------------------------------------------------------------------------
+  slack (MET)                                                    52.443920
+
+
+  Startpoint: u_core/g_ch[0].u_channel/capture_ok_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: capture_ok[0]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ssg0p81v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.103555   1.103555
+  u_core/g_ch[0].u_channel/capture_ok_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   1.103555 r
+  u_core/g_ch[0].u_channel/capture_ok_reg/Q (DFCNQD1BWP40P140)
+                                                      0.169660   1.273215 f
+  u_core/g_ch[0].u_channel/capture_ok (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   1.273215 f
+  u_core/capture_ok[0] (bds_bb_6ch_core)              0.000000   1.273215 f
+  g_output_pad[18].u_pad/PAD (PDDW04SDGZ_H_G)         1.877682   3.150897 f
+  capture_ok[0] (out)                                 0.000000   3.150897 f
+  data arrival time                                              3.150897
+
+  clock clk (rise edge)                               61.094818  61.094818
+  clock network delay (propagated)                    0.000000   61.094818
+  clock uncertainty                                   -0.500000  60.594818
+  output external delay                               -5.000000  55.594818
+  data required time                                             55.594818
+  --------------------------------------------------------------------------
+  data required time                                             55.594818
+  data arrival time                                              -3.150897
+  --------------------------------------------------------------------------
+  slack (MET)                                                    52.443920
+
+
+1

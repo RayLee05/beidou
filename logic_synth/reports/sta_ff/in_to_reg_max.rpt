@@ -1,0 +1,867 @@
+ 
+****************************************
+Report : timing
+        -path full_clock_expanded
+        -delay max
+        -max_paths 5
+Design : bds_bb_6ch_pad_top
+Version: R-2020.09
+Date   : Sun Nov 15 14:27:57 2026
+****************************************
+
+Operating Conditions: ffg0p99vm40c   Library: tcbn28hpcplusbwp40p140ffg0p99vm40c
+Wire Load Model Mode: segmented
+
+  Startpoint: cfg_channel[2]
+              (input port clocked by clk)
+  Endpoint: u_core/g_ch_3__u_channel/u_track/code_inc_reg_16_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  track_loop         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.000000   0.000000
+  input external delay                                5.000000   5.000000 r
+  cfg_channel[2] (in)                                 0.000000   5.000000 r
+  g_input_pad_81__u_pad/PAD (PDDW04SDGZ_H_G)          0.000000   5.000000 r
+  g_input_pad_81__u_pad/C (PDDW04SDGZ_H_G)            0.382244   5.382244 r
+  u_core/cfg_channel[2] (bds_bb_6ch_core)             0.000000   5.382244 r
+  u_core/U30/ZN (INR2D1BWP40P140)                     0.007146   5.389390 f
+  u_core/U31/ZN (ND2D1BWP40P140)                      0.008845   5.398234 r
+  u_core/U32/ZN (NR2D1BWP40P140)                      0.008475   5.406710 f
+  u_core/g_ch_3__u_channel/cfg_write (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   5.406710 f
+  u_core/g_ch_3__u_channel/U251/ZN (INVD1BWP40P140)   0.015463   5.422173 r
+  u_core/g_ch_3__u_channel/U259/ZN (INVD1BWP40P140)   0.018911   5.441084 f
+  u_core/g_ch_3__u_channel/U256/ZN (NR3D0P7BWP40P140) 0.017482   5.458566 r
+  u_core/g_ch_3__u_channel/U284/ZN (ND4D1BWP40P140)   0.064426   5.522992 f
+  u_core/g_ch_3__u_channel/U285/ZN (INVD1BWP40P140)   0.035010   5.558002 r
+  u_core/g_ch_3__u_channel/U286/ZN (INVD1BWP40P140)   0.034842   5.592844 f
+  u_core/g_ch_3__u_channel/U254/ZN (NR2D1BWP40P140)   0.065346   5.658190 r
+  u_core/g_ch_3__u_channel/u_track/init_doppler[31] (tracking_channel)
+                                                      0.000000   5.658190 r
+  u_core/g_ch_3__u_channel/u_track/U37/ZN (INVD1BWP40P140)
+                                                      0.046575   5.704765 f
+  u_core/g_ch_3__u_channel/u_track/U98/ZN (INVD1BWP40P140)
+                                                      0.034278   5.739043 r
+  u_core/g_ch_3__u_channel/u_track/U213/ZN (AOI31D0BWP40P140)
+                                                      0.027965   5.767008 f
+  u_core/g_ch_3__u_channel/u_track/U220/ZN (NR2D1BWP40P140)
+                                                      0.044172   5.811180 r
+  u_core/g_ch_3__u_channel/u_track/U430/ZN (ND2D1BWP40P140)
+                                                      0.026566   5.837746 f
+  u_core/g_ch_3__u_channel/u_track/U431/ZN (INVD1BWP40P140)
+                                                      0.028280   5.866026 r
+  u_core/g_ch_3__u_channel/u_track/U576/ZN (MAOI222D0BWP40P140)
+                                                      0.023872   5.889899 f
+  u_core/g_ch_3__u_channel/u_track/U577/ZN (OAI21D1BWP40P140)
+                                                      0.016199   5.906097 r
+  u_core/g_ch_3__u_channel/u_track/U579/ZN (AOI222D0BWP40P140)
+                                                      0.022938   5.929035 f
+  u_core/g_ch_3__u_channel/u_track/U580/ZN (MAOI222D0BWP40P140)
+                                                      0.028345   5.957380 r
+  u_core/g_ch_3__u_channel/u_track/U581/ZN (MAOI222D0BWP40P140)
+                                                      0.026326   5.983706 f
+  u_core/g_ch_3__u_channel/u_track/U584/ZN (MAOI222D0BWP40P140)
+                                                      0.026924   6.010631 r
+  u_core/g_ch_3__u_channel/u_track/U592/ZN (MAOI222D0BWP40P140)
+                                                      0.025688   6.036318 f
+  u_core/g_ch_3__u_channel/u_track/U598/ZN (MAOI222D0BWP40P140)
+                                                      0.027336   6.063654 r
+  u_core/g_ch_3__u_channel/u_track/U605/ZN (MAOI222D0BWP40P140)
+                                                      0.026023   6.089677 f
+  u_core/g_ch_3__u_channel/u_track/U608/ZN (MAOI222D0BWP40P140)
+                                                      0.025571   6.115249 r
+  u_core/g_ch_3__u_channel/u_track/U609/ZN (INVD1BWP40P140)
+                                                      0.007748   6.122996 f
+  u_core/g_ch_3__u_channel/u_track/U610/ZN (MAOI222D0BWP40P140)
+                                                      0.019486   6.142483 r
+  u_core/g_ch_3__u_channel/u_track/U611/ZN (INVD1BWP40P140)
+                                                      0.007639   6.150122 f
+  u_core/g_ch_3__u_channel/u_track/U612/ZN (MAOI222D0BWP40P140)
+                                                      0.019429   6.169551 r
+  u_core/g_ch_3__u_channel/u_track/U613/ZN (INVD1BWP40P140)
+                                                      0.008985   6.178536 f
+  u_core/g_ch_3__u_channel/u_track/U616/ZN (MAOI222D0BWP40P140)
+                                                      0.030473   6.209009 r
+  u_core/g_ch_3__u_channel/u_track/intadd_15_U2/CO (FA1D1BWP40P140)
+                                                      0.034112   6.243121 r
+  u_core/g_ch_3__u_channel/u_track/U543/ZN (MAOI222D0BWP40P140)
+                                                      0.030787   6.273909 f
+  u_core/g_ch_3__u_channel/u_track/intadd_14_U4/CO (FA1D1BWP40P140)
+                                                      0.038669   6.312578 f
+  u_core/g_ch_3__u_channel/u_track/intadd_14_U3/CO (FA1D1BWP40P140)
+                                                      0.026340   6.338917 f
+  u_core/g_ch_3__u_channel/u_track/intadd_14_U2/CO (FA1D1BWP40P140)
+                                                      0.027722   6.366640 f
+  u_core/g_ch_3__u_channel/u_track/U424/ZN (MAOI222D0BWP40P140)
+                                                      0.024129   6.390769 r
+  u_core/g_ch_3__u_channel/u_track/U425/ZN (INR2D1BWP40P140)
+                                                      0.009553   6.400322 f
+  u_core/g_ch_3__u_channel/u_track/U427/ZN (IAO21D1BWP40P140)
+                                                      0.023299   6.423621 f
+  u_core/g_ch_3__u_channel/u_track/intadd_19_U2/CO (FA1D1BWP40P140)
+                                                      0.031429   6.455050 f
+  u_core/g_ch_3__u_channel/u_track/U404/ZN (NR2D1BWP40P140)
+                                                      0.012035   6.467085 r
+  u_core/g_ch_3__u_channel/u_track/U405/ZN (AOI21D1BWP40P140)
+                                                      0.013789   6.480874 f
+  u_core/g_ch_3__u_channel/u_track/intadd_16_U3/CO (FA1D1BWP40P140)
+                                                      0.032300   6.513174 f
+  u_core/g_ch_3__u_channel/u_track/intadd_16_U2/CO (FA1D1BWP40P140)
+                                                      0.027369   6.540544 f
+  u_core/g_ch_3__u_channel/u_track/U392/ZN (NR2D1BWP40P140)
+                                                      0.012035   6.552578 r
+  u_core/g_ch_3__u_channel/u_track/U393/ZN (AOI21D1BWP40P140)
+                                                      0.013789   6.566368 f
+  u_core/g_ch_3__u_channel/u_track/intadd_18_U2/CO (FA1D1BWP40P140)
+                                                      0.033745   6.600112 f
+  u_core/g_ch_3__u_channel/u_track/U376/ZN (MAOI222D0BWP40P140)
+                                                      0.024923   6.625036 r
+  u_core/g_ch_3__u_channel/u_track/U379/ZN (IND2D1BWP40P140)
+                                                      0.014579   6.639615 f
+  u_core/g_ch_3__u_channel/u_track/U380/ZN (OAI21D1BWP40P140)
+                                                      0.014917   6.654532 r
+  u_core/g_ch_3__u_channel/u_track/intadd_17_U2/CO (FA1D1BWP40P140)
+                                                      0.025493   6.680025 r
+  u_core/g_ch_3__u_channel/u_track/U367/Z (XOR2UD1BWP40P140)
+                                                      0.019888   6.699913 r
+  u_core/g_ch_3__u_channel/u_track/U29/ZN (MAOI22D1BWP40P140)
+                                                      0.020966   6.720879 r
+  u_core/g_ch_3__u_channel/u_track/U369/ZN (IOA21D1BWP40P140)
+                                                      0.020078   6.740957 r
+  u_core/g_ch_3__u_channel/u_track/HOLD_CH_249874/Z (DEL250MD1BWP40P140)
+                                                      0.252588   6.993545 r
+  u_core/g_ch_3__u_channel/u_track/HOLD_CH_249873/Z (DEL250MD1BWP40P140)
+                                                      0.252109   7.245654 r
+  u_core/g_ch_3__u_channel/u_track/HOLD_CH_249872/Z (DEL250MD1BWP40P140)
+                                                      0.252108   7.497762 r
+  u_core/g_ch_3__u_channel/u_track/HOLD_CH_249871/Z (DEL250MD1BWP40P140)
+                                                      0.252108   7.749870 r
+  u_core/g_ch_3__u_channel/u_track/HOLD_CH_249870/Z (DEL250MD1BWP40P140)
+                                                      0.252028   8.001899 r
+  u_core/g_ch_3__u_channel/u_track/code_inc_reg_16_/D (DFCNQD1BWP40P140)
+                                                      0.000000   8.001899 r
+  data arrival time                                              8.001899
+
+  clock clk (rise edge)                               61.094799  61.094799
+  clk (in)                                            0.000000   61.094799 r
+  g_input_pad_86__u_pad/PAD (PDDW04SDGZ_H_G)          0.000000   61.094799 r
+  g_input_pad_86__u_pad/C (PDDW04SDGZ_H_G)            0.382805   61.477604 r
+  u_core/clk (bds_bb_6ch_core)                        0.000000   61.477604 r
+  u_core/g_ch_3__u_channel/clk (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   61.477604 r
+  u_core/g_ch_3__u_channel/u_track/clk (tracking_channel)
+                                                      0.000000   61.477604 r
+  u_core/g_ch_3__u_channel/u_track/U34/ZN (INVD1BWP40P140)
+                                                      0.018326   61.495930 f
+  u_core/g_ch_3__u_channel/u_track/U46/ZN (INVD1BWP40P140)
+                                                      0.027420   61.523350 r
+  u_core/g_ch_3__u_channel/u_track/code_inc_reg_16_/CP (DFCNQD1BWP40P140)
+                                                      0.000000   61.523350 r
+  clock uncertainty                                   -0.500000  61.023350
+  u_core/g_ch_3__u_channel/u_track/code_inc_reg_16_/CP (DFCNQD1BWP40P140)
+                                                      0.000000   61.023350 r
+  library setup time                                  -0.011667  61.011684
+  data required time                                             61.011684
+  --------------------------------------------------------------------------
+  data required time                                             61.011684
+  data arrival time                                              -8.001899
+  --------------------------------------------------------------------------
+  slack (MET)                                                    53.009785
+
+
+  Startpoint: cfg_channel[2]
+              (input port clocked by clk)
+  Endpoint: u_core/g_ch_3__u_channel/u_track/code_inc_reg_15_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  track_loop         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.000000   0.000000
+  input external delay                                5.000000   5.000000 r
+  cfg_channel[2] (in)                                 0.000000   5.000000 r
+  g_input_pad_81__u_pad/PAD (PDDW04SDGZ_H_G)          0.000000   5.000000 r
+  g_input_pad_81__u_pad/C (PDDW04SDGZ_H_G)            0.382244   5.382244 r
+  u_core/cfg_channel[2] (bds_bb_6ch_core)             0.000000   5.382244 r
+  u_core/U30/ZN (INR2D1BWP40P140)                     0.007146   5.389390 f
+  u_core/U31/ZN (ND2D1BWP40P140)                      0.008845   5.398234 r
+  u_core/U32/ZN (NR2D1BWP40P140)                      0.008475   5.406710 f
+  u_core/g_ch_3__u_channel/cfg_write (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   5.406710 f
+  u_core/g_ch_3__u_channel/U251/ZN (INVD1BWP40P140)   0.015463   5.422173 r
+  u_core/g_ch_3__u_channel/U259/ZN (INVD1BWP40P140)   0.018911   5.441084 f
+  u_core/g_ch_3__u_channel/U256/ZN (NR3D0P7BWP40P140) 0.017482   5.458566 r
+  u_core/g_ch_3__u_channel/U284/ZN (ND4D1BWP40P140)   0.064426   5.522992 f
+  u_core/g_ch_3__u_channel/U285/ZN (INVD1BWP40P140)   0.035010   5.558002 r
+  u_core/g_ch_3__u_channel/U286/ZN (INVD1BWP40P140)   0.034842   5.592844 f
+  u_core/g_ch_3__u_channel/U254/ZN (NR2D1BWP40P140)   0.065346   5.658190 r
+  u_core/g_ch_3__u_channel/u_track/init_doppler[31] (tracking_channel)
+                                                      0.000000   5.658190 r
+  u_core/g_ch_3__u_channel/u_track/U37/ZN (INVD1BWP40P140)
+                                                      0.046575   5.704765 f
+  u_core/g_ch_3__u_channel/u_track/U98/ZN (INVD1BWP40P140)
+                                                      0.034278   5.739043 r
+  u_core/g_ch_3__u_channel/u_track/U213/ZN (AOI31D0BWP40P140)
+                                                      0.027965   5.767008 f
+  u_core/g_ch_3__u_channel/u_track/U30/ZN (NR2D1BWP40P140)
+                                                      0.041692   5.808700 r
+  u_core/g_ch_3__u_channel/u_track/U450/ZN (ND2D1BWP40P140)
+                                                      0.034945   5.843646 f
+  u_core/g_ch_3__u_channel/u_track/U576/ZN (MAOI222D0BWP40P140)
+                                                      0.028268   5.871913 r
+  u_core/g_ch_3__u_channel/u_track/U577/ZN (OAI21D1BWP40P140)
+                                                      0.016220   5.888133 f
+  u_core/g_ch_3__u_channel/u_track/U579/ZN (AOI222D0BWP40P140)
+                                                      0.035924   5.924057 r
+  u_core/g_ch_3__u_channel/u_track/U580/ZN (MAOI222D0BWP40P140)
+                                                      0.027696   5.951753 f
+  u_core/g_ch_3__u_channel/u_track/U581/ZN (MAOI222D0BWP40P140)
+                                                      0.027820   5.979573 r
+  u_core/g_ch_3__u_channel/u_track/U584/ZN (MAOI222D0BWP40P140)
+                                                      0.026180   6.005753 f
+  u_core/g_ch_3__u_channel/u_track/U592/ZN (MAOI222D0BWP40P140)
+                                                      0.027980   6.033732 r
+  u_core/g_ch_3__u_channel/u_track/U598/ZN (MAOI222D0BWP40P140)
+                                                      0.026501   6.060233 f
+  u_core/g_ch_3__u_channel/u_track/U605/ZN (MAOI222D0BWP40P140)
+                                                      0.028321   6.088554 r
+  u_core/g_ch_3__u_channel/u_track/U608/ZN (MAOI222D0BWP40P140)
+                                                      0.024684   6.113238 f
+  u_core/g_ch_3__u_channel/u_track/U609/ZN (INVD1BWP40P140)
+                                                      0.009599   6.122837 r
+  u_core/g_ch_3__u_channel/u_track/U610/ZN (MAOI222D0BWP40P140)
+                                                      0.019598   6.142435 f
+  u_core/g_ch_3__u_channel/u_track/U611/ZN (INVD1BWP40P140)
+                                                      0.009367   6.151802 r
+  u_core/g_ch_3__u_channel/u_track/U612/ZN (MAOI222D0BWP40P140)
+                                                      0.019536   6.171338 f
+  u_core/g_ch_3__u_channel/u_track/U613/ZN (INVD1BWP40P140)
+                                                      0.010725   6.182063 r
+  u_core/g_ch_3__u_channel/u_track/U616/ZN (MAOI222D0BWP40P140)
+                                                      0.029765   6.211828 f
+  u_core/g_ch_3__u_channel/u_track/intadd_15_U2/CO (FA1D1BWP40P140)
+                                                      0.040492   6.252320 f
+  u_core/g_ch_3__u_channel/u_track/U543/ZN (MAOI222D0BWP40P140)
+                                                      0.031724   6.284044 r
+  u_core/g_ch_3__u_channel/u_track/intadd_14_U4/CO (FA1D1BWP40P140)
+                                                      0.032126   6.316170 r
+  u_core/g_ch_3__u_channel/u_track/intadd_14_U3/CO (FA1D1BWP40P140)
+                                                      0.023905   6.340075 r
+  u_core/g_ch_3__u_channel/u_track/intadd_14_U2/CO (FA1D1BWP40P140)
+                                                      0.025042   6.365117 r
+  u_core/g_ch_3__u_channel/u_track/U424/ZN (MAOI222D0BWP40P140)
+                                                      0.023515   6.388632 f
+  u_core/g_ch_3__u_channel/u_track/U425/ZN (INR2D1BWP40P140)
+                                                      0.013723   6.402355 r
+  u_core/g_ch_3__u_channel/u_track/U427/ZN (IAO21D1BWP40P140)
+                                                      0.023679   6.426034 r
+  u_core/g_ch_3__u_channel/u_track/intadd_19_U2/CO (FA1D1BWP40P140)
+                                                      0.028151   6.454185 r
+  u_core/g_ch_3__u_channel/u_track/U404/ZN (NR2D1BWP40P140)
+                                                      0.008598   6.462783 f
+  u_core/g_ch_3__u_channel/u_track/U405/ZN (AOI21D1BWP40P140)
+                                                      0.018573   6.481356 r
+  u_core/g_ch_3__u_channel/u_track/intadd_16_U3/CO (FA1D1BWP40P140)
+                                                      0.027992   6.509348 r
+  u_core/g_ch_3__u_channel/u_track/intadd_16_U2/CO (FA1D1BWP40P140)
+                                                      0.024767   6.534115 r
+  u_core/g_ch_3__u_channel/u_track/U392/ZN (NR2D1BWP40P140)
+                                                      0.008598   6.542713 f
+  u_core/g_ch_3__u_channel/u_track/U393/ZN (AOI21D1BWP40P140)
+                                                      0.018566   6.561279 r
+  u_core/g_ch_3__u_channel/u_track/intadd_18_U2/CO (FA1D1BWP40P140)
+                                                      0.029188   6.590467 r
+  u_core/g_ch_3__u_channel/u_track/U376/ZN (MAOI222D0BWP40P140)
+                                                      0.024035   6.614502 f
+  u_core/g_ch_3__u_channel/u_track/U377/ZN (INR2D1BWP40P140)
+                                                      0.015377   6.629879 r
+  u_core/g_ch_3__u_channel/u_track/U380/ZN (OAI21D1BWP40P140)
+                                                      0.017985   6.647864 f
+  u_core/g_ch_3__u_channel/u_track/intadd_17_U2/S (FA1D1BWP40P140)
+                                                      0.052848   6.700712 r
+  u_core/g_ch_3__u_channel/u_track/U344/ZN (AOI222D0BWP40P140)
+                                                      0.013908   6.714621 f
+  u_core/g_ch_3__u_channel/u_track/U345/ZN (INVD1BWP40P140)
+                                                      0.010940   6.725560 r
+  u_core/g_ch_3__u_channel/u_track/HOLD_CH_249879/Z (DEL250MD1BWP40P140)
+                                                      0.253165   6.978725 r
+  u_core/g_ch_3__u_channel/u_track/HOLD_CH_249878/Z (DEL250MD1BWP40P140)
+                                                      0.252110   7.230835 r
+  u_core/g_ch_3__u_channel/u_track/HOLD_CH_249877/Z (DEL250MD1BWP40P140)
+                                                      0.252108   7.482943 r
+  u_core/g_ch_3__u_channel/u_track/HOLD_CH_249876/Z (DEL250MD1BWP40P140)
+                                                      0.252108   7.735051 r
+  u_core/g_ch_3__u_channel/u_track/HOLD_CH_249875/Z (DEL250MD1BWP40P140)
+                                                      0.252028   7.987080 r
+  u_core/g_ch_3__u_channel/u_track/code_inc_reg_15_/D (DFCNQD1BWP40P140)
+                                                      0.000000   7.987080 r
+  data arrival time                                              7.987080
+
+  clock clk (rise edge)                               61.094799  61.094799
+  clk (in)                                            0.000000   61.094799 r
+  g_input_pad_86__u_pad/PAD (PDDW04SDGZ_H_G)          0.000000   61.094799 r
+  g_input_pad_86__u_pad/C (PDDW04SDGZ_H_G)            0.382805   61.477604 r
+  u_core/clk (bds_bb_6ch_core)                        0.000000   61.477604 r
+  u_core/g_ch_3__u_channel/clk (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   61.477604 r
+  u_core/g_ch_3__u_channel/u_track/clk (tracking_channel)
+                                                      0.000000   61.477604 r
+  u_core/g_ch_3__u_channel/u_track/U34/ZN (INVD1BWP40P140)
+                                                      0.018326   61.495930 f
+  u_core/g_ch_3__u_channel/u_track/U46/ZN (INVD1BWP40P140)
+                                                      0.027420   61.523350 r
+  u_core/g_ch_3__u_channel/u_track/code_inc_reg_15_/CP (DFCNQD1BWP40P140)
+                                                      0.000000   61.523350 r
+  clock uncertainty                                   -0.500000  61.023350
+  u_core/g_ch_3__u_channel/u_track/code_inc_reg_15_/CP (DFCNQD1BWP40P140)
+                                                      0.000000   61.023350 r
+  library setup time                                  -0.011667  61.011684
+  data required time                                             61.011684
+  --------------------------------------------------------------------------
+  data required time                                             61.011684
+  data arrival time                                              -7.987080
+  --------------------------------------------------------------------------
+  slack (MET)                                                    53.024605
+
+
+  Startpoint: cfg_channel[1]
+              (input port clocked by clk)
+  Endpoint: u_core/g_ch_4__u_channel/u_track/code_inc_reg_16_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  track_loop         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.000000   0.000000
+  input external delay                                5.000000   5.000000 r
+  cfg_channel[1] (in)                                 0.000000   5.000000 r
+  g_input_pad_80__u_pad/PAD (PDDW04SDGZ_H_G)          0.000000   5.000000 r
+  g_input_pad_80__u_pad/C (PDDW04SDGZ_H_G)            0.382298   5.382298 r
+  u_core/cfg_channel[1] (bds_bb_6ch_core)             0.000000   5.382298 r
+  u_core/U29/ZN (INVD1BWP40P140)                      0.008454   5.390752 f
+  u_core/U38/ZN (ND3D1BWP40P140)                      0.010269   5.401021 r
+  u_core/U40/ZN (NR2D1BWP40P140)                      0.008993   5.410013 f
+  u_core/g_ch_4__u_channel/cfg_write (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   5.410013 f
+  u_core/g_ch_4__u_channel/U251/ZN (INVD1BWP40P140)   0.015544   5.425557 r
+  u_core/g_ch_4__u_channel/U259/ZN (INVD1BWP40P140)   0.018916   5.444473 f
+  u_core/g_ch_4__u_channel/U256/ZN (NR3D0P7BWP40P140) 0.017483   5.461956 r
+  u_core/g_ch_4__u_channel/U284/ZN (ND4D1BWP40P140)   0.064426   5.526382 f
+  u_core/g_ch_4__u_channel/U285/ZN (INVD1BWP40P140)   0.035010   5.561392 r
+  u_core/g_ch_4__u_channel/U286/ZN (INVD1BWP40P140)   0.034842   5.596234 f
+  u_core/g_ch_4__u_channel/U254/ZN (NR2D1BWP40P140)   0.065346   5.661581 r
+  u_core/g_ch_4__u_channel/u_track/init_doppler[31] (tracking_channel)
+                                                      0.000000   5.661581 r
+  u_core/g_ch_4__u_channel/u_track/U37/ZN (INVD1BWP40P140)
+                                                      0.046575   5.708156 f
+  u_core/g_ch_4__u_channel/u_track/U98/ZN (INVD1BWP40P140)
+                                                      0.034278   5.742434 r
+  u_core/g_ch_4__u_channel/u_track/U213/ZN (AOI31D0BWP40P140)
+                                                      0.027965   5.770399 f
+  u_core/g_ch_4__u_channel/u_track/U220/ZN (NR2D1BWP40P140)
+                                                      0.044172   5.814570 r
+  u_core/g_ch_4__u_channel/u_track/U430/ZN (ND2D1BWP40P140)
+                                                      0.026566   5.841136 f
+  u_core/g_ch_4__u_channel/u_track/U431/ZN (INVD1BWP40P140)
+                                                      0.028280   5.869417 r
+  u_core/g_ch_4__u_channel/u_track/U576/ZN (MAOI222D0BWP40P140)
+                                                      0.023872   5.893289 f
+  u_core/g_ch_4__u_channel/u_track/U577/ZN (OAI21D1BWP40P140)
+                                                      0.016199   5.909488 r
+  u_core/g_ch_4__u_channel/u_track/U579/ZN (AOI222D0BWP40P140)
+                                                      0.022938   5.932425 f
+  u_core/g_ch_4__u_channel/u_track/U580/ZN (MAOI222D0BWP40P140)
+                                                      0.028345   5.960771 r
+  u_core/g_ch_4__u_channel/u_track/U581/ZN (MAOI222D0BWP40P140)
+                                                      0.026326   5.987097 f
+  u_core/g_ch_4__u_channel/u_track/U584/ZN (MAOI222D0BWP40P140)
+                                                      0.026924   6.014021 r
+  u_core/g_ch_4__u_channel/u_track/U592/ZN (MAOI222D0BWP40P140)
+                                                      0.025688   6.039709 f
+  u_core/g_ch_4__u_channel/u_track/U598/ZN (MAOI222D0BWP40P140)
+                                                      0.027336   6.067044 r
+  u_core/g_ch_4__u_channel/u_track/U605/ZN (MAOI222D0BWP40P140)
+                                                      0.026023   6.093068 f
+  u_core/g_ch_4__u_channel/u_track/U608/ZN (MAOI222D0BWP40P140)
+                                                      0.025571   6.118639 r
+  u_core/g_ch_4__u_channel/u_track/U609/ZN (INVD1BWP40P140)
+                                                      0.007748   6.126387 f
+  u_core/g_ch_4__u_channel/u_track/U610/ZN (MAOI222D0BWP40P140)
+                                                      0.019486   6.145873 r
+  u_core/g_ch_4__u_channel/u_track/U611/ZN (INVD1BWP40P140)
+                                                      0.007639   6.153512 f
+  u_core/g_ch_4__u_channel/u_track/U612/ZN (MAOI222D0BWP40P140)
+                                                      0.019429   6.172941 r
+  u_core/g_ch_4__u_channel/u_track/U613/ZN (INVD1BWP40P140)
+                                                      0.008985   6.181926 f
+  u_core/g_ch_4__u_channel/u_track/U616/ZN (MAOI222D0BWP40P140)
+                                                      0.030473   6.212399 r
+  u_core/g_ch_4__u_channel/u_track/intadd_15_U2/CO (FA1D1BWP40P140)
+                                                      0.034112   6.246511 r
+  u_core/g_ch_4__u_channel/u_track/U543/ZN (MAOI222D0BWP40P140)
+                                                      0.030787   6.277299 f
+  u_core/g_ch_4__u_channel/u_track/intadd_14_U4/CO (FA1D1BWP40P140)
+                                                      0.038669   6.315968 f
+  u_core/g_ch_4__u_channel/u_track/intadd_14_U3/CO (FA1D1BWP40P140)
+                                                      0.026340   6.342308 f
+  u_core/g_ch_4__u_channel/u_track/intadd_14_U2/CO (FA1D1BWP40P140)
+                                                      0.027722   6.370030 f
+  u_core/g_ch_4__u_channel/u_track/U424/ZN (MAOI222D0BWP40P140)
+                                                      0.024129   6.394159 r
+  u_core/g_ch_4__u_channel/u_track/U425/ZN (INR2D1BWP40P140)
+                                                      0.009553   6.403713 f
+  u_core/g_ch_4__u_channel/u_track/U427/ZN (IAO21D1BWP40P140)
+                                                      0.023299   6.427011 f
+  u_core/g_ch_4__u_channel/u_track/intadd_19_U2/CO (FA1D1BWP40P140)
+                                                      0.031429   6.458440 f
+  u_core/g_ch_4__u_channel/u_track/U404/ZN (NR2D1BWP40P140)
+                                                      0.012035   6.470475 r
+  u_core/g_ch_4__u_channel/u_track/U405/ZN (AOI21D1BWP40P140)
+                                                      0.013789   6.484264 f
+  u_core/g_ch_4__u_channel/u_track/intadd_16_U3/CO (FA1D1BWP40P140)
+                                                      0.032300   6.516564 f
+  u_core/g_ch_4__u_channel/u_track/intadd_16_U2/CO (FA1D1BWP40P140)
+                                                      0.027369   6.543934 f
+  u_core/g_ch_4__u_channel/u_track/U392/ZN (NR2D1BWP40P140)
+                                                      0.012035   6.555969 r
+  u_core/g_ch_4__u_channel/u_track/U393/ZN (AOI21D1BWP40P140)
+                                                      0.013789   6.569758 f
+  u_core/g_ch_4__u_channel/u_track/intadd_18_U2/CO (FA1D1BWP40P140)
+                                                      0.033745   6.603503 f
+  u_core/g_ch_4__u_channel/u_track/U376/ZN (MAOI222D0BWP40P140)
+                                                      0.024923   6.628426 r
+  u_core/g_ch_4__u_channel/u_track/U379/ZN (IND2D1BWP40P140)
+                                                      0.014579   6.643005 f
+  u_core/g_ch_4__u_channel/u_track/U380/ZN (OAI21D1BWP40P140)
+                                                      0.014917   6.657922 r
+  u_core/g_ch_4__u_channel/u_track/intadd_17_U2/CO (FA1D1BWP40P140)
+                                                      0.025493   6.683415 r
+  u_core/g_ch_4__u_channel/u_track/U367/Z (XOR2UD1BWP40P140)
+                                                      0.019888   6.703303 r
+  u_core/g_ch_4__u_channel/u_track/U29/ZN (MAOI22D1BWP40P140)
+                                                      0.020966   6.724269 r
+  u_core/g_ch_4__u_channel/u_track/U369/ZN (IOA21D1BWP40P140)
+                                                      0.020078   6.744347 r
+  u_core/g_ch_4__u_channel/u_track/HOLD_CH_249874/Z (DEL250MD1BWP40P140)
+                                                      0.252588   6.996935 r
+  u_core/g_ch_4__u_channel/u_track/HOLD_CH_249873/Z (DEL250MD1BWP40P140)
+                                                      0.252109   7.249044 r
+  u_core/g_ch_4__u_channel/u_track/HOLD_CH_249872/Z (DEL250MD1BWP40P140)
+                                                      0.252108   7.501153 r
+  u_core/g_ch_4__u_channel/u_track/HOLD_CH_249871/Z (DEL250MD1BWP40P140)
+                                                      0.252108   7.753261 r
+  u_core/g_ch_4__u_channel/u_track/HOLD_CH_249870/Z (DEL250MD1BWP40P140)
+                                                      0.252028   8.005289 r
+  u_core/g_ch_4__u_channel/u_track/code_inc_reg_16_/D (DFCNQD1BWP40P140)
+                                                      0.000000   8.005289 r
+  data arrival time                                              8.005289
+
+  clock clk (rise edge)                               61.094799  61.094799
+  clk (in)                                            0.000000   61.094799 r
+  g_input_pad_86__u_pad/PAD (PDDW04SDGZ_H_G)          0.000000   61.094799 r
+  g_input_pad_86__u_pad/C (PDDW04SDGZ_H_G)            0.382805   61.477604 r
+  u_core/clk (bds_bb_6ch_core)                        0.000000   61.477604 r
+  u_core/U9/ZN (INVD1BWP40P140)                       0.011536   61.489140 f
+  u_core/U3/ZN (INVD1BWP40P140)                       0.022778   61.511917 r
+  u_core/g_ch_4__u_channel/clk (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   61.511917 r
+  u_core/g_ch_4__u_channel/u_track/clk (tracking_channel)
+                                                      0.000000   61.511917 r
+  u_core/g_ch_4__u_channel/u_track/U34/ZN (INVD1BWP40P140)
+                                                      0.024971   61.536888 f
+  u_core/g_ch_4__u_channel/u_track/U46/ZN (INVD1BWP40P140)
+                                                      0.028263   61.565151 r
+  u_core/g_ch_4__u_channel/u_track/code_inc_reg_16_/CP (DFCNQD1BWP40P140)
+                                                      0.000000   61.565151 r
+  clock uncertainty                                   -0.500000  61.065151
+  u_core/g_ch_4__u_channel/u_track/code_inc_reg_16_/CP (DFCNQD1BWP40P140)
+                                                      0.000000   61.065151 r
+  library setup time                                  -0.011631  61.053520
+  data required time                                             61.053520
+  --------------------------------------------------------------------------
+  data required time                                             61.053520
+  data arrival time                                              -8.005289
+  --------------------------------------------------------------------------
+  slack (MET)                                                    53.048233
+
+
+  Startpoint: cfg_channel[1]
+              (input port clocked by clk)
+  Endpoint: u_core/g_ch_5__u_channel/u_track/code_inc_reg_16_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  track_loop         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.000000   0.000000
+  input external delay                                5.000000   5.000000 r
+  cfg_channel[1] (in)                                 0.000000   5.000000 r
+  g_input_pad_80__u_pad/PAD (PDDW04SDGZ_H_G)          0.000000   5.000000 r
+  g_input_pad_80__u_pad/C (PDDW04SDGZ_H_G)            0.382298   5.382298 r
+  u_core/cfg_channel[1] (bds_bb_6ch_core)             0.000000   5.382298 r
+  u_core/U29/ZN (INVD1BWP40P140)                      0.008454   5.390752 f
+  u_core/U38/ZN (ND3D1BWP40P140)                      0.010269   5.401021 r
+  u_core/U39/ZN (NR2D1BWP40P140)                      0.008993   5.410013 f
+  u_core/g_ch_5__u_channel/cfg_write (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   5.410013 f
+  u_core/g_ch_5__u_channel/U251/ZN (INVD1BWP40P140)   0.015544   5.425557 r
+  u_core/g_ch_5__u_channel/U259/ZN (INVD1BWP40P140)   0.018916   5.444473 f
+  u_core/g_ch_5__u_channel/U256/ZN (NR3D0P7BWP40P140) 0.017483   5.461956 r
+  u_core/g_ch_5__u_channel/U284/ZN (ND4D1BWP40P140)   0.064426   5.526382 f
+  u_core/g_ch_5__u_channel/U285/ZN (INVD1BWP40P140)   0.035010   5.561392 r
+  u_core/g_ch_5__u_channel/U286/ZN (INVD1BWP40P140)   0.034842   5.596234 f
+  u_core/g_ch_5__u_channel/U254/ZN (NR2D1BWP40P140)   0.065346   5.661581 r
+  u_core/g_ch_5__u_channel/u_track/init_doppler[31] (tracking_channel)
+                                                      0.000000   5.661581 r
+  u_core/g_ch_5__u_channel/u_track/U37/ZN (INVD1BWP40P140)
+                                                      0.046575   5.708156 f
+  u_core/g_ch_5__u_channel/u_track/U98/ZN (INVD1BWP40P140)
+                                                      0.034278   5.742434 r
+  u_core/g_ch_5__u_channel/u_track/U213/ZN (AOI31D0BWP40P140)
+                                                      0.027965   5.770399 f
+  u_core/g_ch_5__u_channel/u_track/U220/ZN (NR2D1BWP40P140)
+                                                      0.044172   5.814570 r
+  u_core/g_ch_5__u_channel/u_track/U430/ZN (ND2D1BWP40P140)
+                                                      0.026566   5.841136 f
+  u_core/g_ch_5__u_channel/u_track/U431/ZN (INVD1BWP40P140)
+                                                      0.028280   5.869417 r
+  u_core/g_ch_5__u_channel/u_track/U576/ZN (MAOI222D0BWP40P140)
+                                                      0.023872   5.893289 f
+  u_core/g_ch_5__u_channel/u_track/U577/ZN (OAI21D1BWP40P140)
+                                                      0.016199   5.909488 r
+  u_core/g_ch_5__u_channel/u_track/U579/ZN (AOI222D0BWP40P140)
+                                                      0.022938   5.932425 f
+  u_core/g_ch_5__u_channel/u_track/U580/ZN (MAOI222D0BWP40P140)
+                                                      0.028345   5.960771 r
+  u_core/g_ch_5__u_channel/u_track/U581/ZN (MAOI222D0BWP40P140)
+                                                      0.026326   5.987097 f
+  u_core/g_ch_5__u_channel/u_track/U584/ZN (MAOI222D0BWP40P140)
+                                                      0.026924   6.014021 r
+  u_core/g_ch_5__u_channel/u_track/U592/ZN (MAOI222D0BWP40P140)
+                                                      0.025688   6.039709 f
+  u_core/g_ch_5__u_channel/u_track/U598/ZN (MAOI222D0BWP40P140)
+                                                      0.027336   6.067044 r
+  u_core/g_ch_5__u_channel/u_track/U605/ZN (MAOI222D0BWP40P140)
+                                                      0.026023   6.093068 f
+  u_core/g_ch_5__u_channel/u_track/U608/ZN (MAOI222D0BWP40P140)
+                                                      0.025571   6.118639 r
+  u_core/g_ch_5__u_channel/u_track/U609/ZN (INVD1BWP40P140)
+                                                      0.007748   6.126387 f
+  u_core/g_ch_5__u_channel/u_track/U610/ZN (MAOI222D0BWP40P140)
+                                                      0.019486   6.145873 r
+  u_core/g_ch_5__u_channel/u_track/U611/ZN (INVD1BWP40P140)
+                                                      0.007639   6.153512 f
+  u_core/g_ch_5__u_channel/u_track/U612/ZN (MAOI222D0BWP40P140)
+                                                      0.019429   6.172941 r
+  u_core/g_ch_5__u_channel/u_track/U613/ZN (INVD1BWP40P140)
+                                                      0.008985   6.181926 f
+  u_core/g_ch_5__u_channel/u_track/U616/ZN (MAOI222D0BWP40P140)
+                                                      0.030473   6.212399 r
+  u_core/g_ch_5__u_channel/u_track/intadd_15_U2/CO (FA1D1BWP40P140)
+                                                      0.034112   6.246511 r
+  u_core/g_ch_5__u_channel/u_track/U543/ZN (MAOI222D0BWP40P140)
+                                                      0.030787   6.277299 f
+  u_core/g_ch_5__u_channel/u_track/intadd_14_U4/CO (FA1D1BWP40P140)
+                                                      0.038669   6.315968 f
+  u_core/g_ch_5__u_channel/u_track/intadd_14_U3/CO (FA1D1BWP40P140)
+                                                      0.026340   6.342308 f
+  u_core/g_ch_5__u_channel/u_track/intadd_14_U2/CO (FA1D1BWP40P140)
+                                                      0.027722   6.370030 f
+  u_core/g_ch_5__u_channel/u_track/U424/ZN (MAOI222D0BWP40P140)
+                                                      0.024129   6.394159 r
+  u_core/g_ch_5__u_channel/u_track/U425/ZN (INR2D1BWP40P140)
+                                                      0.009553   6.403713 f
+  u_core/g_ch_5__u_channel/u_track/U427/ZN (IAO21D1BWP40P140)
+                                                      0.023299   6.427011 f
+  u_core/g_ch_5__u_channel/u_track/intadd_19_U2/CO (FA1D1BWP40P140)
+                                                      0.031429   6.458440 f
+  u_core/g_ch_5__u_channel/u_track/U404/ZN (NR2D1BWP40P140)
+                                                      0.012035   6.470475 r
+  u_core/g_ch_5__u_channel/u_track/U405/ZN (AOI21D1BWP40P140)
+                                                      0.013789   6.484264 f
+  u_core/g_ch_5__u_channel/u_track/intadd_16_U3/CO (FA1D1BWP40P140)
+                                                      0.032300   6.516564 f
+  u_core/g_ch_5__u_channel/u_track/intadd_16_U2/CO (FA1D1BWP40P140)
+                                                      0.027369   6.543934 f
+  u_core/g_ch_5__u_channel/u_track/U392/ZN (NR2D1BWP40P140)
+                                                      0.012035   6.555969 r
+  u_core/g_ch_5__u_channel/u_track/U393/ZN (AOI21D1BWP40P140)
+                                                      0.013789   6.569758 f
+  u_core/g_ch_5__u_channel/u_track/intadd_18_U2/CO (FA1D1BWP40P140)
+                                                      0.033745   6.603503 f
+  u_core/g_ch_5__u_channel/u_track/U376/ZN (MAOI222D0BWP40P140)
+                                                      0.024923   6.628426 r
+  u_core/g_ch_5__u_channel/u_track/U379/ZN (IND2D1BWP40P140)
+                                                      0.014579   6.643005 f
+  u_core/g_ch_5__u_channel/u_track/U380/ZN (OAI21D1BWP40P140)
+                                                      0.014917   6.657922 r
+  u_core/g_ch_5__u_channel/u_track/intadd_17_U2/CO (FA1D1BWP40P140)
+                                                      0.025493   6.683415 r
+  u_core/g_ch_5__u_channel/u_track/U367/Z (XOR2UD1BWP40P140)
+                                                      0.019888   6.703303 r
+  u_core/g_ch_5__u_channel/u_track/U29/ZN (MAOI22D1BWP40P140)
+                                                      0.020966   6.724269 r
+  u_core/g_ch_5__u_channel/u_track/U369/ZN (IOA21D1BWP40P140)
+                                                      0.020078   6.744347 r
+  u_core/g_ch_5__u_channel/u_track/HOLD_CH_249874/Z (DEL250MD1BWP40P140)
+                                                      0.252588   6.996935 r
+  u_core/g_ch_5__u_channel/u_track/HOLD_CH_249873/Z (DEL250MD1BWP40P140)
+                                                      0.252109   7.249044 r
+  u_core/g_ch_5__u_channel/u_track/HOLD_CH_249872/Z (DEL250MD1BWP40P140)
+                                                      0.252108   7.501153 r
+  u_core/g_ch_5__u_channel/u_track/HOLD_CH_249871/Z (DEL250MD1BWP40P140)
+                                                      0.252108   7.753261 r
+  u_core/g_ch_5__u_channel/u_track/HOLD_CH_249870/Z (DEL250MD1BWP40P140)
+                                                      0.252028   8.005289 r
+  u_core/g_ch_5__u_channel/u_track/code_inc_reg_16_/D (DFCNQD1BWP40P140)
+                                                      0.000000   8.005289 r
+  data arrival time                                              8.005289
+
+  clock clk (rise edge)                               61.094799  61.094799
+  clk (in)                                            0.000000   61.094799 r
+  g_input_pad_86__u_pad/PAD (PDDW04SDGZ_H_G)          0.000000   61.094799 r
+  g_input_pad_86__u_pad/C (PDDW04SDGZ_H_G)            0.382805   61.477604 r
+  u_core/clk (bds_bb_6ch_core)                        0.000000   61.477604 r
+  u_core/U9/ZN (INVD1BWP40P140)                       0.011536   61.489140 f
+  u_core/U10/ZN (INVD1BWP40P140)                      0.022778   61.511917 r
+  u_core/g_ch_5__u_channel/clk (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   61.511917 r
+  u_core/g_ch_5__u_channel/u_track/clk (tracking_channel)
+                                                      0.000000   61.511917 r
+  u_core/g_ch_5__u_channel/u_track/U34/ZN (INVD1BWP40P140)
+                                                      0.024971   61.536888 f
+  u_core/g_ch_5__u_channel/u_track/U46/ZN (INVD1BWP40P140)
+                                                      0.028263   61.565151 r
+  u_core/g_ch_5__u_channel/u_track/code_inc_reg_16_/CP (DFCNQD1BWP40P140)
+                                                      0.000000   61.565151 r
+  clock uncertainty                                   -0.500000  61.065151
+  u_core/g_ch_5__u_channel/u_track/code_inc_reg_16_/CP (DFCNQD1BWP40P140)
+                                                      0.000000   61.065151 r
+  library setup time                                  -0.011631  61.053520
+  data required time                                             61.053520
+  --------------------------------------------------------------------------
+  data required time                                             61.053520
+  data arrival time                                              -8.005289
+  --------------------------------------------------------------------------
+  slack (MET)                                                    53.048233
+
+
+  Startpoint: cfg_channel[2]
+              (input port clocked by clk)
+  Endpoint: u_core/g_ch_0__u_channel/u_track/code_inc_reg_16_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  track_loop         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.000000   0.000000
+  input external delay                                5.000000   5.000000 r
+  cfg_channel[2] (in)                                 0.000000   5.000000 r
+  g_input_pad_81__u_pad/PAD (PDDW04SDGZ_H_G)          0.000000   5.000000 r
+  g_input_pad_81__u_pad/C (PDDW04SDGZ_H_G)            0.382244   5.382244 r
+  u_core/cfg_channel[2] (bds_bb_6ch_core)             0.000000   5.382244 r
+  u_core/U30/ZN (INR2D1BWP40P140)                     0.007146   5.389390 f
+  u_core/U35/ZN (ND2D1BWP40P140)                      0.008845   5.398234 r
+  u_core/U36/ZN (NR2D1BWP40P140)                      0.008475   5.406710 f
+  u_core/g_ch_0__u_channel/cfg_write (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   5.406710 f
+  u_core/g_ch_0__u_channel/U251/ZN (INVD1BWP40P140)   0.015463   5.422173 r
+  u_core/g_ch_0__u_channel/U259/ZN (INVD1BWP40P140)   0.018911   5.441084 f
+  u_core/g_ch_0__u_channel/U256/ZN (NR3D0P7BWP40P140) 0.017482   5.458566 r
+  u_core/g_ch_0__u_channel/U284/ZN (ND4D1BWP40P140)   0.064426   5.522992 f
+  u_core/g_ch_0__u_channel/U285/ZN (INVD1BWP40P140)   0.035010   5.558002 r
+  u_core/g_ch_0__u_channel/U286/ZN (INVD1BWP40P140)   0.034842   5.592844 f
+  u_core/g_ch_0__u_channel/U254/ZN (NR2D1BWP40P140)   0.065346   5.658190 r
+  u_core/g_ch_0__u_channel/u_track/init_doppler[31] (tracking_channel)
+                                                      0.000000   5.658190 r
+  u_core/g_ch_0__u_channel/u_track/U37/ZN (INVD1BWP40P140)
+                                                      0.046575   5.704765 f
+  u_core/g_ch_0__u_channel/u_track/U98/ZN (INVD1BWP40P140)
+                                                      0.034278   5.739043 r
+  u_core/g_ch_0__u_channel/u_track/U213/ZN (AOI31D0BWP40P140)
+                                                      0.027965   5.767008 f
+  u_core/g_ch_0__u_channel/u_track/U220/ZN (NR2D1BWP40P140)
+                                                      0.044172   5.811180 r
+  u_core/g_ch_0__u_channel/u_track/U430/ZN (ND2D1BWP40P140)
+                                                      0.026566   5.837746 f
+  u_core/g_ch_0__u_channel/u_track/U431/ZN (INVD1BWP40P140)
+                                                      0.028280   5.866026 r
+  u_core/g_ch_0__u_channel/u_track/U576/ZN (MAOI222D0BWP40P140)
+                                                      0.023872   5.889899 f
+  u_core/g_ch_0__u_channel/u_track/U577/ZN (OAI21D1BWP40P140)
+                                                      0.016199   5.906097 r
+  u_core/g_ch_0__u_channel/u_track/U579/ZN (AOI222D0BWP40P140)
+                                                      0.022938   5.929035 f
+  u_core/g_ch_0__u_channel/u_track/U580/ZN (MAOI222D0BWP40P140)
+                                                      0.028345   5.957380 r
+  u_core/g_ch_0__u_channel/u_track/U581/ZN (MAOI222D0BWP40P140)
+                                                      0.026326   5.983706 f
+  u_core/g_ch_0__u_channel/u_track/U584/ZN (MAOI222D0BWP40P140)
+                                                      0.026924   6.010631 r
+  u_core/g_ch_0__u_channel/u_track/U592/ZN (MAOI222D0BWP40P140)
+                                                      0.025688   6.036318 f
+  u_core/g_ch_0__u_channel/u_track/U598/ZN (MAOI222D0BWP40P140)
+                                                      0.027336   6.063654 r
+  u_core/g_ch_0__u_channel/u_track/U605/ZN (MAOI222D0BWP40P140)
+                                                      0.026023   6.089677 f
+  u_core/g_ch_0__u_channel/u_track/U608/ZN (MAOI222D0BWP40P140)
+                                                      0.025571   6.115249 r
+  u_core/g_ch_0__u_channel/u_track/U609/ZN (INVD1BWP40P140)
+                                                      0.007748   6.122996 f
+  u_core/g_ch_0__u_channel/u_track/U610/ZN (MAOI222D0BWP40P140)
+                                                      0.019486   6.142483 r
+  u_core/g_ch_0__u_channel/u_track/U611/ZN (INVD1BWP40P140)
+                                                      0.007639   6.150122 f
+  u_core/g_ch_0__u_channel/u_track/U612/ZN (MAOI222D0BWP40P140)
+                                                      0.019429   6.169551 r
+  u_core/g_ch_0__u_channel/u_track/U613/ZN (INVD1BWP40P140)
+                                                      0.008985   6.178536 f
+  u_core/g_ch_0__u_channel/u_track/U616/ZN (MAOI222D0BWP40P140)
+                                                      0.030473   6.209009 r
+  u_core/g_ch_0__u_channel/u_track/intadd_15_U2/CO (FA1D1BWP40P140)
+                                                      0.034112   6.243121 r
+  u_core/g_ch_0__u_channel/u_track/U543/ZN (MAOI222D0BWP40P140)
+                                                      0.030787   6.273909 f
+  u_core/g_ch_0__u_channel/u_track/intadd_14_U4/CO (FA1D1BWP40P140)
+                                                      0.038669   6.312578 f
+  u_core/g_ch_0__u_channel/u_track/intadd_14_U3/CO (FA1D1BWP40P140)
+                                                      0.026340   6.338917 f
+  u_core/g_ch_0__u_channel/u_track/intadd_14_U2/CO (FA1D1BWP40P140)
+                                                      0.027722   6.366640 f
+  u_core/g_ch_0__u_channel/u_track/U424/ZN (MAOI222D0BWP40P140)
+                                                      0.024129   6.390769 r
+  u_core/g_ch_0__u_channel/u_track/U425/ZN (INR2D1BWP40P140)
+                                                      0.009553   6.400322 f
+  u_core/g_ch_0__u_channel/u_track/U427/ZN (IAO21D1BWP40P140)
+                                                      0.023299   6.423621 f
+  u_core/g_ch_0__u_channel/u_track/intadd_19_U2/CO (FA1D1BWP40P140)
+                                                      0.031429   6.455050 f
+  u_core/g_ch_0__u_channel/u_track/U404/ZN (NR2D1BWP40P140)
+                                                      0.012035   6.467085 r
+  u_core/g_ch_0__u_channel/u_track/U405/ZN (AOI21D1BWP40P140)
+                                                      0.013789   6.480874 f
+  u_core/g_ch_0__u_channel/u_track/intadd_16_U3/CO (FA1D1BWP40P140)
+                                                      0.032300   6.513174 f
+  u_core/g_ch_0__u_channel/u_track/intadd_16_U2/CO (FA1D1BWP40P140)
+                                                      0.027369   6.540544 f
+  u_core/g_ch_0__u_channel/u_track/U392/ZN (NR2D1BWP40P140)
+                                                      0.012035   6.552578 r
+  u_core/g_ch_0__u_channel/u_track/U393/ZN (AOI21D1BWP40P140)
+                                                      0.013789   6.566368 f
+  u_core/g_ch_0__u_channel/u_track/intadd_18_U2/CO (FA1D1BWP40P140)
+                                                      0.033745   6.600112 f
+  u_core/g_ch_0__u_channel/u_track/U376/ZN (MAOI222D0BWP40P140)
+                                                      0.024923   6.625036 r
+  u_core/g_ch_0__u_channel/u_track/U379/ZN (IND2D1BWP40P140)
+                                                      0.014579   6.639615 f
+  u_core/g_ch_0__u_channel/u_track/U380/ZN (OAI21D1BWP40P140)
+                                                      0.014917   6.654532 r
+  u_core/g_ch_0__u_channel/u_track/intadd_17_U2/CO (FA1D1BWP40P140)
+                                                      0.025493   6.680025 r
+  u_core/g_ch_0__u_channel/u_track/U367/Z (XOR2UD1BWP40P140)
+                                                      0.019888   6.699913 r
+  u_core/g_ch_0__u_channel/u_track/U29/ZN (MAOI22D1BWP40P140)
+                                                      0.020966   6.720879 r
+  u_core/g_ch_0__u_channel/u_track/U369/ZN (IOA21D1BWP40P140)
+                                                      0.020078   6.740957 r
+  u_core/g_ch_0__u_channel/u_track/HOLD_CH_249874/Z (DEL250MD1BWP40P140)
+                                                      0.252588   6.993545 r
+  u_core/g_ch_0__u_channel/u_track/HOLD_CH_249873/Z (DEL250MD1BWP40P140)
+                                                      0.252109   7.245654 r
+  u_core/g_ch_0__u_channel/u_track/HOLD_CH_249872/Z (DEL250MD1BWP40P140)
+                                                      0.252108   7.497762 r
+  u_core/g_ch_0__u_channel/u_track/HOLD_CH_249871/Z (DEL250MD1BWP40P140)
+                                                      0.252108   7.749870 r
+  u_core/g_ch_0__u_channel/u_track/HOLD_CH_249870/Z (DEL250MD1BWP40P140)
+                                                      0.252028   8.001899 r
+  u_core/g_ch_0__u_channel/u_track/code_inc_reg_16_/D (DFCNQD1BWP40P140)
+                                                      0.000000   8.001899 r
+  data arrival time                                              8.001899
+
+  clock clk (rise edge)                               61.094799  61.094799
+  clk (in)                                            0.000000   61.094799 r
+  g_input_pad_86__u_pad/PAD (PDDW04SDGZ_H_G)          0.000000   61.094799 r
+  g_input_pad_86__u_pad/C (PDDW04SDGZ_H_G)            0.382805   61.477604 r
+  u_core/clk (bds_bb_6ch_core)                        0.000000   61.477604 r
+  u_core/U9/ZN (INVD1BWP40P140)                       0.011536   61.489140 f
+  u_core/U4/ZN (INVD1BWP40P140)                       0.022778   61.511917 r
+  u_core/g_ch_0__u_channel/clk (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   61.511917 r
+  u_core/g_ch_0__u_channel/u_track/clk (tracking_channel)
+                                                      0.000000   61.511917 r
+  u_core/g_ch_0__u_channel/u_track/U34/ZN (INVD1BWP40P140)
+                                                      0.024971   61.536888 f
+  u_core/g_ch_0__u_channel/u_track/U46/ZN (INVD1BWP40P140)
+                                                      0.028263   61.565151 r
+  u_core/g_ch_0__u_channel/u_track/code_inc_reg_16_/CP (DFCNQD1BWP40P140)
+                                                      0.000000   61.565151 r
+  clock uncertainty                                   -0.500000  61.065151
+  u_core/g_ch_0__u_channel/u_track/code_inc_reg_16_/CP (DFCNQD1BWP40P140)
+                                                      0.000000   61.065151 r
+  library setup time                                  -0.011631  61.053520
+  data required time                                             61.053520
+  --------------------------------------------------------------------------
+  data required time                                             61.053520
+  data arrival time                                              -8.001899
+  --------------------------------------------------------------------------
+  slack (MET)                                                    53.051620
+
+
+1

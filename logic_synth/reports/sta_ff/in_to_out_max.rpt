@@ -1,0 +1,16 @@
+ 
+****************************************
+Report : timing
+        -path full_clock_expanded
+        -delay max
+        -max_paths 5
+Design : bds_bb_6ch_pad_top
+Version: R-2020.09
+Date   : Sun Nov 15 14:29:24 2026
+****************************************
+
+Operating Conditions: ffg0p99vm40c   Library: tcbn28hpcplusbwp40p140ffg0p99vm40c
+Wire Load Model Mode: segmented
+No paths.
+
+1

@@ -1,0 +1,283 @@
+ 
+****************************************
+Report : timing
+        -path full_clock_expanded
+        -delay min
+        -max_paths 5
+Design : bds_bb_6ch_pad_top
+Version: R-2020.09
+Date   : Sun Nov 15 14:29:23 2026
+****************************************
+
+Operating Conditions: ffg0p99vm40c   Library: tcbn28hpcplusbwp40p140ffg0p99vm40c
+Wire Load Model Mode: segmented
+
+  Startpoint: u_core/g_ch_3__u_channel/capture_ok_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: capture_ok[3]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clk (in)                                            0.000000   0.000000 r
+  g_input_pad_86__u_pad/PAD (PDDW04SDGZ_H_G)          0.000000   0.000000 r
+  g_input_pad_86__u_pad/C (PDDW04SDGZ_H_G)            0.382805   0.382805 r
+  u_core/clk (bds_bb_6ch_core)                        0.000000   0.382805 r
+  u_core/g_ch_3__u_channel/clk (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   0.382805 r
+  u_core/g_ch_3__u_channel/U261/Z (BUFFD1BWP40P140)   0.032489   0.415295 r
+  u_core/g_ch_3__u_channel/capture_ok_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.415295 r
+  u_core/g_ch_3__u_channel/capture_ok_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.415295 r
+  u_core/g_ch_3__u_channel/capture_ok_reg/Q (DFCNQD1BWP40P140)
+                                                      0.049048   0.464343 r
+  u_core/g_ch_3__u_channel/capture_ok (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   0.464343 r
+  u_core/capture_ok[3] (bds_bb_6ch_core)              0.000000   0.464343 r
+  HOLD_PAD_OUT_47/Z (DEL250MD1BWP40P140)              0.252624   0.716967 r
+  HOLD_PAD_OUT_46/Z (DEL250MD1BWP40P140)              0.252109   0.969076 r
+  HOLD_PAD_OUT_45/Z (DEL250MD1BWP40P140)              0.309689   1.278765 r
+  g_output_pad_21__u_pad/PAD (PDDW04SDGZ_H_G)         0.838880   2.117645 r
+  capture_ok[3] (out)                                 0.000000   2.117645 r
+  data arrival time                                              2.117645
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.000000   0.000000
+  clock uncertainty                                   0.500000   0.500000
+  output external delay                               0.500000   1.000000
+  data required time                                             1.000000
+  --------------------------------------------------------------------------
+  data required time                                             1.000000
+  data arrival time                                              -2.117645
+  --------------------------------------------------------------------------
+  slack (MET)                                                    1.117645
+
+
+  Startpoint: u_core/g_ch_5__u_channel/capture_ok_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: capture_ok[5]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clk (in)                                            0.000000   0.000000 r
+  g_input_pad_86__u_pad/PAD (PDDW04SDGZ_H_G)          0.000000   0.000000 r
+  g_input_pad_86__u_pad/C (PDDW04SDGZ_H_G)            0.382805   0.382805 r
+  u_core/clk (bds_bb_6ch_core)                        0.000000   0.382805 r
+  u_core/U9/ZN (INVD1BWP40P140)                       0.011536   0.394341 f
+  u_core/U10/ZN (INVD1BWP40P140)                      0.022776   0.417118 r
+  u_core/g_ch_5__u_channel/clk (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   0.417118 r
+  u_core/g_ch_5__u_channel/U261/Z (BUFFD1BWP40P140)   0.036993   0.454111 r
+  u_core/g_ch_5__u_channel/capture_ok_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.454111 r
+  u_core/g_ch_5__u_channel/capture_ok_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.454111 r
+  u_core/g_ch_5__u_channel/capture_ok_reg/Q (DFCNQD1BWP40P140)
+                                                      0.049055   0.503166 r
+  u_core/g_ch_5__u_channel/capture_ok (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   0.503166 r
+  u_core/capture_ok[5] (bds_bb_6ch_core)              0.000000   0.503166 r
+  HOLD_PAD_OUT_53/Z (DEL250MD1BWP40P140)              0.252624   0.755790 r
+  HOLD_PAD_OUT_52/Z (DEL250MD1BWP40P140)              0.252109   1.007899 r
+  HOLD_PAD_OUT_51/Z (DEL250MD1BWP40P140)              0.309689   1.317588 r
+  g_output_pad_23__u_pad/PAD (PDDW04SDGZ_H_G)         0.838880   2.156468 r
+  capture_ok[5] (out)                                 0.000000   2.156468 r
+  data arrival time                                              2.156468
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.000000   0.000000
+  clock uncertainty                                   0.500000   0.500000
+  output external delay                               0.500000   1.000000
+  data required time                                             1.000000
+  --------------------------------------------------------------------------
+  data required time                                             1.000000
+  data arrival time                                              -2.156468
+  --------------------------------------------------------------------------
+  slack (MET)                                                    1.156468
+
+
+  Startpoint: u_core/g_ch_4__u_channel/capture_ok_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: capture_ok[4]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clk (in)                                            0.000000   0.000000 r
+  g_input_pad_86__u_pad/PAD (PDDW04SDGZ_H_G)          0.000000   0.000000 r
+  g_input_pad_86__u_pad/C (PDDW04SDGZ_H_G)            0.382805   0.382805 r
+  u_core/clk (bds_bb_6ch_core)                        0.000000   0.382805 r
+  u_core/U9/ZN (INVD1BWP40P140)                       0.011536   0.394341 f
+  u_core/U3/ZN (INVD1BWP40P140)                       0.022776   0.417118 r
+  u_core/g_ch_4__u_channel/clk (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   0.417118 r
+  u_core/g_ch_4__u_channel/U261/Z (BUFFD1BWP40P140)   0.036993   0.454111 r
+  u_core/g_ch_4__u_channel/capture_ok_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.454111 r
+  u_core/g_ch_4__u_channel/capture_ok_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.454111 r
+  u_core/g_ch_4__u_channel/capture_ok_reg/Q (DFCNQD1BWP40P140)
+                                                      0.049055   0.503166 r
+  u_core/g_ch_4__u_channel/capture_ok (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   0.503166 r
+  u_core/capture_ok[4] (bds_bb_6ch_core)              0.000000   0.503166 r
+  HOLD_PAD_OUT_50/Z (DEL250MD1BWP40P140)              0.252624   0.755790 r
+  HOLD_PAD_OUT_49/Z (DEL250MD1BWP40P140)              0.252109   1.007899 r
+  HOLD_PAD_OUT_48/Z (DEL250MD1BWP40P140)              0.309689   1.317588 r
+  g_output_pad_22__u_pad/PAD (PDDW04SDGZ_H_G)         0.838880   2.156468 r
+  capture_ok[4] (out)                                 0.000000   2.156468 r
+  data arrival time                                              2.156468
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.000000   0.000000
+  clock uncertainty                                   0.500000   0.500000
+  output external delay                               0.500000   1.000000
+  data required time                                             1.000000
+  --------------------------------------------------------------------------
+  data required time                                             1.000000
+  data arrival time                                              -2.156468
+  --------------------------------------------------------------------------
+  slack (MET)                                                    1.156468
+
+
+  Startpoint: u_core/g_ch_2__u_channel/capture_ok_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: capture_ok[2]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clk (in)                                            0.000000   0.000000 r
+  g_input_pad_86__u_pad/PAD (PDDW04SDGZ_H_G)          0.000000   0.000000 r
+  g_input_pad_86__u_pad/C (PDDW04SDGZ_H_G)            0.382805   0.382805 r
+  u_core/clk (bds_bb_6ch_core)                        0.000000   0.382805 r
+  u_core/U9/ZN (INVD1BWP40P140)                       0.011536   0.394341 f
+  u_core/U12/ZN (INVD1BWP40P140)                      0.022776   0.417118 r
+  u_core/g_ch_2__u_channel/clk (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   0.417118 r
+  u_core/g_ch_2__u_channel/U261/Z (BUFFD1BWP40P140)   0.036993   0.454111 r
+  u_core/g_ch_2__u_channel/capture_ok_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.454111 r
+  u_core/g_ch_2__u_channel/capture_ok_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.454111 r
+  u_core/g_ch_2__u_channel/capture_ok_reg/Q (DFCNQD1BWP40P140)
+                                                      0.049055   0.503166 r
+  u_core/g_ch_2__u_channel/capture_ok (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   0.503166 r
+  u_core/capture_ok[2] (bds_bb_6ch_core)              0.000000   0.503166 r
+  HOLD_PAD_OUT_44/Z (DEL250MD1BWP40P140)              0.252624   0.755790 r
+  HOLD_PAD_OUT_43/Z (DEL250MD1BWP40P140)              0.252109   1.007899 r
+  HOLD_PAD_OUT_42/Z (DEL250MD1BWP40P140)              0.309689   1.317588 r
+  g_output_pad_20__u_pad/PAD (PDDW04SDGZ_H_G)         0.838880   2.156468 r
+  capture_ok[2] (out)                                 0.000000   2.156468 r
+  data arrival time                                              2.156468
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.000000   0.000000
+  clock uncertainty                                   0.500000   0.500000
+  output external delay                               0.500000   1.000000
+  data required time                                             1.000000
+  --------------------------------------------------------------------------
+  data required time                                             1.000000
+  data arrival time                                              -2.156468
+  --------------------------------------------------------------------------
+  slack (MET)                                                    1.156468
+
+
+  Startpoint: u_core/g_ch_1__u_channel/capture_ok_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: capture_ok[1]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_bb_6ch_core    ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_bb_6ch_pad_top ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clk (in)                                            0.000000   0.000000 r
+  g_input_pad_86__u_pad/PAD (PDDW04SDGZ_H_G)          0.000000   0.000000 r
+  g_input_pad_86__u_pad/C (PDDW04SDGZ_H_G)            0.382805   0.382805 r
+  u_core/clk (bds_bb_6ch_core)                        0.000000   0.382805 r
+  u_core/U9/ZN (INVD1BWP40P140)                       0.011536   0.394341 f
+  u_core/U11/ZN (INVD1BWP40P140)                      0.022776   0.417118 r
+  u_core/g_ch_1__u_channel/clk (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   0.417118 r
+  u_core/g_ch_1__u_channel/U261/Z (BUFFD1BWP40P140)   0.036993   0.454111 r
+  u_core/g_ch_1__u_channel/capture_ok_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.454111 r
+  u_core/g_ch_1__u_channel/capture_ok_reg/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.454111 r
+  u_core/g_ch_1__u_channel/capture_ok_reg/Q (DFCNQD1BWP40P140)
+                                                      0.049055   0.503166 r
+  u_core/g_ch_1__u_channel/capture_ok (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                                      0.000000   0.503166 r
+  u_core/capture_ok[1] (bds_bb_6ch_core)              0.000000   0.503166 r
+  HOLD_PAD_OUT_41/Z (DEL250MD1BWP40P140)              0.252624   0.755790 r
+  HOLD_PAD_OUT_40/Z (DEL250MD1BWP40P140)              0.252109   1.007899 r
+  HOLD_PAD_OUT_39/Z (DEL250MD1BWP40P140)              0.309689   1.317588 r
+  g_output_pad_19__u_pad/PAD (PDDW04SDGZ_H_G)         0.838880   2.156468 r
+  capture_ok[1] (out)                                 0.000000   2.156468 r
+  data arrival time                                              2.156468
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.000000   0.000000
+  clock uncertainty                                   0.500000   0.500000
+  output external delay                               0.500000   1.000000
+  data required time                                             1.000000
+  --------------------------------------------------------------------------
+  data required time                                             1.000000
+  data arrival time                                              -2.156468
+  --------------------------------------------------------------------------
+  slack (MET)                                                    1.156468
+
+
+1

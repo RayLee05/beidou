@@ -1,0 +1,5 @@
+VCD to SAIF translator version R-2020.09 Synopsys, Inc.
+direct mapping all VCD instances
+processing header of VCD file: activity/run.vcd
+processing value changes of VCD file: activity/run.vcd
+generating backward SAIF file: activity/run.saif

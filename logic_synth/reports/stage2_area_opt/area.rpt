@@ -1,0 +1,195 @@
+ 
+****************************************
+Report : area
+Design : bds_bb_6ch_pad_top
+Version: R-2020.09
+Date   : Sun Nov 15 13:37:50 2026
+****************************************
+
+Library(s) Used:
+
+    tcbn28hpcplusbwp40p140ssg0p81v125c (File: /temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ssg0p81v125c.db)
+    tphn28hpcpgv18ssg0p81v1p62v125c (File: /temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.db)
+
+Number of ports:                        18186
+Number of nets:                       1537147
+Number of cells:                      1470962
+Number of combinational cells:         994276
+Number of sequential cells:            473853
+Number of macros/black boxes:               0
+Number of buf/inv:                     141861
+Number of references:                       4
+
+Combinational area:             609137.418511
+Buf/Inv area:                    45406.115588
+Noncombinational area:         1447954.568770
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:               2057091.987282
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area                Local cell area
+                                  ---------------------  --------------------------------- 
+Hierarchical cell                 Absolute      Percent  Combi-       Noncombi-     Black-
+                                  Total         Total    national     national      boxes   Design
+--------------------------------  ------------  -------  -----------  ------------  ------  --------------------------------------
+bds_bb_6ch_pad_top                2057091.9873    100.0       0.5040   244200.0000  0.0000  bds_bb_6ch_pad_top
+u_core                            1812891.4833     88.1      11.0880        0.0000  0.0000  bds_bb_6ch_core
+u_core/g_ch[0].u_channel           302146.7325     14.7     579.0960      262.3320  0.0000  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+u_core/g_ch[0].u_channel/u_acq     277228.2169     13.5   81845.4411   186436.0198  0.0000  bds_acquisition_64_33024_1
+u_core/g_ch[0].u_channel/u_acq/u_code
+                                      266.7420      0.0     157.8780      108.8640  0.0000  code_nco_1
+u_core/g_ch[0].u_channel/u_acq/u_mix
+                                     1176.2100      0.1     203.6160       72.5760  0.0000  carrier_mixer_nco_1
+u_core/g_ch[0].u_channel/u_acq/u_mix/u_lut
+                                      900.0180      0.0     900.0180        0.0000  0.0000  carrier_lut_1
+u_core/g_ch[0].u_channel/u_acq/u_ram
+                                     7503.8040      0.4    3636.8640     3866.9400  0.0000  code_ram_1
+u_core/g_ch[0].u_channel/u_gen        241.1640      0.0     126.6300      114.5340  0.0000  prn_code_gen
+u_core/g_ch[0].u_channel/u_nh        6430.0318      0.3    2898.7560     3531.2758  0.0000  nh_bit_sync
+u_core/g_ch[0].u_channel/u_track    17405.8918      0.8     462.9240      301.6440  0.0000  tracking_channel
+u_core/g_ch[0].u_channel/u_track/u_carrier
+                                     1203.5520      0.1     230.9580       72.5760  0.0000  carrier_mixer_nco_0
+u_core/g_ch[0].u_channel/u_track/u_carrier/u_lut
+                                      900.0180      0.0     900.0180        0.0000  0.0000  carrier_lut_0
+u_core/g_ch[0].u_channel/u_track/u_code_nco
+                                      267.4980      0.0     158.6340      108.8640  0.0000  code_nco_0
+u_core/g_ch[0].u_channel/u_track/u_code_ram
+                                     9407.2860      0.5    5540.3460     3866.9400  0.0000  code_ram_0
+u_core/g_ch[0].u_channel/u_track/u_corr
+                                     1361.9340      0.1     553.7700      808.1640  0.0000  correlator_epl
+u_core/g_ch[0].u_channel/u_track/u_loop
+                                     4401.0539      0.2    3326.0220     1075.0319  0.0000  track_loop
+u_core/g_ch[1].u_channel           302146.7325     14.7     579.0960      262.3320  0.0000  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+u_core/g_ch[1].u_channel/u_acq     277228.2169     13.5   81845.4411   186436.0198  0.0000  bds_acquisition_64_33024_1
+u_core/g_ch[1].u_channel/u_acq/u_code
+                                      266.7420      0.0     157.8780      108.8640  0.0000  code_nco_1
+u_core/g_ch[1].u_channel/u_acq/u_mix
+                                     1176.2100      0.1     203.6160       72.5760  0.0000  carrier_mixer_nco_1
+u_core/g_ch[1].u_channel/u_acq/u_mix/u_lut
+                                      900.0180      0.0     900.0180        0.0000  0.0000  carrier_lut_1
+u_core/g_ch[1].u_channel/u_acq/u_ram
+                                     7503.8040      0.4    3636.8640     3866.9400  0.0000  code_ram_1
+u_core/g_ch[1].u_channel/u_gen        241.1640      0.0     126.6300      114.5340  0.0000  prn_code_gen
+u_core/g_ch[1].u_channel/u_nh        6430.0318      0.3    2898.7560     3531.2758  0.0000  nh_bit_sync
+u_core/g_ch[1].u_channel/u_track    17405.8918      0.8     462.9240      301.6440  0.0000  tracking_channel
+u_core/g_ch[1].u_channel/u_track/u_carrier
+                                     1203.5520      0.1     230.9580       72.5760  0.0000  carrier_mixer_nco_0
+u_core/g_ch[1].u_channel/u_track/u_carrier/u_lut
+                                      900.0180      0.0     900.0180        0.0000  0.0000  carrier_lut_0
+u_core/g_ch[1].u_channel/u_track/u_code_nco
+                                      267.4980      0.0     158.6340      108.8640  0.0000  code_nco_0
+u_core/g_ch[1].u_channel/u_track/u_code_ram
+                                     9407.2860      0.5    5540.3460     3866.9400  0.0000  code_ram_0
+u_core/g_ch[1].u_channel/u_track/u_corr
+                                     1361.9340      0.1     553.7700      808.1640  0.0000  correlator_epl
+u_core/g_ch[1].u_channel/u_track/u_loop
+                                     4401.0539      0.2    3326.0220     1075.0319  0.0000  track_loop
+u_core/g_ch[2].u_channel           302146.7325     14.7     579.0960      262.3320  0.0000  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+u_core/g_ch[2].u_channel/u_acq     277228.2169     13.5   81845.4411   186436.0198  0.0000  bds_acquisition_64_33024_1
+u_core/g_ch[2].u_channel/u_acq/u_code
+                                      266.7420      0.0     157.8780      108.8640  0.0000  code_nco_1
+u_core/g_ch[2].u_channel/u_acq/u_mix
+                                     1176.2100      0.1     203.6160       72.5760  0.0000  carrier_mixer_nco_1
+u_core/g_ch[2].u_channel/u_acq/u_mix/u_lut
+                                      900.0180      0.0     900.0180        0.0000  0.0000  carrier_lut_1
+u_core/g_ch[2].u_channel/u_acq/u_ram
+                                     7503.8040      0.4    3636.8640     3866.9400  0.0000  code_ram_1
+u_core/g_ch[2].u_channel/u_gen        241.1640      0.0     126.6300      114.5340  0.0000  prn_code_gen
+u_core/g_ch[2].u_channel/u_nh        6430.0318      0.3    2898.7560     3531.2758  0.0000  nh_bit_sync
+u_core/g_ch[2].u_channel/u_track    17405.8918      0.8     462.9240      301.6440  0.0000  tracking_channel
+u_core/g_ch[2].u_channel/u_track/u_carrier
+                                     1203.5520      0.1     230.9580       72.5760  0.0000  carrier_mixer_nco_0
+u_core/g_ch[2].u_channel/u_track/u_carrier/u_lut
+                                      900.0180      0.0     900.0180        0.0000  0.0000  carrier_lut_0
+u_core/g_ch[2].u_channel/u_track/u_code_nco
+                                      267.4980      0.0     158.6340      108.8640  0.0000  code_nco_0
+u_core/g_ch[2].u_channel/u_track/u_code_ram
+                                     9407.2860      0.5    5540.3460     3866.9400  0.0000  code_ram_0
+u_core/g_ch[2].u_channel/u_track/u_corr
+                                     1361.9340      0.1     553.7700      808.1640  0.0000  correlator_epl
+u_core/g_ch[2].u_channel/u_track/u_loop
+                                     4401.0539      0.2    3326.0220     1075.0319  0.0000  track_loop
+u_core/g_ch[3].u_channel           302146.7325     14.7     579.0960      262.3320  0.0000  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+u_core/g_ch[3].u_channel/u_acq     277228.2169     13.5   81845.4411   186436.0198  0.0000  bds_acquisition_64_33024_1
+u_core/g_ch[3].u_channel/u_acq/u_code
+                                      266.7420      0.0     157.8780      108.8640  0.0000  code_nco_1
+u_core/g_ch[3].u_channel/u_acq/u_mix
+                                     1176.2100      0.1     203.6160       72.5760  0.0000  carrier_mixer_nco_1
+u_core/g_ch[3].u_channel/u_acq/u_mix/u_lut
+                                      900.0180      0.0     900.0180        0.0000  0.0000  carrier_lut_1
+u_core/g_ch[3].u_channel/u_acq/u_ram
+                                     7503.8040      0.4    3636.8640     3866.9400  0.0000  code_ram_1
+u_core/g_ch[3].u_channel/u_gen        241.1640      0.0     126.6300      114.5340  0.0000  prn_code_gen
+u_core/g_ch[3].u_channel/u_nh        6430.0318      0.3    2898.7560     3531.2758  0.0000  nh_bit_sync
+u_core/g_ch[3].u_channel/u_track    17405.8918      0.8     462.9240      301.6440  0.0000  tracking_channel
+u_core/g_ch[3].u_channel/u_track/u_carrier
+                                     1203.5520      0.1     230.9580       72.5760  0.0000  carrier_mixer_nco_0
+u_core/g_ch[3].u_channel/u_track/u_carrier/u_lut
+                                      900.0180      0.0     900.0180        0.0000  0.0000  carrier_lut_0
+u_core/g_ch[3].u_channel/u_track/u_code_nco
+                                      267.4980      0.0     158.6340      108.8640  0.0000  code_nco_0
+u_core/g_ch[3].u_channel/u_track/u_code_ram
+                                     9407.2860      0.5    5540.3460     3866.9400  0.0000  code_ram_0
+u_core/g_ch[3].u_channel/u_track/u_corr
+                                     1361.9340      0.1     553.7700      808.1640  0.0000  correlator_epl
+u_core/g_ch[3].u_channel/u_track/u_loop
+                                     4401.0539      0.2    3326.0220     1075.0319  0.0000  track_loop
+u_core/g_ch[4].u_channel           302146.7325     14.7     579.0960      262.3320  0.0000  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+u_core/g_ch[4].u_channel/u_acq     277228.2169     13.5   81845.4411   186436.0198  0.0000  bds_acquisition_64_33024_1
+u_core/g_ch[4].u_channel/u_acq/u_code
+                                      266.7420      0.0     157.8780      108.8640  0.0000  code_nco_1
+u_core/g_ch[4].u_channel/u_acq/u_mix
+                                     1176.2100      0.1     203.6160       72.5760  0.0000  carrier_mixer_nco_1
+u_core/g_ch[4].u_channel/u_acq/u_mix/u_lut
+                                      900.0180      0.0     900.0180        0.0000  0.0000  carrier_lut_1
+u_core/g_ch[4].u_channel/u_acq/u_ram
+                                     7503.8040      0.4    3636.8640     3866.9400  0.0000  code_ram_1
+u_core/g_ch[4].u_channel/u_gen        241.1640      0.0     126.6300      114.5340  0.0000  prn_code_gen
+u_core/g_ch[4].u_channel/u_nh        6430.0318      0.3    2898.7560     3531.2758  0.0000  nh_bit_sync
+u_core/g_ch[4].u_channel/u_track    17405.8918      0.8     462.9240      301.6440  0.0000  tracking_channel
+u_core/g_ch[4].u_channel/u_track/u_carrier
+                                     1203.5520      0.1     230.9580       72.5760  0.0000  carrier_mixer_nco_0
+u_core/g_ch[4].u_channel/u_track/u_carrier/u_lut
+                                      900.0180      0.0     900.0180        0.0000  0.0000  carrier_lut_0
+u_core/g_ch[4].u_channel/u_track/u_code_nco
+                                      267.4980      0.0     158.6340      108.8640  0.0000  code_nco_0
+u_core/g_ch[4].u_channel/u_track/u_code_ram
+                                     9407.2860      0.5    5540.3460     3866.9400  0.0000  code_ram_0
+u_core/g_ch[4].u_channel/u_track/u_corr
+                                     1361.9340      0.1     553.7700      808.1640  0.0000  correlator_epl
+u_core/g_ch[4].u_channel/u_track/u_loop
+                                     4401.0539      0.2    3326.0220     1075.0319  0.0000  track_loop
+u_core/g_ch[5].u_channel           302146.7325     14.7     579.0960      262.3320  0.0000  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+u_core/g_ch[5].u_channel/u_acq     277228.2169     13.5   81845.4411   186436.0198  0.0000  bds_acquisition_64_33024_1
+u_core/g_ch[5].u_channel/u_acq/u_code
+                                      266.7420      0.0     157.8780      108.8640  0.0000  code_nco_1
+u_core/g_ch[5].u_channel/u_acq/u_mix
+                                     1176.2100      0.1     203.6160       72.5760  0.0000  carrier_mixer_nco_1
+u_core/g_ch[5].u_channel/u_acq/u_mix/u_lut
+                                      900.0180      0.0     900.0180        0.0000  0.0000  carrier_lut_1
+u_core/g_ch[5].u_channel/u_acq/u_ram
+                                     7503.8040      0.4    3636.8640     3866.9400  0.0000  code_ram_1
+u_core/g_ch[5].u_channel/u_gen        241.1640      0.0     126.6300      114.5340  0.0000  prn_code_gen
+u_core/g_ch[5].u_channel/u_nh        6430.0318      0.3    2898.7560     3531.2758  0.0000  nh_bit_sync
+u_core/g_ch[5].u_channel/u_track    17405.8918      0.8     462.9240      301.6440  0.0000  tracking_channel
+u_core/g_ch[5].u_channel/u_track/u_carrier
+                                     1203.5520      0.1     230.9580       72.5760  0.0000  carrier_mixer_nco_0
+u_core/g_ch[5].u_channel/u_track/u_carrier/u_lut
+                                      900.0180      0.0     900.0180        0.0000  0.0000  carrier_lut_0
+u_core/g_ch[5].u_channel/u_track/u_code_nco
+                                      267.4980      0.0     158.6340      108.8640  0.0000  code_nco_0
+u_core/g_ch[5].u_channel/u_track/u_code_ram
+                                     9407.2860      0.5    5540.3460     3866.9400  0.0000  code_ram_0
+u_core/g_ch[5].u_channel/u_track/u_corr
+                                     1361.9340      0.1     553.7700      808.1640  0.0000  correlator_epl
+u_core/g_ch[5].u_channel/u_track/u_loop
+                                     4401.0539      0.2    3326.0220     1075.0319  0.0000  track_loop
+--------------------------------  ------------  -------  -----------  ------------  ------  --------------------------------------
+Total                                                    609137.4185  1447954.5688  0.0000
+
+1

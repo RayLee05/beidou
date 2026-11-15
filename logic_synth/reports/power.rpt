@@ -1,0 +1,73 @@
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : bds_bb_6ch_pad_top
+Version: R-2020.09
+Date   : Sun Nov 15 15:50:07 2026
+****************************************
+
+
+Library(s) Used:
+
+    tcbn28hpcplusbwp40p140ssg0p81v125c (File: /temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ssg0p81v125c.db)
+    tphn28hpcpgv18ssg0p81v1p62v125c (File: /temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.db)
+
+
+Operating Conditions: ssg0p81v125c   Library: tcbn28hpcplusbwp40p140ssg0p81v125c
+Wire Load Model Mode: segmented
+
+Design        Wire Load Model            Library
+------------------------------------------------
+bds_bb_6ch_pad_top     ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+bds_bb_6ch_core        ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                       ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+prn_code_gen           ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+bds_acquisition_64_33024_1
+                       ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+tracking_channel       ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+nh_bit_sync            ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+carrier_mixer_nco_1    ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+code_nco_1             ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+code_ram_1             ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+carrier_mixer_nco_0    ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+code_nco_0             ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+code_ram_0             ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+correlator_epl         ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+track_loop             ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+carrier_lut_1          ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+carrier_lut_0          ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+
+
+Global Operating Voltage = 0.81 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+  Cell Internal Power  =  33.7813 mW   (90%)
+  Net Switching Power  =   3.9543 mW   (10%)
+                         ---------
+Total Dynamic Power    =  37.7356 mW  (100%)
+
+Cell Leakage Power     =  86.9904 mW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad         6.1667e-02        7.9336e-03        3.0701e+04            0.1003  (   0.08%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network      0.7205            3.3380        2.3825e+05            4.2970  (   3.45%)
+register          23.8466        8.9654e-04        2.2280e+07           46.1278  (  36.99%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational      9.1205            0.6075        6.4441e+07           74.1714  (  59.48%)
+--------------------------------------------------------------------------------------------------
+Total             33.7492 mW         3.9543 mW     8.6990e+07 nW       124.6965 mW
+1

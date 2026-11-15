@@ -1,0 +1,1143 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 20
+Design : bds_bb_6ch_pad_top
+Version: R-2020.09
+Date   : Sun Nov 15 13:05:26 2026
+****************************************
+
+Operating Conditions: ffg0p99vm40c   Library: tcbn28hpcplusbwp40p140ffg0p99vm40c
+Wire Load Model Mode: segmented
+
+  Startpoint: u_core/g_ch[3].u_channel/u_gen/cnt_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[3].u_channel/u_acq/u_ram/mem_reg[609]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.452304   0.452304
+  u_core/g_ch[3].u_channel/u_gen/cnt_reg[1]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.452304 r
+  u_core/g_ch[3].u_channel/u_gen/cnt_reg[1]/Q (DFCNQD1BWP40P140)
+                                                      0.059827   0.512131 r
+  u_core/g_ch[3].u_channel/u_gen/out_addr[1] (prn_code_gen)
+                                                      0.000000   0.512131 r
+  u_core/g_ch[3].u_channel/u_acq/code_waddr[1] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.512131 r
+  u_core/g_ch[3].u_channel/u_acq/u_ram/waddr[1] (code_ram_1)
+                                                      0.000000   0.512131 r
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U288/ZN (NR3D0P7BWP40P140)
+                                                      0.023016   0.535146 f
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U487/ZN (ND2D1BWP40P140)
+                                                      0.019708   0.554855 r
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U6216/ZN (OAI21D1BWP40P140)
+                                                      0.012134   0.566989 f
+  u_core/g_ch[3].u_channel/u_acq/u_ram/mem_reg[609]/D (DFQD1BWP40P140)
+                                                      0.000000   0.566989 f
+  data arrival time                                              0.566989
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.121148   1.121148
+  clock uncertainty                                   0.500000   1.621148
+  u_core/g_ch[3].u_channel/u_acq/u_ram/mem_reg[609]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.621148 r
+  library hold time                                   0.012868   1.634016
+  data required time                                             1.634016
+  --------------------------------------------------------------------------
+  data required time                                             1.634016
+  data arrival time                                              -0.566989
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.067027
+
+
+  Startpoint: u_core/g_ch[0].u_channel/u_gen/cnt_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[0].u_channel/u_acq/u_ram/mem_reg[609]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.491123   0.491123
+  u_core/g_ch[0].u_channel/u_gen/cnt_reg[1]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.491123 r
+  u_core/g_ch[0].u_channel/u_gen/cnt_reg[1]/Q (DFCNQD1BWP40P140)
+                                                      0.059827   0.550950 r
+  u_core/g_ch[0].u_channel/u_gen/out_addr[1] (prn_code_gen)
+                                                      0.000000   0.550950 r
+  u_core/g_ch[0].u_channel/u_acq/code_waddr[1] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.550950 r
+  u_core/g_ch[0].u_channel/u_acq/u_ram/waddr[1] (code_ram_1)
+                                                      0.000000   0.550950 r
+  u_core/g_ch[0].u_channel/u_acq/u_ram/U288/ZN (NR3D0P7BWP40P140)
+                                                      0.023016   0.573966 f
+  u_core/g_ch[0].u_channel/u_acq/u_ram/U487/ZN (ND2D1BWP40P140)
+                                                      0.019708   0.593674 r
+  u_core/g_ch[0].u_channel/u_acq/u_ram/U6216/ZN (OAI21D1BWP40P140)
+                                                      0.012134   0.605808 f
+  u_core/g_ch[0].u_channel/u_acq/u_ram/mem_reg[609]/D (DFQD1BWP40P140)
+                                                      0.000000   0.605808 f
+  data arrival time                                              0.605808
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.159963   1.159963
+  clock uncertainty                                   0.500000   1.659963
+  u_core/g_ch[0].u_channel/u_acq/u_ram/mem_reg[609]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.659963 r
+  library hold time                                   0.012868   1.672831
+  data required time                                             1.672831
+  --------------------------------------------------------------------------
+  data required time                                             1.672831
+  data arrival time                                              -0.605808
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.067023
+
+
+  Startpoint: u_core/g_ch[1].u_channel/u_gen/cnt_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[1].u_channel/u_acq/u_ram/mem_reg[609]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.491123   0.491123
+  u_core/g_ch[1].u_channel/u_gen/cnt_reg[1]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.491123 r
+  u_core/g_ch[1].u_channel/u_gen/cnt_reg[1]/Q (DFCNQD1BWP40P140)
+                                                      0.059827   0.550950 r
+  u_core/g_ch[1].u_channel/u_gen/out_addr[1] (prn_code_gen)
+                                                      0.000000   0.550950 r
+  u_core/g_ch[1].u_channel/u_acq/code_waddr[1] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.550950 r
+  u_core/g_ch[1].u_channel/u_acq/u_ram/waddr[1] (code_ram_1)
+                                                      0.000000   0.550950 r
+  u_core/g_ch[1].u_channel/u_acq/u_ram/U288/ZN (NR3D0P7BWP40P140)
+                                                      0.023016   0.573966 f
+  u_core/g_ch[1].u_channel/u_acq/u_ram/U487/ZN (ND2D1BWP40P140)
+                                                      0.019708   0.593674 r
+  u_core/g_ch[1].u_channel/u_acq/u_ram/U6216/ZN (OAI21D1BWP40P140)
+                                                      0.012134   0.605808 f
+  u_core/g_ch[1].u_channel/u_acq/u_ram/mem_reg[609]/D (DFQD1BWP40P140)
+                                                      0.000000   0.605808 f
+  data arrival time                                              0.605808
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.159963   1.159963
+  clock uncertainty                                   0.500000   1.659963
+  u_core/g_ch[1].u_channel/u_acq/u_ram/mem_reg[609]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.659963 r
+  library hold time                                   0.012868   1.672831
+  data required time                                             1.672831
+  --------------------------------------------------------------------------
+  data required time                                             1.672831
+  data arrival time                                              -0.605808
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.067023
+
+
+  Startpoint: u_core/g_ch[2].u_channel/u_gen/cnt_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[2].u_channel/u_acq/u_ram/mem_reg[609]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.491123   0.491123
+  u_core/g_ch[2].u_channel/u_gen/cnt_reg[1]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.491123 r
+  u_core/g_ch[2].u_channel/u_gen/cnt_reg[1]/Q (DFCNQD1BWP40P140)
+                                                      0.059827   0.550950 r
+  u_core/g_ch[2].u_channel/u_gen/out_addr[1] (prn_code_gen)
+                                                      0.000000   0.550950 r
+  u_core/g_ch[2].u_channel/u_acq/code_waddr[1] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.550950 r
+  u_core/g_ch[2].u_channel/u_acq/u_ram/waddr[1] (code_ram_1)
+                                                      0.000000   0.550950 r
+  u_core/g_ch[2].u_channel/u_acq/u_ram/U288/ZN (NR3D0P7BWP40P140)
+                                                      0.023016   0.573966 f
+  u_core/g_ch[2].u_channel/u_acq/u_ram/U487/ZN (ND2D1BWP40P140)
+                                                      0.019708   0.593674 r
+  u_core/g_ch[2].u_channel/u_acq/u_ram/U6216/ZN (OAI21D1BWP40P140)
+                                                      0.012134   0.605808 f
+  u_core/g_ch[2].u_channel/u_acq/u_ram/mem_reg[609]/D (DFQD1BWP40P140)
+                                                      0.000000   0.605808 f
+  data arrival time                                              0.605808
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.159963   1.159963
+  clock uncertainty                                   0.500000   1.659963
+  u_core/g_ch[2].u_channel/u_acq/u_ram/mem_reg[609]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.659963 r
+  library hold time                                   0.012868   1.672831
+  data required time                                             1.672831
+  --------------------------------------------------------------------------
+  data required time                                             1.672831
+  data arrival time                                              -0.605808
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.067023
+
+
+  Startpoint: u_core/g_ch[4].u_channel/u_gen/cnt_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[4].u_channel/u_acq/u_ram/mem_reg[609]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.491123   0.491123
+  u_core/g_ch[4].u_channel/u_gen/cnt_reg[1]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.491123 r
+  u_core/g_ch[4].u_channel/u_gen/cnt_reg[1]/Q (DFCNQD1BWP40P140)
+                                                      0.059827   0.550950 r
+  u_core/g_ch[4].u_channel/u_gen/out_addr[1] (prn_code_gen)
+                                                      0.000000   0.550950 r
+  u_core/g_ch[4].u_channel/u_acq/code_waddr[1] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.550950 r
+  u_core/g_ch[4].u_channel/u_acq/u_ram/waddr[1] (code_ram_1)
+                                                      0.000000   0.550950 r
+  u_core/g_ch[4].u_channel/u_acq/u_ram/U288/ZN (NR3D0P7BWP40P140)
+                                                      0.023016   0.573966 f
+  u_core/g_ch[4].u_channel/u_acq/u_ram/U487/ZN (ND2D1BWP40P140)
+                                                      0.019708   0.593674 r
+  u_core/g_ch[4].u_channel/u_acq/u_ram/U6216/ZN (OAI21D1BWP40P140)
+                                                      0.012134   0.605808 f
+  u_core/g_ch[4].u_channel/u_acq/u_ram/mem_reg[609]/D (DFQD1BWP40P140)
+                                                      0.000000   0.605808 f
+  data arrival time                                              0.605808
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.159963   1.159963
+  clock uncertainty                                   0.500000   1.659963
+  u_core/g_ch[4].u_channel/u_acq/u_ram/mem_reg[609]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.659963 r
+  library hold time                                   0.012868   1.672831
+  data required time                                             1.672831
+  --------------------------------------------------------------------------
+  data required time                                             1.672831
+  data arrival time                                              -0.605808
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.067023
+
+
+  Startpoint: u_core/g_ch[5].u_channel/u_gen/cnt_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[5].u_channel/u_acq/u_ram/mem_reg[609]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.491123   0.491123
+  u_core/g_ch[5].u_channel/u_gen/cnt_reg[1]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.491123 r
+  u_core/g_ch[5].u_channel/u_gen/cnt_reg[1]/Q (DFCNQD1BWP40P140)
+                                                      0.059827   0.550950 r
+  u_core/g_ch[5].u_channel/u_gen/out_addr[1] (prn_code_gen)
+                                                      0.000000   0.550950 r
+  u_core/g_ch[5].u_channel/u_acq/code_waddr[1] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.550950 r
+  u_core/g_ch[5].u_channel/u_acq/u_ram/waddr[1] (code_ram_1)
+                                                      0.000000   0.550950 r
+  u_core/g_ch[5].u_channel/u_acq/u_ram/U288/ZN (NR3D0P7BWP40P140)
+                                                      0.023016   0.573966 f
+  u_core/g_ch[5].u_channel/u_acq/u_ram/U487/ZN (ND2D1BWP40P140)
+                                                      0.019708   0.593674 r
+  u_core/g_ch[5].u_channel/u_acq/u_ram/U6216/ZN (OAI21D1BWP40P140)
+                                                      0.012134   0.605808 f
+  u_core/g_ch[5].u_channel/u_acq/u_ram/mem_reg[609]/D (DFQD1BWP40P140)
+                                                      0.000000   0.605808 f
+  data arrival time                                              0.605808
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.159963   1.159963
+  clock uncertainty                                   0.500000   1.659963
+  u_core/g_ch[5].u_channel/u_acq/u_ram/mem_reg[609]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.659963 r
+  library hold time                                   0.012868   1.672831
+  data required time                                             1.672831
+  --------------------------------------------------------------------------
+  data required time                                             1.672831
+  data arrival time                                              -0.605808
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.067023
+
+
+  Startpoint: u_core/g_ch[3].u_channel/u_gen/cnt_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[3].u_channel/u_acq/u_ram/mem_reg[642]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.452304   0.452304
+  u_core/g_ch[3].u_channel/u_gen/cnt_reg[3]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.452304 r
+  u_core/g_ch[3].u_channel/u_gen/cnt_reg[3]/Q (DFCNQD1BWP40P140)
+                                                      0.062283   0.514586 r
+  u_core/g_ch[3].u_channel/u_gen/out_addr[3] (prn_code_gen)
+                                                      0.000000   0.514586 r
+  u_core/g_ch[3].u_channel/u_acq/code_waddr[3] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.514586 r
+  u_core/g_ch[3].u_channel/u_acq/u_ram/waddr[3] (code_ram_1)
+                                                      0.000000   0.514586 r
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U223/ZN (NR3D0P7BWP40P140)
+                                                      0.024033   0.538620 f
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U226/ZN (ND2D1BWP40P140)
+                                                      0.023859   0.562479 r
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U3220/ZN (OAI21D1BWP40P140)
+                                                      0.013083   0.575562 f
+  u_core/g_ch[3].u_channel/u_acq/u_ram/mem_reg[642]/D (DFQD1BWP40P140)
+                                                      0.000000   0.575562 f
+  data arrival time                                              0.575562
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.121148   1.121148
+  clock uncertainty                                   0.500000   1.621148
+  u_core/g_ch[3].u_channel/u_acq/u_ram/mem_reg[642]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.621148 r
+  library hold time                                   0.012868   1.634016
+  data required time                                             1.634016
+  --------------------------------------------------------------------------
+  data required time                                             1.634016
+  data arrival time                                              -0.575562
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.058454
+
+
+  Startpoint: u_core/g_ch[0].u_channel/u_gen/cnt_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[0].u_channel/u_acq/u_ram/mem_reg[642]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.491123   0.491123
+  u_core/g_ch[0].u_channel/u_gen/cnt_reg[3]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.491123 r
+  u_core/g_ch[0].u_channel/u_gen/cnt_reg[3]/Q (DFCNQD1BWP40P140)
+                                                      0.062283   0.553406 r
+  u_core/g_ch[0].u_channel/u_gen/out_addr[3] (prn_code_gen)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[0].u_channel/u_acq/code_waddr[3] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[0].u_channel/u_acq/u_ram/waddr[3] (code_ram_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[0].u_channel/u_acq/u_ram/U223/ZN (NR3D0P7BWP40P140)
+                                                      0.024033   0.577439 f
+  u_core/g_ch[0].u_channel/u_acq/u_ram/U226/ZN (ND2D1BWP40P140)
+                                                      0.023859   0.601298 r
+  u_core/g_ch[0].u_channel/u_acq/u_ram/U3220/ZN (OAI21D1BWP40P140)
+                                                      0.013083   0.614381 f
+  u_core/g_ch[0].u_channel/u_acq/u_ram/mem_reg[642]/D (DFQD1BWP40P140)
+                                                      0.000000   0.614381 f
+  data arrival time                                              0.614381
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.159963   1.159963
+  clock uncertainty                                   0.500000   1.659963
+  u_core/g_ch[0].u_channel/u_acq/u_ram/mem_reg[642]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.659963 r
+  library hold time                                   0.012868   1.672831
+  data required time                                             1.672831
+  --------------------------------------------------------------------------
+  data required time                                             1.672831
+  data arrival time                                              -0.614381
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.058450
+
+
+  Startpoint: u_core/g_ch[1].u_channel/u_gen/cnt_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[1].u_channel/u_acq/u_ram/mem_reg[642]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.491123   0.491123
+  u_core/g_ch[1].u_channel/u_gen/cnt_reg[3]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.491123 r
+  u_core/g_ch[1].u_channel/u_gen/cnt_reg[3]/Q (DFCNQD1BWP40P140)
+                                                      0.062283   0.553406 r
+  u_core/g_ch[1].u_channel/u_gen/out_addr[3] (prn_code_gen)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[1].u_channel/u_acq/code_waddr[3] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[1].u_channel/u_acq/u_ram/waddr[3] (code_ram_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[1].u_channel/u_acq/u_ram/U223/ZN (NR3D0P7BWP40P140)
+                                                      0.024033   0.577439 f
+  u_core/g_ch[1].u_channel/u_acq/u_ram/U226/ZN (ND2D1BWP40P140)
+                                                      0.023859   0.601298 r
+  u_core/g_ch[1].u_channel/u_acq/u_ram/U3220/ZN (OAI21D1BWP40P140)
+                                                      0.013083   0.614381 f
+  u_core/g_ch[1].u_channel/u_acq/u_ram/mem_reg[642]/D (DFQD1BWP40P140)
+                                                      0.000000   0.614381 f
+  data arrival time                                              0.614381
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.159963   1.159963
+  clock uncertainty                                   0.500000   1.659963
+  u_core/g_ch[1].u_channel/u_acq/u_ram/mem_reg[642]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.659963 r
+  library hold time                                   0.012868   1.672831
+  data required time                                             1.672831
+  --------------------------------------------------------------------------
+  data required time                                             1.672831
+  data arrival time                                              -0.614381
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.058450
+
+
+  Startpoint: u_core/g_ch[2].u_channel/u_gen/cnt_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[2].u_channel/u_acq/u_ram/mem_reg[642]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.491123   0.491123
+  u_core/g_ch[2].u_channel/u_gen/cnt_reg[3]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.491123 r
+  u_core/g_ch[2].u_channel/u_gen/cnt_reg[3]/Q (DFCNQD1BWP40P140)
+                                                      0.062283   0.553406 r
+  u_core/g_ch[2].u_channel/u_gen/out_addr[3] (prn_code_gen)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[2].u_channel/u_acq/code_waddr[3] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[2].u_channel/u_acq/u_ram/waddr[3] (code_ram_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[2].u_channel/u_acq/u_ram/U223/ZN (NR3D0P7BWP40P140)
+                                                      0.024033   0.577439 f
+  u_core/g_ch[2].u_channel/u_acq/u_ram/U226/ZN (ND2D1BWP40P140)
+                                                      0.023859   0.601298 r
+  u_core/g_ch[2].u_channel/u_acq/u_ram/U3220/ZN (OAI21D1BWP40P140)
+                                                      0.013083   0.614381 f
+  u_core/g_ch[2].u_channel/u_acq/u_ram/mem_reg[642]/D (DFQD1BWP40P140)
+                                                      0.000000   0.614381 f
+  data arrival time                                              0.614381
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.159963   1.159963
+  clock uncertainty                                   0.500000   1.659963
+  u_core/g_ch[2].u_channel/u_acq/u_ram/mem_reg[642]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.659963 r
+  library hold time                                   0.012868   1.672831
+  data required time                                             1.672831
+  --------------------------------------------------------------------------
+  data required time                                             1.672831
+  data arrival time                                              -0.614381
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.058450
+
+
+  Startpoint: u_core/g_ch[4].u_channel/u_gen/cnt_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[4].u_channel/u_acq/u_ram/mem_reg[642]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.491123   0.491123
+  u_core/g_ch[4].u_channel/u_gen/cnt_reg[3]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.491123 r
+  u_core/g_ch[4].u_channel/u_gen/cnt_reg[3]/Q (DFCNQD1BWP40P140)
+                                                      0.062283   0.553406 r
+  u_core/g_ch[4].u_channel/u_gen/out_addr[3] (prn_code_gen)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[4].u_channel/u_acq/code_waddr[3] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[4].u_channel/u_acq/u_ram/waddr[3] (code_ram_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[4].u_channel/u_acq/u_ram/U223/ZN (NR3D0P7BWP40P140)
+                                                      0.024033   0.577439 f
+  u_core/g_ch[4].u_channel/u_acq/u_ram/U226/ZN (ND2D1BWP40P140)
+                                                      0.023859   0.601298 r
+  u_core/g_ch[4].u_channel/u_acq/u_ram/U3220/ZN (OAI21D1BWP40P140)
+                                                      0.013083   0.614381 f
+  u_core/g_ch[4].u_channel/u_acq/u_ram/mem_reg[642]/D (DFQD1BWP40P140)
+                                                      0.000000   0.614381 f
+  data arrival time                                              0.614381
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.159963   1.159963
+  clock uncertainty                                   0.500000   1.659963
+  u_core/g_ch[4].u_channel/u_acq/u_ram/mem_reg[642]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.659963 r
+  library hold time                                   0.012868   1.672831
+  data required time                                             1.672831
+  --------------------------------------------------------------------------
+  data required time                                             1.672831
+  data arrival time                                              -0.614381
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.058450
+
+
+  Startpoint: u_core/g_ch[5].u_channel/u_gen/cnt_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[5].u_channel/u_acq/u_ram/mem_reg[642]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.491123   0.491123
+  u_core/g_ch[5].u_channel/u_gen/cnt_reg[3]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.491123 r
+  u_core/g_ch[5].u_channel/u_gen/cnt_reg[3]/Q (DFCNQD1BWP40P140)
+                                                      0.062283   0.553406 r
+  u_core/g_ch[5].u_channel/u_gen/out_addr[3] (prn_code_gen)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[5].u_channel/u_acq/code_waddr[3] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[5].u_channel/u_acq/u_ram/waddr[3] (code_ram_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[5].u_channel/u_acq/u_ram/U223/ZN (NR3D0P7BWP40P140)
+                                                      0.024033   0.577439 f
+  u_core/g_ch[5].u_channel/u_acq/u_ram/U226/ZN (ND2D1BWP40P140)
+                                                      0.023859   0.601298 r
+  u_core/g_ch[5].u_channel/u_acq/u_ram/U3220/ZN (OAI21D1BWP40P140)
+                                                      0.013083   0.614381 f
+  u_core/g_ch[5].u_channel/u_acq/u_ram/mem_reg[642]/D (DFQD1BWP40P140)
+                                                      0.000000   0.614381 f
+  data arrival time                                              0.614381
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.159963   1.159963
+  clock uncertainty                                   0.500000   1.659963
+  u_core/g_ch[5].u_channel/u_acq/u_ram/mem_reg[642]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.659963 r
+  library hold time                                   0.012868   1.672831
+  data required time                                             1.672831
+  --------------------------------------------------------------------------
+  data required time                                             1.672831
+  data arrival time                                              -0.614381
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.058450
+
+
+  Startpoint: u_core/g_ch[3].u_channel/u_gen/cnt_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[3].u_channel/u_acq/u_ram/mem_reg[611]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.452304   0.452304
+  u_core/g_ch[3].u_channel/u_gen/cnt_reg[3]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.452304 r
+  u_core/g_ch[3].u_channel/u_gen/cnt_reg[3]/Q (DFCNQD1BWP40P140)
+                                                      0.062283   0.514586 r
+  u_core/g_ch[3].u_channel/u_gen/out_addr[3] (prn_code_gen)
+                                                      0.000000   0.514586 r
+  u_core/g_ch[3].u_channel/u_acq/code_waddr[3] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.514586 r
+  u_core/g_ch[3].u_channel/u_acq/u_ram/waddr[3] (code_ram_1)
+                                                      0.000000   0.514586 r
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U329/ZN (NR3D0P7BWP40P140)
+                                                      0.025261   0.539848 f
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U470/ZN (ND2D1BWP40P140)
+                                                      0.023798   0.563645 r
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U6218/ZN (OAI21D1BWP40P140)
+                                                      0.012731   0.576376 f
+  u_core/g_ch[3].u_channel/u_acq/u_ram/mem_reg[611]/D (DFQD1BWP40P140)
+                                                      0.000000   0.576376 f
+  data arrival time                                              0.576376
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.121148   1.121148
+  clock uncertainty                                   0.500000   1.621148
+  u_core/g_ch[3].u_channel/u_acq/u_ram/mem_reg[611]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.621148 r
+  library hold time                                   0.012868   1.634016
+  data required time                                             1.634016
+  --------------------------------------------------------------------------
+  data required time                                             1.634016
+  data arrival time                                              -0.576376
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.057639
+
+
+  Startpoint: u_core/g_ch[0].u_channel/u_gen/cnt_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[0].u_channel/u_acq/u_ram/mem_reg[611]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.491123   0.491123
+  u_core/g_ch[0].u_channel/u_gen/cnt_reg[3]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.491123 r
+  u_core/g_ch[0].u_channel/u_gen/cnt_reg[3]/Q (DFCNQD1BWP40P140)
+                                                      0.062283   0.553406 r
+  u_core/g_ch[0].u_channel/u_gen/out_addr[3] (prn_code_gen)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[0].u_channel/u_acq/code_waddr[3] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[0].u_channel/u_acq/u_ram/waddr[3] (code_ram_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[0].u_channel/u_acq/u_ram/U329/ZN (NR3D0P7BWP40P140)
+                                                      0.025261   0.578667 f
+  u_core/g_ch[0].u_channel/u_acq/u_ram/U470/ZN (ND2D1BWP40P140)
+                                                      0.023798   0.602465 r
+  u_core/g_ch[0].u_channel/u_acq/u_ram/U6218/ZN (OAI21D1BWP40P140)
+                                                      0.012731   0.615196 f
+  u_core/g_ch[0].u_channel/u_acq/u_ram/mem_reg[611]/D (DFQD1BWP40P140)
+                                                      0.000000   0.615196 f
+  data arrival time                                              0.615196
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.159963   1.159963
+  clock uncertainty                                   0.500000   1.659963
+  u_core/g_ch[0].u_channel/u_acq/u_ram/mem_reg[611]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.659963 r
+  library hold time                                   0.012868   1.672831
+  data required time                                             1.672831
+  --------------------------------------------------------------------------
+  data required time                                             1.672831
+  data arrival time                                              -0.615196
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.057636
+
+
+  Startpoint: u_core/g_ch[1].u_channel/u_gen/cnt_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[1].u_channel/u_acq/u_ram/mem_reg[611]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.491123   0.491123
+  u_core/g_ch[1].u_channel/u_gen/cnt_reg[3]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.491123 r
+  u_core/g_ch[1].u_channel/u_gen/cnt_reg[3]/Q (DFCNQD1BWP40P140)
+                                                      0.062283   0.553406 r
+  u_core/g_ch[1].u_channel/u_gen/out_addr[3] (prn_code_gen)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[1].u_channel/u_acq/code_waddr[3] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[1].u_channel/u_acq/u_ram/waddr[3] (code_ram_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[1].u_channel/u_acq/u_ram/U329/ZN (NR3D0P7BWP40P140)
+                                                      0.025261   0.578667 f
+  u_core/g_ch[1].u_channel/u_acq/u_ram/U470/ZN (ND2D1BWP40P140)
+                                                      0.023798   0.602465 r
+  u_core/g_ch[1].u_channel/u_acq/u_ram/U6218/ZN (OAI21D1BWP40P140)
+                                                      0.012731   0.615196 f
+  u_core/g_ch[1].u_channel/u_acq/u_ram/mem_reg[611]/D (DFQD1BWP40P140)
+                                                      0.000000   0.615196 f
+  data arrival time                                              0.615196
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.159963   1.159963
+  clock uncertainty                                   0.500000   1.659963
+  u_core/g_ch[1].u_channel/u_acq/u_ram/mem_reg[611]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.659963 r
+  library hold time                                   0.012868   1.672831
+  data required time                                             1.672831
+  --------------------------------------------------------------------------
+  data required time                                             1.672831
+  data arrival time                                              -0.615196
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.057636
+
+
+  Startpoint: u_core/g_ch[2].u_channel/u_gen/cnt_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[2].u_channel/u_acq/u_ram/mem_reg[611]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.491123   0.491123
+  u_core/g_ch[2].u_channel/u_gen/cnt_reg[3]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.491123 r
+  u_core/g_ch[2].u_channel/u_gen/cnt_reg[3]/Q (DFCNQD1BWP40P140)
+                                                      0.062283   0.553406 r
+  u_core/g_ch[2].u_channel/u_gen/out_addr[3] (prn_code_gen)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[2].u_channel/u_acq/code_waddr[3] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[2].u_channel/u_acq/u_ram/waddr[3] (code_ram_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[2].u_channel/u_acq/u_ram/U329/ZN (NR3D0P7BWP40P140)
+                                                      0.025261   0.578667 f
+  u_core/g_ch[2].u_channel/u_acq/u_ram/U470/ZN (ND2D1BWP40P140)
+                                                      0.023798   0.602465 r
+  u_core/g_ch[2].u_channel/u_acq/u_ram/U6218/ZN (OAI21D1BWP40P140)
+                                                      0.012731   0.615196 f
+  u_core/g_ch[2].u_channel/u_acq/u_ram/mem_reg[611]/D (DFQD1BWP40P140)
+                                                      0.000000   0.615196 f
+  data arrival time                                              0.615196
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.159963   1.159963
+  clock uncertainty                                   0.500000   1.659963
+  u_core/g_ch[2].u_channel/u_acq/u_ram/mem_reg[611]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.659963 r
+  library hold time                                   0.012868   1.672831
+  data required time                                             1.672831
+  --------------------------------------------------------------------------
+  data required time                                             1.672831
+  data arrival time                                              -0.615196
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.057636
+
+
+  Startpoint: u_core/g_ch[4].u_channel/u_gen/cnt_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[4].u_channel/u_acq/u_ram/mem_reg[611]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.491123   0.491123
+  u_core/g_ch[4].u_channel/u_gen/cnt_reg[3]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.491123 r
+  u_core/g_ch[4].u_channel/u_gen/cnt_reg[3]/Q (DFCNQD1BWP40P140)
+                                                      0.062283   0.553406 r
+  u_core/g_ch[4].u_channel/u_gen/out_addr[3] (prn_code_gen)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[4].u_channel/u_acq/code_waddr[3] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[4].u_channel/u_acq/u_ram/waddr[3] (code_ram_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[4].u_channel/u_acq/u_ram/U329/ZN (NR3D0P7BWP40P140)
+                                                      0.025261   0.578667 f
+  u_core/g_ch[4].u_channel/u_acq/u_ram/U470/ZN (ND2D1BWP40P140)
+                                                      0.023798   0.602465 r
+  u_core/g_ch[4].u_channel/u_acq/u_ram/U6218/ZN (OAI21D1BWP40P140)
+                                                      0.012731   0.615196 f
+  u_core/g_ch[4].u_channel/u_acq/u_ram/mem_reg[611]/D (DFQD1BWP40P140)
+                                                      0.000000   0.615196 f
+  data arrival time                                              0.615196
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.159963   1.159963
+  clock uncertainty                                   0.500000   1.659963
+  u_core/g_ch[4].u_channel/u_acq/u_ram/mem_reg[611]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.659963 r
+  library hold time                                   0.012868   1.672831
+  data required time                                             1.672831
+  --------------------------------------------------------------------------
+  data required time                                             1.672831
+  data arrival time                                              -0.615196
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.057636
+
+
+  Startpoint: u_core/g_ch[5].u_channel/u_gen/cnt_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[5].u_channel/u_acq/u_ram/mem_reg[611]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.491123   0.491123
+  u_core/g_ch[5].u_channel/u_gen/cnt_reg[3]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.491123 r
+  u_core/g_ch[5].u_channel/u_gen/cnt_reg[3]/Q (DFCNQD1BWP40P140)
+                                                      0.062283   0.553406 r
+  u_core/g_ch[5].u_channel/u_gen/out_addr[3] (prn_code_gen)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[5].u_channel/u_acq/code_waddr[3] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[5].u_channel/u_acq/u_ram/waddr[3] (code_ram_1)
+                                                      0.000000   0.553406 r
+  u_core/g_ch[5].u_channel/u_acq/u_ram/U329/ZN (NR3D0P7BWP40P140)
+                                                      0.025261   0.578667 f
+  u_core/g_ch[5].u_channel/u_acq/u_ram/U470/ZN (ND2D1BWP40P140)
+                                                      0.023798   0.602465 r
+  u_core/g_ch[5].u_channel/u_acq/u_ram/U6218/ZN (OAI21D1BWP40P140)
+                                                      0.012731   0.615196 f
+  u_core/g_ch[5].u_channel/u_acq/u_ram/mem_reg[611]/D (DFQD1BWP40P140)
+                                                      0.000000   0.615196 f
+  data arrival time                                              0.615196
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.159963   1.159963
+  clock uncertainty                                   0.500000   1.659963
+  u_core/g_ch[5].u_channel/u_acq/u_ram/mem_reg[611]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.659963 r
+  library hold time                                   0.012868   1.672831
+  data required time                                             1.672831
+  --------------------------------------------------------------------------
+  data required time                                             1.672831
+  data arrival time                                              -0.615196
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.057636
+
+
+  Startpoint: u_core/g_ch[3].u_channel/u_gen/cnt_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[3].u_channel/u_acq/u_ram/mem_reg[565]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.452304   0.452304
+  u_core/g_ch[3].u_channel/u_gen/cnt_reg[1]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.452304 r
+  u_core/g_ch[3].u_channel/u_gen/cnt_reg[1]/Q (DFCNQD1BWP40P140)
+                                                      0.059827   0.512131 r
+  u_core/g_ch[3].u_channel/u_gen/out_addr[1] (prn_code_gen)
+                                                      0.000000   0.512131 r
+  u_core/g_ch[3].u_channel/u_acq/code_waddr[1] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.512131 r
+  u_core/g_ch[3].u_channel/u_acq/u_ram/waddr[1] (code_ram_1)
+                                                      0.000000   0.512131 r
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U224/ZN (INVD1BWP40P140)
+                                                      0.011637   0.523767 f
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U246/ZN (ND2D1BWP40P140)
+                                                      0.009131   0.532898 r
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U276/ZN (NR2D1BWP40P140)
+                                                      0.015392   0.548290 f
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U819/ZN (ND2D1BWP40P140)
+                                                      0.021618   0.569908 r
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U6194/ZN (OAI21D1BWP40P140)
+                                                      0.012917   0.582825 f
+  u_core/g_ch[3].u_channel/u_acq/u_ram/mem_reg[565]/D (DFQD1BWP40P140)
+                                                      0.000000   0.582825 f
+  data arrival time                                              0.582825
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.121148   1.121148
+  clock uncertainty                                   0.500000   1.621148
+  u_core/g_ch[3].u_channel/u_acq/u_ram/mem_reg[565]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.621148 r
+  library hold time                                   0.012868   1.634016
+  data required time                                             1.634016
+  --------------------------------------------------------------------------
+  data required time                                             1.634016
+  data arrival time                                              -0.582825
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.051191
+
+
+  Startpoint: u_core/g_ch[3].u_channel/u_gen/cnt_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_core/g_ch[3].u_channel/u_acq/u_ram/mem_reg[629]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  prn_code_gen       ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_0         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  code_ram_1         ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  tracking_channel   ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_acquisition_64_33024_1
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+  bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                     ZeroWireload          tcbn28hpcplusbwp40p140ffg0p99vm40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    0.452304   0.452304
+  u_core/g_ch[3].u_channel/u_gen/cnt_reg[1]/CP (DFCNQD1BWP40P140)
+                                                      0.000000   0.452304 r
+  u_core/g_ch[3].u_channel/u_gen/cnt_reg[1]/Q (DFCNQD1BWP40P140)
+                                                      0.059827   0.512131 r
+  u_core/g_ch[3].u_channel/u_gen/out_addr[1] (prn_code_gen)
+                                                      0.000000   0.512131 r
+  u_core/g_ch[3].u_channel/u_acq/code_waddr[1] (bds_acquisition_64_33024_1)
+                                                      0.000000   0.512131 r
+  u_core/g_ch[3].u_channel/u_acq/u_ram/waddr[1] (code_ram_1)
+                                                      0.000000   0.512131 r
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U224/ZN (INVD1BWP40P140)
+                                                      0.011637   0.523767 f
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U246/ZN (ND2D1BWP40P140)
+                                                      0.009131   0.532898 r
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U276/ZN (NR2D1BWP40P140)
+                                                      0.015392   0.548290 f
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U819/ZN (ND2D1BWP40P140)
+                                                      0.021618   0.569908 r
+  u_core/g_ch[3].u_channel/u_acq/u_ram/U6230/ZN (OAI21D1BWP40P140)
+                                                      0.012917   0.582825 f
+  u_core/g_ch[3].u_channel/u_acq/u_ram/mem_reg[629]/D (DFQD1BWP40P140)
+                                                      0.000000   0.582825 f
+  data arrival time                                              0.582825
+
+  clock clk (rise edge)                               0.000000   0.000000
+  clock network delay (propagated)                    1.121148   1.121148
+  clock uncertainty                                   0.500000   1.621148
+  u_core/g_ch[3].u_channel/u_acq/u_ram/mem_reg[629]/CP (DFQD1BWP40P140)
+                                                      0.000000   1.621148 r
+  library hold time                                   0.012868   1.634016
+  data required time                                             1.634016
+  --------------------------------------------------------------------------
+  data required time                                             1.634016
+  data arrival time                                              -0.582825
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                               -1.051191
+
+
+1

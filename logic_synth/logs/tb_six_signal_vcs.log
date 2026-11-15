@@ -1,0 +1,27 @@
+Command: /temp2/proj/zyf/beidou/logic_synth/./build/vcs/tb_six_signal -l logs/tb_six_signal_vcs.log
+Chronologic VCS simulator copyright 1991-2020
+Contains Synopsys proprietary information.
+Compiler version R-2020.12-SP2_Full64; Runtime version R-2020.12-SP2_Full64;  Nov 14 14:02 2026
+STREAM n=1636800 capture=000000 sync=000000
+STREAM n=3273600 capture=111111 sync=000000
+STREAM n=4910400 capture=111111 sync=000000
+STREAM n=6547200 capture=111111 sync=111111
+STREAM n=8184000 capture=111111 sync=111111
+STREAM n=9820800 capture=111111 sync=111111
+STREAM n=11457600 capture=111111 sync=111111
+STREAM n=13094400 capture=111111 sync=111111
+STREAM n=14731200 capture=111111 sync=111111
+STREAM n=16368000 capture=111111 sync=111111
+REAL_IF CHANNEL 0 NAV_BITS 32 POLARITY 0
+REAL_IF CHANNEL 1 NAV_BITS 32 POLARITY 1
+REAL_IF CHANNEL 2 NAV_BITS 32 POLARITY 0
+REAL_IF CHANNEL 3 NAV_BITS 32 POLARITY 1
+REAL_IF CHANNEL 4 NAV_BITS 32 POLARITY 0
+REAL_IF CHANNEL 5 NAV_BITS 32 POLARITY 1
+TEST PASSED
+$finish called from file "sim/tb_six_signal.sv", line 76.
+$finish at simulation time         999986836376
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 999986836376 ps
+CPU Time:    142.940 seconds;       Data structure size:   0.6Mb
+Sat Nov 14 14:05:05 2026

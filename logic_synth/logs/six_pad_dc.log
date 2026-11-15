@@ -1,0 +1,2137 @@
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+                 Version R-2020.09 for linux64 - Aug 26, 2020 
+
+                    Copyright (c) 1988 - 2020 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+Initializing...
+# Six-channel pad-top synthesis at SS max / FF min using shared-channel bottom-up
+# mapping: maps the 6-times-instantiated channel design once, then maps the core
+# glue and 111 real PDDW04SDGZ_H_G signal PADs under constraints/pad_interface.sdc.
+set ::env(SYNTH_CORNER) SS
+SS
+set ::env(SYNTH_PAD) 1
+1
+source scripts/library.tcl
+/temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db /temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a ../rtl/include ../rtl/common . /cad/synopsys/syn/R-2020.09/libraries/syn /cad/synopsys/syn/R-2020.09/dw/syn_ver /cad/synopsys/syn/R-2020.09/dw/sim_ver
+proc main {} {
+    global CORE_SS CORE_FF PAD_SS PAD_FF
+    set requested 16
+    if {[info exists ::env(MAX_CORES)]} { set requested $::env(MAX_CORES) }
+    set available [string trim [exec /usr/bin/getconf _NPROCESSORS_ONLN]]
+    set used [expr {min(16, min($requested, $available))}]
+    set_host_options -max_cores $used
+    puts "HOST_CORES requested=$requested available=$available configured=$used"
+
+    file mkdir build/six_pad output/six_pad reports/six_pad
+    define_design_lib WORK -path build/six_pad
+
+    set RTL {}
+    set f [open rtl/core.f r]
+    while {[gets $f line] >= 0} {
+        set line [string trim $line]
+        if {$line ne "" && ![string match +* $line] && ![string match //* $line]} {
+            lappend RTL $line
+        }
+    }
+    close $f
+
+    if {![analyze -format sverilog $RTL]} { error "Core RTL analysis failed" }
+    if {![analyze -format sverilog -define SYNTH_PG_BIND rtl/bds_bb_6ch_pad_top.sv]} {
+        error "Pad-top RTL analysis failed"
+    }
+    if {![elaborate bds_bb_6ch_pad_top]} { error "Pad-top elaboration failed" }
+    current_design bds_bb_6ch_pad_top
+    if {![link]} { error "Pad-top link failed (unresolved reference)" }
+
+    # Remove unconnected logical PG placeholders so exported netlist matches the
+    # 5-pin tphn28hpcpgv18.v PAD simulation model specified in PAD库使用说明.docx.
+    remove_port [get_ports -quiet {POC VDD VSS VDDPST VSSPST}]
+    foreach_in_collection pn [get_nets -quiet {POC VDD VSS VDDPST VSSPST}] { remove_net $pn }
+
+    set cores [get_cells -hierarchical -filter {ref_name == bds_bb_6ch_core}]
+    set ch_cells [get_cells -hierarchical -filter {ref_name =~ bds_channel*}]
+    set pads [get_cells -hierarchical -filter {ref_name == PDDW04SDGZ_H_G}]
+    puts "SIX_PAD_ELAB cores=[sizeof_collection $cores] channels=[sizeof_collection $ch_cells] pads=[sizeof_collection $pads]"
+    if {[sizeof_collection $cores] != 1} { error "Expected 1 bds_bb_6ch_core instance" }
+    if {[sizeof_collection $ch_cells] != 6} { error "Expected 6 bds_channel instances" }
+    if {[sizeof_collection $pads] != 111} { error "Expected 111 PDDW04SDGZ_H_G signal PADs" }
+
+    set ch_design [get_attribute [index_collection $ch_cells 0] ref_name]
+    puts "SHARED_CHANNEL_DESIGN=$ch_design"
+
+    set ss_name [file rootname [file tail $CORE_SS]]
+    set ff_name [file rootname [file tail $CORE_FF]]
+    set pad_ss_name [file rootname [file tail $PAD_SS]]
+    set pad_ff_name [file rootname [file tail $PAD_FF]]
+
+    # Step 1: Map the shared single-channel design once at SS max / FF min
+    # (without set_fix_hold so Stage 1 preserves genuine pre-hold-repair timing).
+    current_design $ch_design
+    uniquify
+    if {![link]} { error "Channel link failed" }
+    set_min_library $CORE_SS -min_version $CORE_FF
+    set_operating_conditions -analysis_type bc_wc         -max ssg0p81v125c -max_library $ss_name         -min ffg0p99vm40c -min_library $ff_name
+    create_clock -name clk -period 61.0948191593 -waveform {0 30.5474095797} [get_ports clk]
+    set_clock_uncertainty 0.5 [get_clocks clk]
+    set_clock_transition 0.2 [get_clocks clk]
+    set_propagated_clock [get_clocks clk]
+    set ch_in [remove_from_collection [all_inputs] [get_ports {clk rst_n}]]
+    set_input_delay -clock clk -max 8.0 $ch_in
+    set_input_delay -clock clk -min 0.2 $ch_in
+    set_input_delay -clock clk -max 33.0 [get_ports rst_n]
+    set_input_delay -clock clk -min 30.0 [get_ports rst_n]
+    set_input_transition 0.2 [all_inputs]
+    set_output_delay -clock clk -max 8.0 [all_outputs]
+    set_output_delay -clock clk -min -0.5 [all_outputs]
+    set_load 0.05 [all_outputs]
+    set_max_transition 1.0 [current_design]
+    set_max_capacitance 0.1 [current_design]
+    set_max_fanout 16 [current_design]
+    set_auto_disable_drc_nets -clock false -on_clock_network false
+    set_fix_multiple_port_nets -all -buffer_constants
+
+    puts "CHANNEL_COMPILE_START time=[clock seconds]"
+    if {![compile_ultra -no_autoungroup]} { error "Channel SS/FF mapping failed" }
+    puts "CHANNEL_COMPILE_DONE time=[clock seconds]"
+    write -format ddc -hierarchy -output output/six_pad/channel_initial.ddc
+
+    # Step 2: Lock the mapped channel, map 6-channel core glue + PAD top under pad_interface.sdc.
+    set_dont_touch [get_designs $ch_design] true
+    current_design bds_bb_6ch_pad_top
+    if {![link]} { error "Top re-link failed" }
+    set_dont_touch [get_cells -hierarchical -filter {ref_name == PDDW04SDGZ_H_G}] true
+    set_min_library $CORE_SS -min_version $CORE_FF
+    set_min_library $PAD_SS -min_version $PAD_FF
+    set_operating_conditions -analysis_type bc_wc         -max ssg0p81v125c -max_library $ss_name         -min ffg0p99vm40c -min_library $ff_name
+
+    source constraints/pad_interface.sdc
+    # Keep Stage 1 as genuine pre-hold-repair baseline; finalize_six_pad.tcl performs
+    # area optimization + explicit hold/DRC closure and records before/after reports.
+    remove_attribute -quiet [get_clocks clk] fix_hold
+    set_auto_disable_drc_nets -clock false -on_clock_network false
+    set_fix_multiple_port_nets -all -buffer_constants
+
+    puts "TOP_COMPILE_START time=[clock seconds]"
+    if {![compile_ultra -no_autoungroup]} { error "Top glue mapping failed" }
+    puts "TOP_COMPILE_DONE time=[clock seconds]"
+
+    set unmapped [sizeof_collection [get_cells -hierarchical -filter "is_unmapped == true"]]
+    set pad_cnt  [sizeof_collection [get_cells -hierarchical -filter {ref_name == PDDW04SDGZ_H_G}]]
+    set ch_cnt   [sizeof_collection [get_cells -hierarchical -filter "ref_name == $ch_design"]]
+    puts "SIX_PAD_CHECK unmapped=$unmapped pads=$pad_cnt channels=$ch_cnt"
+    if {$unmapped != 0} { error "Unmapped cells remain: $unmapped" }
+    if {$pad_cnt != 111} { error "Signal pad count changed: $pad_cnt" }
+    if {$ch_cnt != 6} { error "Shared channel instance count changed: $ch_cnt" }
+
+    remove_attribute -quiet [get_designs $ch_design] dont_touch
+
+    redirect reports/six_pad/design_environment.rpt { report_design }
+    redirect reports/six_pad/check_design.rpt { check_design }
+    redirect reports/six_pad/check_timing.rpt { check_timing }
+    redirect reports/six_pad/qor.rpt { report_qor }
+    redirect reports/six_pad/area.rpt { report_area -hierarchy }
+    redirect reports/six_pad/setup.rpt { report_timing -delay_type max -max_paths 20 }
+    redirect reports/six_pad/hold.rpt { report_timing -delay_type min -max_paths 20 }
+    redirect reports/six_pad/constraints.rpt {
+        report_constraint -all_violators -max_delay -min_delay -max_transition -max_capacitance -max_fanout
+    }
+
+    write -format ddc -hierarchy -output output/six_pad/baseline.ddc
+    write -format verilog -hierarchy -output output/six_pad/baseline.v
+    write_sdc -nosplit output/six_pad/baseline.sdc
+    puts "SIX_PAD_DONE"
+}
+if {[catch {main} message]} {
+    puts stderr "FATAL: $message"
+    puts stderr $::errorInfo
+    exit 1
+}
+HOST_CORES requested=16 available=192 configured=16
+Running PRESTO HDLC
+Compiling source file ../rtl/common/carrier_lut.sv
+Opening include file ../rtl/include/b1i_params.svh
+Opening include file ../rtl/common/carrier_lut_table.svh
+Compiling source file ../rtl/common/prn_code_gen.sv
+Opening include file ../rtl/include/b1i_params.svh
+Compiling source file ../rtl/track/carrier_mixer_nco.sv
+Opening include file ../rtl/include/b1i_params.svh
+Compiling source file ../rtl/track/code_nco.sv
+Opening include file ../rtl/include/b1i_params.svh
+Compiling source file ../rtl/track/code_ram.sv
+Opening include file ../rtl/include/b1i_params.svh
+Compiling source file ../rtl/track/correlator_epl.sv
+Opening include file ../rtl/include/b1i_params.svh
+Compiling source file ../rtl/track/track_loop.sv
+Opening include file ../rtl/include/b1i_params.svh
+Compiling source file ../rtl/track/tracking_channel.sv
+Opening include file ../rtl/include/b1i_params.svh
+Compiling source file ../rtl/sync/nh_bit_sync.sv
+Opening include file ../rtl/include/b1i_params.svh
+Compiling source file ./rtl/bds_acquisition.sv
+Opening include file ../rtl/include/b1i_params.svh
+Compiling source file ./rtl/bds_channel.sv
+Opening include file ../rtl/include/b1i_params.svh
+Compiling source file ./rtl/bds_bb_6ch_core.sv
+Presto compilation completed successfully.
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ssg0p81v125c.db'
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ffg0p99vm40c.db'
+Loading db file '/cad/synopsys/syn/R-2020.09/libraries/syn/dw_foundation.sldb'
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.db'
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ffg0p99v1p98vm40c.db'
+Running PRESTO HDLC
+Compiling source file ./rtl/bds_bb_6ch_pad_top.sv
+Presto compilation completed successfully.
+Loading db file '/cad/synopsys/syn/R-2020.09/libraries/syn/gtech.db'
+Loading db file '/cad/synopsys/syn/R-2020.09/libraries/syn/standard.sldb'
+  Loading link library 'tcbn28hpcplusbwp40p140ssg0p81v125c'
+  Loading link library 'tcbn28hpcplusbwp40p140ffg0p99vm40c'
+  Loading link library 'tphn28hpcpgv18ssg0p81v1p62v125c'
+  Loading link library 'tphn28hpcpgv18ffg0p99v1p98vm40c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully. (bds_bb_6ch_pad_top)
+Elaborated 1 design.
+Current design is now 'bds_bb_6ch_pad_top'.
+Information: Building the design 'bds_bb_6ch_core'. (HDL-193)
+Warning:  ./rtl/bds_bb_6ch_core.sv:25: signed to unsigned conversion occurs. (VER-318)
+
+Statistics for case statements in always block at line 16 in file
+	'./rtl/bds_bb_6ch_core.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            17            |    auto/auto     |
+===============================================
+Presto compilation completed successfully. (bds_bb_6ch_core)
+Information: Building the design 'bds_channel' instantiated from design 'bds_bb_6ch_core' with
+	the parameters "ACQ_LANES=64,BUF_DEPTH=33024". (HDL-193)
+Warning:  ./rtl/bds_channel.sv:39: signed to unsigned conversion occurs. (VER-318)
+Warning:  ./rtl/bds_channel.sv:63: signed to unsigned conversion occurs. (VER-318)
+
+Statistics for case statements in always block at line 92 in file
+	'./rtl/bds_channel.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|           101            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine bds_channel_ACQ_LANES64_BUF_DEPTH33024 line 92 in file
+		'./rtl/bds_channel.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    pullin_ms_reg    | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      state_reg      | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       prn_reg       | Flip-flop |   6   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     dop_min_reg     | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    dop_step_reg     | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     n_bins_reg      | Flip-flop |   8   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   capture_ok_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    saw_lock_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+Information: Building the design 'prn_code_gen'. (HDL-193)
+
+Statistics for case statements in always block at line 87 in file
+	'../rtl/common/prn_code_gen.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            35            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine prn_code_gen line 87 in file
+		'../rtl/common/prn_code_gen.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     bad_prn_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|       g1_reg        | Flip-flop |   6   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       g1_reg        | Flip-flop |   5   |  Y  | N  | N  | Y  | N  | N  | N  |
+|       g2_reg        | Flip-flop |   6   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       g2_reg        | Flip-flop |   5   |  Y  | N  | N  | Y  | N  | N  | N  |
+|       ta_reg        | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       ta_reg        | Flip-flop |   1   |  N  | N  | N  | Y  | N  | N  | N  |
+|       tb_reg        | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       tb_reg        | Flip-flop |   1   |  N  | N  | N  | Y  | N  | N  | N  |
+|       tc_reg        | Flip-flop |   4   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       cnt_reg       | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       run_reg       | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|      done_reg       | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (prn_code_gen)
+Information: Building the design 'bds_acquisition' instantiated from design 'bds_channel_ACQ_LANES64_BUF_DEPTH33024' with
+	the parameters "N_LANES=64,BUF_DEPTH=33024,IF2_ONLY=1'h1". (HDL-193)
+Warning:  ./rtl/bds_acquisition.sv:84: signed to unsigned part selection occurs. (VER-318)
+Warning:  ./rtl/bds_acquisition.sv:86: unsigned to signed assignment occurs. (VER-318)
+Warning:  ./rtl/bds_acquisition.sv:103: signed to unsigned conversion occurs. (VER-318)
+Warning:  ./rtl/bds_acquisition.sv:138: signed to unsigned conversion occurs. (VER-318)
+Warning:  ./rtl/bds_acquisition.sv:139: signed to unsigned conversion occurs. (VER-318)
+Warning:  ./rtl/bds_acquisition.sv:160: signed to unsigned conversion occurs. (VER-318)
+Warning:  ./rtl/bds_acquisition.sv:161: signed to unsigned conversion occurs. (VER-318)
+Warning:  ./rtl/bds_acquisition.sv:166: signed to unsigned conversion occurs. (VER-318)
+Warning:  ./rtl/bds_acquisition.sv:222: signed to unsigned assignment occurs. (VER-318)
+Warning:  ./rtl/bds_acquisition.sv:230: signed to unsigned assignment occurs. (VER-318)
+Warning:  ./rtl/bds_acquisition.sv:232: signed to unsigned conversion occurs. (VER-318)
+Warning:  ./rtl/bds_acquisition.sv:264: signed to unsigned conversion occurs. (VER-318)
+Warning:  ./rtl/bds_acquisition.sv:310: signed to unsigned conversion occurs. (VER-318)
+Warning:  ./rtl/bds_acquisition.sv:316: signed to unsigned conversion occurs. (VER-318)
+Warning:  ./rtl/bds_acquisition.sv:356: signed to unsigned conversion occurs. (VER-318)
+Warning:  ./rtl/bds_acquisition.sv:360: signed to unsigned conversion occurs. (VER-318)
+Warning:  ./rtl/bds_acquisition.sv:373: signed to unsigned part selection occurs. (VER-318)
+Warning:  ./rtl/bds_acquisition.sv:390: signed to unsigned conversion occurs. (VER-318)
+
+Statistics for case statements in always block at line 235 in file
+	'./rtl/bds_acquisition.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|           255            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine bds_acquisition_64_33024_1 line 83 in file
+		'./rtl/bds_acquisition.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     buf_mem_reg     | Flip-flop | 66048 |  Y  | N  | N  | N  | N  | N  | N  |
+|      rd_q_reg       | Flip-flop |   3   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine bds_acquisition_64_33024_1 line 96 in file
+		'./rtl/bds_acquisition.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    delta_mod_reg    | Flip-flop |  14   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      delta_reg      | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine bds_acquisition_64_33024_1 line 168 in file
+		'./rtl/bds_acquisition.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      acc_q_reg      | Flip-flop | 1664  |  Y  | N  | N  | N  | N  | N  | N  |
+|       dl_reg        | Flip-flop |  252  |  Y  | N  | N  | N  | N  | N  | N  |
+|       bc_reg        | Flip-flop |  14   |  Y  | N  | N  | N  | N  | N  | N  |
+|       ncs_reg       | Flip-flop | 1792  |  Y  | N  | N  | N  | N  | N  | N  |
+|      acc_i_reg      | Flip-flop | 1664  |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine bds_acquisition_64_33024_1 line 235 in file
+		'./rtl/bds_acquisition.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    res_mean_reg     | Flip-flop |  28   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       st_reg        | Flip-flop |   4   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      done_reg       | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|      found_reg      | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|     wr_ptr_reg      | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     rd_addr_reg     | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      rd_en_reg      | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|       pv_reg        | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|        k_reg        | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       kd_reg        | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    nco_load_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|     cp_init_reg     | Flip-flop |  48   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     cur_dop_reg     | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       bin_reg       | Flip-flop |   8   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      pass_reg       | Flip-flop |  12   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       h0_reg        | Flip-flop |  13   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      lane_reg       | Flip-flop |   7   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      fine_reg       | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|      fbin_reg       | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    best_mag_reg     | Flip-flop |  28   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    fine_mag_reg     | Flip-flop |  28   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    best_mean_reg    | Flip-flop |  28   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     best_h_reg      | Flip-flop |  12   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     fine_h_reg      | Flip-flop |  12   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    best_dop_reg     | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    fine_dop_reg     | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   best_in_bin_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|     bin_sum_reg     | Flip-flop |  40   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       px_reg        | Flip-flop |  52   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      pend_reg       | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     nco_run_reg     | Flip-flop |  48   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     inc_ho_reg      | Flip-flop |  48   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   ho_carrier_reg    | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     res_dop_reg     | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      res_h_reg      | Flip-flop |  12   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    res_peak_reg     | Flip-flop |  28   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Statistics for MUX_OPs
+====================================================================
+|        block name/line         | Inputs | Outputs | # sel inputs |
+====================================================================
+| bds_acquisition_64_33024_1/305 |   64   |   28    |      6       |
+====================================================================
+Presto compilation completed successfully. (bds_acquisition_64_33024_1)
+Information: Building the design 'tracking_channel'. (HDL-193)
+Warning:  ../rtl/track/tracking_channel.sv:131: signed to unsigned conversion occurs. (VER-318)
+Warning:  ../rtl/track/tracking_channel.sv:132: signed to unsigned conversion occurs. (VER-318)
+
+Inferred memory devices in process
+	in routine tracking_channel line 121 in file
+		'../rtl/track/tracking_channel.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     dump_ms_reg     | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    freq_word_reg    | Flip-flop |  31   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    freq_word_reg    | Flip-flop |   1   |  N  | N  | N  | Y  | N  | N  | N  |
+|    code_inc_reg     | Flip-flop |  47   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    code_inc_reg     | Flip-flop |   1   |  N  | N  | N  | Y  | N  | N  | N  |
+|    partial_q_reg    | Flip-flop |   1   |  N  | N  | N  | Y  | N  | N  | N  |
+|  dump_partial_reg   | Flip-flop |   1   |  N  | N  | N  | Y  | N  | N  | N  |
+|      ms_q_reg       | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (tracking_channel)
+Information: Building the design 'nh_bit_sync'. (HDL-193)
+Warning:  ../rtl/sync/nh_bit_sync.sv:84: signed to unsigned assignment occurs. (VER-318)
+Warning:  ../rtl/sync/nh_bit_sync.sv:149: signed to unsigned conversion occurs. (VER-318)
+
+Inferred memory devices in process
+	in routine nh_bit_sync line 86 in file
+		'../rtl/sync/nh_bit_sync.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     mod_rem_reg     | Flip-flop |   5   |  Y  | N  | Y  | N  | N  | N  | N  |
+|        E_reg        | Flip-flop |  800  |  Y  | N  | Y  | N  | N  | N  | N  |
+|      hist_reg       | Flip-flop |  520  |  Y  | N  | Y  | N  | N  | N  | N  |
+|      nhist_reg      | Flip-flop |   5   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       m20_reg       | Flip-flop |   5   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      m_tag_reg      | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|        k_reg        | Flip-flop |   5   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       run_reg       | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|      corr_reg       | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      nblk_reg       | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    deciding_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|       di_reg        | Flip-flop |   5   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     best_i_reg      | Flip-flop |   5   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     best_v_reg      | Flip-flop |  40   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    second_v_reg     | Flip-flop |  40   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     synced_reg      | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    bit_phase_reg    | Flip-flop |   5   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    bit_valid_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|     bit_val_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|     bit_ms_reg      | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     bit_mag_reg     | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   sample_tag_reg    | Flip-flop |  64   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    phase_tag_reg    | Flip-flop |  48   |  Y  | N  | Y  | N  | N  | N  | N  |
+| bit_end_sample_reg  | Flip-flop |  64   |  Y  | N  | Y  | N  | N  | N  | N  |
+|  bit_end_phase_reg  | Flip-flop |  48   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    have_tag_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|  last_dump_ms_reg   | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    mod_busy_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    mod_step_reg     | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    mod_rest_reg     | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (nh_bit_sync)
+Information: Building the design 'carrier_mixer_nco'. (HDL-193)
+
+Inferred memory devices in process
+	in routine carrier_mixer_nco line 42 in file
+		'../rtl/track/carrier_mixer_nco.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      phase_reg      | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (carrier_mixer_nco)
+Information: Building the design 'code_nco'. (HDL-193)
+
+Inferred memory devices in process
+	in routine code_nco line 35 in file
+		'../rtl/track/code_nco.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      phase_reg      | Flip-flop |  48   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (code_nco)
+Information: Building the design 'code_ram'. (HDL-193)
+
+Inferred memory devices in process
+	in routine code_ram line 26 in file
+		'../rtl/track/code_ram.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       mem_reg       | Flip-flop | 2046  |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Statistics for MUX_OPs
+======================================================
+| block name/line  | Inputs | Outputs | # sel inputs |
+======================================================
+|   code_ram/30    |  2048  |    1    |      11      |
+|   code_ram/31    |  2048  |    1    |      11      |
+|   code_ram/32    |  2048  |    1    |      11      |
+======================================================
+Presto compilation completed successfully. (code_ram)
+Information: Building the design 'correlator_epl'. (HDL-193)
+
+Inferred memory devices in process
+	in routine correlator_epl line 42 in file
+		'../rtl/track/correlator_epl.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   dump_valid_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|     acc_i_e_reg     | Flip-flop |  26   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     acc_q_e_reg     | Flip-flop |  26   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     acc_i_p_reg     | Flip-flop |  26   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     acc_q_p_reg     | Flip-flop |  26   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     acc_i_l_reg     | Flip-flop |  26   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     acc_q_l_reg     | Flip-flop |  26   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    dump_i_e_reg     | Flip-flop |  26   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    dump_q_e_reg     | Flip-flop |  26   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    dump_i_p_reg     | Flip-flop |  26   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    dump_q_p_reg     | Flip-flop |  26   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    dump_i_l_reg     | Flip-flop |  26   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    dump_q_l_reg     | Flip-flop |  26   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (correlator_epl)
+Information: Building the design 'track_loop'. (HDL-193)
+Warning:  ../rtl/track/track_loop.sv:72: signed to unsigned part selection occurs. (VER-318)
+Warning:  ../rtl/track/track_loop.sv:85: signed to unsigned conversion occurs. (VER-318)
+Warning:  ../rtl/track/track_loop.sv:86: signed to unsigned conversion occurs. (VER-318)
+Warning:  ../rtl/track/track_loop.sv:91: signed to unsigned conversion occurs. (VER-318)
+Warning:  ../rtl/track/track_loop.sv:120: signed to unsigned conversion occurs. (VER-318)
+Warning:  ../rtl/track/track_loop.sv:122: signed to unsigned assignment occurs. (VER-318)
+Warning:  ../rtl/track/track_loop.sv:230: signed to unsigned conversion occurs. (VER-318)
+Warning:  ../rtl/track/track_loop.sv:231: signed to unsigned conversion occurs. (VER-318)
+Warning:  ../rtl/track/track_loop.sv:236: signed to unsigned assignment occurs. (VER-318)
+
+Statistics for case statements in always block at line 126 in file
+	'../rtl/track/track_loop.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            49            |    auto/auto     |
+===============================================
+
+Statistics for case statements in always block at line 136 in file
+	'../rtl/track/track_loop.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|           139            |    auto/auto     |
+===============================================
+
+Statistics for case statements in always block at line 165 in file
+	'../rtl/track/track_loop.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|           181            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine track_loop line 165 in file
+		'../rtl/track/track_loop.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    locked_q_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|      step_reg       | Flip-flop |   4   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       amp_reg       | Flip-flop |  28   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    have_amp_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    have_prev_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|       ipn_reg       | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       qpn_reg       | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    ipn_prev_reg     | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    qpn_prev_reg     | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      d_pll_reg      | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      d_fll_reg      | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      d_dll_reg      | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       t1_reg        | Flip-flop |  33   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      xprod_reg      | Flip-flop |  33   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      facc_reg       | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      dacc_reg       | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      p_pll_reg      | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      i_pll_reg      | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      f_fll_reg      | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      p_dll_reg      | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      blk_i_reg      | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      blk_q_reg      | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      blk_n_reg      | Flip-flop |   5   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      lcnt_reg       | Flip-flop |   4   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (track_loop)
+Information: Building the design 'carrier_lut'. (HDL-193)
+Warning:  ../rtl/common/carrier_lut_table.svh:1045: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+Warning:  ../rtl/common/carrier_lut_table.svh:15: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block at line 19 in file
+	'../rtl/common/carrier_lut.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            15            |    auto/auto     |
+===============================================
+
+Statistics for case statements in always block at line 20 in file
+	'../rtl/common/carrier_lut.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|           1045           |    auto/auto     |
+===============================================
+Presto compilation completed successfully. (carrier_lut)
+Current design is 'bds_bb_6ch_pad_top'.
+
+  Linking design 'bds_bb_6ch_pad_top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (13 designs)              /temp2/proj/zyf/beidou/logic_synth/bds_bb_6ch_pad_top.db, etc
+  tcbn28hpcplusbwp40p140ssg0p81v125c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ssg0p81v125c.db
+  tcbn28hpcplusbwp40p140ffg0p99vm40c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ffg0p99vm40c.db
+  dw_foundation.sldb (library) /cad/synopsys/syn/R-2020.09/libraries/syn/dw_foundation.sldb
+  tphn28hpcpgv18ssg0p81v1p62v125c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.db
+  tphn28hpcpgv18ffg0p99v1p98vm40c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ffg0p99v1p98vm40c.db
+
+Removing port 'POC' in design 'bds_bb_6ch_pad_top'.
+Removing port 'VDD' in design 'bds_bb_6ch_pad_top'.
+Removing port 'VSS' in design 'bds_bb_6ch_pad_top'.
+Removing port 'VDDPST' in design 'bds_bb_6ch_pad_top'.
+Removing port 'VSSPST' in design 'bds_bb_6ch_pad_top'.
+SIX_PAD_ELAB cores=1 channels=6 pads=111
+SHARED_CHANNEL_DESIGN=bds_channel_ACQ_LANES64_BUF_DEPTH33024
+Current design is 'bds_channel_ACQ_LANES64_BUF_DEPTH33024'.
+Information: Uniquified 2 instances of design 'carrier_mixer_nco'. (OPT-1056)
+Information: Uniquified 2 instances of design 'code_nco'. (OPT-1056)
+Information: Uniquified 2 instances of design 'code_ram'. (OPT-1056)
+Information: Uniquified 2 instances of design 'carrier_lut'. (OPT-1056)
+
+  Linking design 'bds_channel_ACQ_LANES64_BUF_DEPTH33024'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (17 designs)              /temp2/proj/zyf/beidou/logic_synth/bds_channel_ACQ_LANES64_BUF_DEPTH33024.db, etc
+  tcbn28hpcplusbwp40p140ssg0p81v125c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ssg0p81v125c.db
+  tcbn28hpcplusbwp40p140ffg0p99vm40c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ffg0p99vm40c.db
+  dw_foundation.sldb (library) /cad/synopsys/syn/R-2020.09/libraries/syn/dw_foundation.sldb
+  tphn28hpcpgv18ssg0p81v1p62v125c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.db
+  tphn28hpcpgv18ffg0p99v1p98vm40c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ffg0p99v1p98vm40c.db
+
+Using operating conditions 'ssg0p81v125c' found in library 'tcbn28hpcplusbwp40p140ssg0p81v125c'.
+Using operating conditions 'ffg0p99vm40c' found in library 'tcbn28hpcplusbwp40p140ffg0p99vm40c'.
+Warning: Converting ideal clock at 'clk' to propagated clock.  (UID-477)
+Information: set_input_delay values are added to the propagated clock skew. (TIM-113)
+Current design is 'bds_channel_ACQ_LANES64_BUF_DEPTH33024'.
+Current design is 'bds_channel_ACQ_LANES64_BUF_DEPTH33024'.
+Current design is 'bds_channel_ACQ_LANES64_BUF_DEPTH33024'.
+CHANNEL_COMPILE_START time=1794711929
+Information: Performing power optimization. (PWR-850)
+Alib files are up-to-date.
+Information: Running optimization using a maximum of 16 cores. (OPT-1500)
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | Q-2019.12-DWBB_201912.0 |     *     |
+| Licensed DW Building Blocks        | Q-2019.12-DWBB_201912.0 |     *     |
+============================================================================
+
+Information: Sequential output inversion is enabled.  SVF file must be used for formal verification. (OPT-1208)
+
+Information: There are 797 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+  Simplifying Design 'bds_channel_ACQ_LANES64_BUF_DEPTH33024'
+Information: The register 'u_nh/bit_end_phase_reg[0]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[1]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[2]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[3]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[4]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[5]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[6]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[7]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[8]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[9]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[10]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[11]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[12]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[13]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[14]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[15]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[16]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[17]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[18]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[19]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[20]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[21]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[22]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[23]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[24]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[25]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[26]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[27]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[28]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[29]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[30]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[31]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[32]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[33]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[34]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[35]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[36]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[37]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[38]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[39]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[40]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[41]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[42]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[43]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[44]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[45]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[46]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_phase_reg[47]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[0]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[1]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[2]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[3]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[4]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[5]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[6]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[7]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[8]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[9]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[10]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[11]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[12]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[13]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[14]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[15]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[16]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[17]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[18]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[19]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[20]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[21]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[22]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[23]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[24]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[25]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[26]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[27]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[28]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[29]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[30]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[31]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[32]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[33]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[34]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[35]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[36]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[37]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[38]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[39]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[40]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[41]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[42]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[43]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[44]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[45]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[46]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[47]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[48]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[49]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[50]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[51]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[52]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[53]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[54]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[55]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[56]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[57]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[58]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[59]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[60]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[61]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[62]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_end_sample_reg[63]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[0]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[1]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[2]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[3]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[4]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[5]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[6]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[7]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[8]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[9]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[10]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[11]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[12]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[13]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[14]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[15]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[16]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[17]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[18]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[19]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[20]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[21]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[22]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[23]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[24]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[25]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[26]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[27]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[28]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[29]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[30]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[31]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[32]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[33]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[34]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[35]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[36]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[37]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[38]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[39]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[40]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[41]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[42]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[43]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[44]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[45]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[46]' will be removed. (OPT-1207)
+Information: The register 'u_nh/phase_tag_reg[47]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[0]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[1]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[2]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[3]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[4]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[5]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[6]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[7]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[8]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[9]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[10]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[11]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[12]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[13]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[14]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[15]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[16]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[17]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[18]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[19]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[20]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[21]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[22]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[23]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[24]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[25]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[26]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[27]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[28]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[29]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[30]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[31]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[32]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[33]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[34]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[35]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[36]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[37]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[38]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[39]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[40]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[41]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[42]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[43]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[44]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[45]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[46]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[47]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[48]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[49]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[50]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[51]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[52]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[53]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[54]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[55]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[56]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[57]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[58]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[59]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[60]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[61]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[62]' will be removed. (OPT-1207)
+Information: The register 'u_nh/sample_tag_reg[63]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[0]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[1]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[2]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[3]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[4]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[5]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[6]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[7]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[8]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[9]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[10]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[11]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[12]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[13]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[14]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[15]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[16]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[17]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[18]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[19]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[20]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[21]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[22]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[23]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[24]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[25]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[26]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[27]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[28]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[29]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[30]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_mag_reg[31]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[0]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[1]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[2]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[3]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[4]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[5]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[6]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[7]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[8]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[9]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[10]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[11]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[12]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[13]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[14]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[15]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[16]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[17]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[18]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[19]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[20]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[21]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[22]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[23]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[24]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[25]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[26]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[27]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[28]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[29]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[30]' will be removed. (OPT-1207)
+Information: The register 'u_nh/bit_ms_reg[31]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[0]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[1]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[2]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[3]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[4]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[5]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[6]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[7]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[8]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[9]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[10]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[11]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[12]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[13]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[14]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[15]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[16]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[17]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[18]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[19]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[20]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[21]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[22]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[23]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[24]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[25]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[26]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[27]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[28]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[29]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[30]' will be removed. (OPT-1207)
+Information: The register 'u_nh/m_tag_reg[31]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[0]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[1]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[2]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[3]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[4]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[5]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[6]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[7]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[8]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[9]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[10]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[11]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[12]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[13]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[14]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[15]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[16]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[17]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[18]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[19]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[20]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[21]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[22]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[23]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[24]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[25]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[26]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_peak_reg[27]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_h_reg[0]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_h_reg[1]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_h_reg[2]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_h_reg[3]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_h_reg[4]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_h_reg[5]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_h_reg[6]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_h_reg[7]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_h_reg[8]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_h_reg[9]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_h_reg[10]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_h_reg[11]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[0]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[1]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[2]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[3]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[4]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[5]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[6]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[7]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[8]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[9]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[10]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[11]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[12]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[13]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[14]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[15]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[16]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[17]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[18]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[19]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[20]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[21]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[22]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[23]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[24]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[25]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[26]' will be removed. (OPT-1207)
+Information: The register 'u_acq/res_mean_reg[27]' will be removed. (OPT-1207)
+Information: The register 'u_gen/bad_prn_reg' will be removed. (OPT-1207)
+
+Loaded alib file '/temp2/proj/zyf/beidou/logic_synth/build/alib_cache/alib-52/tcbn28hpcplusbwp40p140ssg0p81v125c.db.alib'
+Information: State dependent leakage is now switched from on to off.
+
+  Beginning Pass 1 Mapping
+  ------------------------
+............................................................
+.............
+  Processing 'bds_acquisition_64_33024_1'
+Information: Added key list 'DesignWare' to design 'bds_acquisition_64_33024_1'. (DDB-72)
+Information: The register 'cp_init_reg[35]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[34]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[33]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[32]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[31]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[30]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[29]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[28]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[27]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[26]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[25]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[24]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[23]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[22]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[21]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[20]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[19]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[18]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[17]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[16]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[15]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[14]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[13]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[12]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[11]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[10]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[9]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[8]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[7]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[6]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[5]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[4]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[3]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[2]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[1]' is a constant and will be removed. (OPT-1206)
+Information: The register 'cp_init_reg[0]' is a constant and will be removed. (OPT-1206)
+Information: The register 'rd_q_reg[0]' is a constant and will be removed. (OPT-1206)
+ Implement Synthetic for 'bds_acquisition_64_33024_1'.
+Memory usage for J1 task 6652 Mbytes -- main task 3272 Mbytes.
+  Processing 'carrier_lut_0'
+ Implement Synthetic for 'carrier_lut_0'.
+Memory usage for J2 task 3272 Mbytes -- main task 3272 Mbytes.
+  Processing 'code_ram_0'
+ Implement Synthetic for 'code_ram_0'.
+Information: Added key list 'DesignWare' to design 'code_ram_0'. (DDB-72)
+Memory usage for J3 task 3272 Mbytes -- main task 3272 Mbytes.
+  Processing 'code_ram_1'
+ Implement Synthetic for 'code_ram_1'.
+Information: Added key list 'DesignWare' to design 'code_ram_1'. (DDB-72)
+Memory usage for J4 task 3272 Mbytes -- main task 3272 Mbytes.
+  Processing 'nh_bit_sync'
+Information: Added key list 'DesignWare' to design 'nh_bit_sync'. (DDB-72)
+ Implement Synthetic for 'nh_bit_sync'.
+Memory usage for J5 task 3272 Mbytes -- main task 3272 Mbytes.
+  Processing 'track_loop'
+Information: Added key list 'DesignWare' to design 'track_loop'. (DDB-72)
+Information: In design 'track_loop', the register 'i_pll_reg[30]' is removed because it is merged to 'i_pll_reg[31]'. (OPT-1215)
+Information: In design 'track_loop', the register 'f_fll_reg[30]' is removed because it is merged to 'f_fll_reg[31]'. (OPT-1215)
+ Implement Synthetic for 'track_loop'.
+Memory usage for J6 task 3272 Mbytes -- main task 3272 Mbytes.
+  Processing 'correlator_epl'
+ Implement Synthetic for 'correlator_epl'.
+Memory usage for J7 task 3272 Mbytes -- main task 3272 Mbytes.
+  Processing 'tracking_channel'
+ Implement Synthetic for 'tracking_channel'.
+Information: Added key list 'DesignWare' to design 'tracking_channel'. (DDB-72)
+  Processing 'carrier_mixer_nco_1'
+ Implement Synthetic for 'carrier_mixer_nco_1'.
+Memory usage for J8 task 3272 Mbytes -- main task 3272 Mbytes.
+  Processing 'prn_code_gen'
+ Implement Synthetic for 'prn_code_gen'.
+  Processing 'code_nco_0'
+ Implement Synthetic for 'code_nco_0'.
+  Processing 'code_nco_1'
+ Implement Synthetic for 'code_nco_1'.
+  Processing 'carrier_mixer_nco_0'
+ Implement Synthetic for 'carrier_mixer_nco_0'.
+Memory usage for J9 task 3272 Mbytes -- main task 3272 Mbytes.
+  Processing 'bds_channel_ACQ_LANES64_BUF_DEPTH33024'
+ Implement Synthetic for 'bds_channel_ACQ_LANES64_BUF_DEPTH33024'.
+Information: Added key list 'DesignWare' to design 'bds_channel_ACQ_LANES64_BUF_DEPTH33024'. (DDB-72)
+Memory usage for J10 task 3272 Mbytes -- main task 3272 Mbytes.
+
+  Updating timing information
+Information: Changed minimum wire load model for 'bds_channel_ACQ_LANES64_BUF_DEPTH33024_DW01_inc_J10_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_channel_ACQ_LANES64_BUF_DEPTH33024_DP_OP_46J10_122_5701_J10_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_channel_ACQ_LANES64_BUF_DEPTH33024_DP_OP_47J10_123_5933_J10_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_channel_ACQ_LANES64_BUF_DEPTH33024_DP_OP_48J10_124_3618_J10_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'nh_bit_sync_DW01_inc_J5_4' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'nh_bit_sync_DW_cmp_J5_8' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'nh_bit_sync_DW01_inc_J5_3' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'nh_bit_sync_DW01_add_J5_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'nh_bit_sync_DW01_inc_J5_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'nh_bit_sync_DW01_inc_J5_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'nh_bit_sync_DW_cmp_J5_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'nh_bit_sync_DW_cmp_J5_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'nh_bit_sync_DW01_inc_J5_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'nh_bit_sync_DW_cmp_J5_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'nh_bit_sync_DP_OP_1729J5_122_5937_J5_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'nh_bit_sync_DP_OP_1730J5_123_9008_J5_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'nh_bit_sync' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DP_OP_32J8_126_6950_J8_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DP_OP_31J8_125_6950_J8_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DW01_inc_J8_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DP_OP_31J8_122_2197_J8_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DP_OP_32J8_123_7120_J8_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_sub_J6_5' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_sub_J6_4' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_J6_3' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_sub_J6_3' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_sub_J6_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_sub_J6_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_J6_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_J6_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW_cmp_J6_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_inc_J6_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DP_OP_206J6_122_2257_J6_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DP_OP_207J6_123_2257_J6_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DP_OP_208J6_124_2228_J6_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DP_OP_209J6_125_808_J6_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DP_OP_210J6_126_5948_J6_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DP_OP_211J6_127_3585_J6_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DP_OP_212J6_128_1020_J6_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DP_OP_213J6_129_4193_J6_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'correlator_epl_DP_OP_50J7_122_2089_J7_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'correlator_epl_DP_OP_51J7_123_2089_J7_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'correlator_epl' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'code_ram_0_MUX_OP_2048_11_1_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'code_ram_0_MUX_OP_2048_11_1_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'code_ram_0_MUX_OP_2048_11_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'code_ram_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'code_nco_0_DP_OP_8J9_122_3143_J9_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'code_nco_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'carrier_mixer_nco_0_DW01_add_J9_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'carrier_mixer_nco_0_DW_mult_tc_J9_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'carrier_mixer_nco_0_DP_OP_7J9_124_8430_J9_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'carrier_lut_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'carrier_mixer_nco_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67617J1_203_7866_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67616J1_202_7166_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67615J1_201_7166_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67616J1_198_7145_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_inc_J1_7' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_inc_J1_6' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_63' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_67' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_62' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_66' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_61' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_65' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_60' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_64' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_59' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_63' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_58' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_62' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_57' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_61' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_56' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_60' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_55' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_59' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_54' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_58' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_53' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_57' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_52' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_56' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_51' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_55' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_50' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_54' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_49' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_53' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_48' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_52' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_47' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_51' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_46' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_50' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_45' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_49' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_44' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_48' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_43' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_47' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_42' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_46' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_41' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_45' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_40' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_44' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_39' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_43' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_38' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_42' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_37' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_41' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_36' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_40' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_35' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_39' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_34' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_38' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_33' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_37' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_32' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_36' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_31' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_35' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_30' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_34' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_29' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_33' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_28' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_32' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_27' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_31' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_26' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_30' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_25' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_29' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_24' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_28' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_23' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_27' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_22' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_26' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_21' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_25' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_20' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_24' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_19' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_23' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_18' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_22' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_17' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_21' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_16' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_20' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_15' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_19' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_14' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_18' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_13' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_17' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_12' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_16' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_11' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_15' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_10' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_14' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_9' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_13' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_8' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_12' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_7' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_11' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_6' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_10' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_5' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_9' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_4' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_8' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_3' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_7' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_6' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_5' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_sub_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_4' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_inc_J1_5' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_inc_J1_4' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_inc_J1_3' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW_cmp_J1_4' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW_cmp_J1_3' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_J1_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_inc_J1_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_inc_J1_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_inc_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67626J1_122_6300_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67627J1_123_1180_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67628J1_124_1180_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67629J1_125_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67630J1_126_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67631J1_127_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67632J1_128_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67633J1_129_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67634J1_130_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67635J1_131_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67636J1_132_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67637J1_133_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67638J1_134_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67639J1_135_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67640J1_136_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67641J1_137_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67642J1_138_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67643J1_139_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67644J1_140_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67645J1_141_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67646J1_142_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67647J1_143_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67648J1_144_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67649J1_145_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67650J1_146_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67651J1_147_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67652J1_148_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67653J1_149_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67654J1_150_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67655J1_151_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67656J1_152_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67657J1_153_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67658J1_154_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67659J1_155_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67660J1_156_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67661J1_157_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67662J1_158_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67663J1_159_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67664J1_160_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67665J1_161_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67666J1_162_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67667J1_163_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67668J1_164_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67669J1_165_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67670J1_166_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67671J1_167_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67672J1_168_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67673J1_169_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67674J1_170_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67675J1_171_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67676J1_172_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67677J1_173_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67678J1_174_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67679J1_175_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67680J1_176_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67681J1_177_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67682J1_178_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67683J1_179_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67684J1_180_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67685J1_181_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67686J1_182_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67687J1_183_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67688J1_184_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67689J1_185_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67690J1_186_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67691J1_187_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67692J1_188_2692_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67693J1_189_8401_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67694J1_190_376_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67695J1_191_3292_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67696J1_192_3298_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67697J1_193_5803_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_MUX_OP_64_6_28' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_67630J1_204_8638_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_RSOP_67625' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DP_OP_987J1_194_4306_J1_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_RSOP_67622' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'code_ram_1_MUX_OP_2048_11_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'code_ram_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'code_nco_1_DP_OP_8J9_123_4423_J9_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'code_nco_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'carrier_mixer_nco_1_DW01_add_J8_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'carrier_mixer_nco_1_DW_mult_tc_J8_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'carrier_mixer_nco_1_DP_OP_7J8_127_323_J8_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'carrier_lut_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'carrier_mixer_nco_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'prn_code_gen_DW01_inc_J9_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'prn_code_gen' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_channel_ACQ_LANES64_BUF_DEPTH33024' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Updating design information... (UID-85)
+Information: Input delay ('fall') on clock port 'clk' will be added to the clock's propagated skew. (TIM-112)
+Information: Input delay ('rise') on clock port 'clk' will be added to the clock's propagated skew. (TIM-112)
+Information: The library cell 'TIELBWP40P140' in the library 'tcbn28hpcplusbwp40p140ssg0p81v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'TIEHBWP40P140' in the library 'tcbn28hpcplusbwp40p140ssg0p81v125c' is not characterized for internal power. (PWR-536)
+Information: The target library(s) contains cell(s), other than black boxes, that are not characterized for internal power. (PWR-24)
+Information: Complementing port 'busy' in design 'prn_code_gen'.
+	 The new name of the port is 'busy_BAR'. (OPT-319)
+Information: Complementing port 'out_we' in design 'prn_code_gen'.
+	 The new name of the port is 'out_we_BAR'. (OPT-319)
+Information: Complementing port 'dump_valid' in design 'nh_bit_sync'.
+	 The new name of the port is 'dump_valid_BAR'. (OPT-319)
+Information: Complementing port 'load' in design 'carrier_mixer_nco_1'.
+	 The new name of the port is 'load_BAR'. (OPT-319)
+Information: Complementing port 'load' in design 'code_nco_1'.
+	 The new name of the port is 'load_BAR'. (OPT-319)
+Information: The register 'u_acq/inc_ho_reg[35]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_acq/inc_ho_reg[36]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_acq/inc_ho_reg[37]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_acq/inc_ho_reg[38]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_acq/inc_ho_reg[39]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_acq/inc_ho_reg[40]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_acq/inc_ho_reg[41]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_acq/inc_ho_reg[42]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_acq/inc_ho_reg[43]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_acq/inc_ho_reg[44]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_acq/inc_ho_reg[45]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_acq/inc_ho_reg[46]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_acq/inc_ho_reg[47]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_track/code_inc_reg[47]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_track/code_inc_reg[46]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_track/code_inc_reg[45]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_track/code_inc_reg[44]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_track/code_inc_reg[43]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_track/code_inc_reg[42]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_track/code_inc_reg[41]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_track/code_inc_reg[40]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_track/code_inc_reg[39]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_track/code_inc_reg[38]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_track/code_inc_reg[37]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_track/code_inc_reg[36]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_track/code_inc_reg[35]' is a constant and will be removed. (OPT-1206)
+
+  Beginning Mapping Optimizations  (Ultra High effort)
+  -------------------------------
+Information: Added key list 'DesignWare' to design 'prn_code_gen'. (DDB-72)
+Information: Added key list 'DesignWare' to design 'carrier_mixer_nco_0'. (DDB-72)
+Information: Added key list 'DesignWare' to design 'code_nco_0'. (DDB-72)
+Information: Added key list 'DesignWare' to design 'correlator_epl'. (DDB-72)
+.....................................
+Memory usage for J11 task 3272 Mbytes -- main task 3272 Mbytes.
+Information: The register 'u_track/u_loop/blk_q_reg[31]' will be removed. (OPT-1207)
+Information: Changed minimum wire load model for 'bds_channel_ACQ_LANES64_BUF_DEPTH33024_DW01_add_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_channel_ACQ_LANES64_BUF_DEPTH33024_DW01_add_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_channel_ACQ_LANES64_BUF_DEPTH33024_DW01_add_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'nh_bit_sync_DW01_add_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'nh_bit_sync_DW01_add_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DW01_add_6' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DW01_add_5' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DW01_add_4' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DW01_add_3' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DW01_add_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DW01_add_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DW01_add_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_56' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_55' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_54' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_53' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_52' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_51' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_50' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_49' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_48' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_47' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_46' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_45' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_44' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_43' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_42' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_41' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_40' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_39' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_38' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_37' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_36' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_35' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_34' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_33' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_32' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_31' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_30' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_29' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_28' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_27' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_26' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_25' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_24' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_23' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_22' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_21' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_20' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_19' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_18' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_17' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_16' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_15' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_14' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_13' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_12' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_11' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_10' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_9' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_8' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_7' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_6' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_5' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_4' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_3' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'correlator_epl_DW01_add_5' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'correlator_epl_DW01_add_4' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'correlator_epl_DW01_add_3' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'correlator_epl_DW01_add_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'correlator_epl_DW01_add_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'correlator_epl_DW01_add_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'code_nco_0_DW01_add_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'carrier_mixer_nco_0_DW01_add_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'carrier_mixer_nco_0_DW01_add_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'carrier_mixer_nco_0_DW01_add_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_10' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_9' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_8' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_7' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_6' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_5' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_4' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_3' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+  Mapping Optimization (Phase 1)
+Information: Changed minimum wire load model for 'bds_channel_ACQ_LANES64_BUF_DEPTH33024_DW01_add_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_channel_ACQ_LANES64_BUF_DEPTH33024_DW01_add_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_channel_ACQ_LANES64_BUF_DEPTH33024_DW01_add_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'nh_bit_sync_DW01_add_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'nh_bit_sync_DW01_add_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DW01_add_6' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DW01_add_5' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DW01_add_4' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DW01_add_3' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DW01_add_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DW01_add_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'tracking_channel_DW01_add_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_56' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_55' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_54' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_53' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_52' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_51' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_50' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_49' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_48' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_47' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_46' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_45' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_44' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_43' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_42' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_41' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_40' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_39' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_38' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_37' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_36' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_35' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_34' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_33' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_32' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_31' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_30' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_29' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_28' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_27' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_26' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_25' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_24' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_23' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_22' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_21' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_20' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_19' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_18' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_17' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_16' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_15' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_14' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_13' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_12' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_11' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_10' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_9' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_8' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_7' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_6' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_5' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_4' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_3' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'track_loop_DW01_add_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'correlator_epl_DW01_add_5' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'correlator_epl_DW01_add_4' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'correlator_epl_DW01_add_3' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'correlator_epl_DW01_add_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'correlator_epl_DW01_add_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'correlator_epl_DW01_add_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'code_nco_0_DW01_add_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'carrier_mixer_nco_0_DW01_add_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'carrier_mixer_nco_0_DW01_add_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'carrier_mixer_nco_0_DW01_add_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_10' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_9' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_8' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_7' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_6' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_5' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_4' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_3' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_2' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_1' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_acquisition_64_33024_1_DW01_add_0' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Added key list 'DesignWare' to design 'carrier_mixer_nco_1'. (DDB-72)
+Information: Added key list 'DesignWare' to design 'code_nco_1'. (DDB-72)
+Information: The register 'pullin_ms_reg[22]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[23]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[24]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[25]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[26]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[27]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[28]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[29]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[30]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[11]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[12]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[13]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[14]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[15]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[16]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[17]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[18]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[19]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[20]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[31]' is a constant and will be removed. (OPT-1206)
+Information: The register 'pullin_ms_reg[21]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_track/u_loop/amp_reg[27]' is a constant and will be removed. (OPT-1206)
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:22:39  351080.5      0.00       0.0     595.2                           7095538.0000
+    0:23:03  351012.3      0.00       0.0     672.2                           7093954.0000
+
+  Beginning Constant Register Removal
+  -----------------------------------
+
+  Beginning Global Optimizations
+  ------------------------------
+  Numerical Synthesis (Phase 1)
+  Numerical Synthesis (Phase 2)
+  Global Optimization (Phase 1)
+  Global Optimization (Phase 2)
+  Global Optimization (Phase 3)
+  Global Optimization (Phase 4)
+  Global Optimization (Phase 5)
+  Global Optimization (Phase 6)
+  Global Optimization (Phase 7)
+  Global Optimization (Phase 8)
+  Global Optimization (Phase 9)
+  Global Optimization (Phase 10)
+  Global Optimization (Phase 11)
+  Global Optimization (Phase 12)
+  Global Optimization (Phase 13)
+  Global Optimization (Phase 14)
+  Global Optimization (Phase 15)
+  Global Optimization (Phase 16)
+  Global Optimization (Phase 17)
+  Global Optimization (Phase 18)
+  Global Optimization (Phase 19)
+  Global Optimization (Phase 20)
+  Global Optimization (Phase 21)
+  Global Optimization (Phase 22)
+  Global Optimization (Phase 23)
+  Global Optimization (Phase 24)
+  Global Optimization (Phase 25)
+  Global Optimization (Phase 26)
+  Global Optimization (Phase 27)
+  Global Optimization (Phase 28)
+  Global Optimization (Phase 29)
+  Global Optimization (Phase 30)
+  Global Optimization (Phase 31)
+  Global Optimization (Phase 32)
+  Global Optimization (Phase 33)
+  Global Optimization (Phase 34)
+  Global Optimization (Phase 35)
+Information: Input delay ('fall') on clock port 'clk' will be added to the clock's propagated skew. (TIM-112)
+Information: Input delay ('rise') on clock port 'clk' will be added to the clock's propagated skew. (TIM-112)
+
+  Beginning Isolate Ports
+  -----------------------
+
+  Beginning Delay Optimization
+  ----------------------------
+    0:26:39  305909.5      0.00       0.0     665.0                           5055158.0000
+    0:26:39  305909.5      0.00       0.0     665.0                           5055158.0000
+    0:26:39  305909.5      0.00       0.0     665.0                           5055158.0000
+    0:26:51  305908.3      0.00       0.0     665.0                           5055121.5000
+...
+Memory usage for J12 task 3272 Mbytes -- main task 3272 Mbytes.
+    0:28:06  305736.0      0.00       0.0     660.0                           5051631.5000
+    0:28:33  305734.0      0.00       0.0     659.0                           5051591.0000
+
+  Beginning WLM Backend Optimization
+  --------------------------------------
+...
+Memory usage for J13 task 3272 Mbytes -- main task 3272 Mbytes.
+    0:29:48  305736.3      0.00       0.0     659.0                           5055833.5000
+    0:30:18  305373.3      0.00       0.0     659.0                           5042572.5000
+    0:31:52  305359.5      0.00       0.0     659.0                           5042082.0000
+    0:31:59  305353.1      0.00       0.0     659.0                           5041985.5000
+    0:32:39  305347.8      0.00       0.0     659.0                           5041860.5000
+    0:33:13  305346.6      0.00       0.0     659.0                           5041824.5000
+    0:33:25  305344.9      0.00       0.0     659.0                           5041784.5000
+    0:33:27  305338.8      0.00       0.0     658.0                           5041596.5000
+    0:33:27  305338.8      0.00       0.0     658.0                           5041596.5000
+    0:33:27  305338.8      0.00       0.0     658.0                           5041596.5000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+
+
+  Beginning Design Rule Fixing  (max_fanout)
+  ----------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:35:03  303389.3      0.00       0.0     658.0                           4953520.0000
+  Global Optimization (Phase 36)
+  Global Optimization (Phase 37)
+  Global Optimization (Phase 38)
+    0:35:11  303531.1      0.00       0.0       3.0 u_acq/u_mix/u_lut/phase[27] 4954912.5000
+    0:35:12  303531.1      0.00       0.0       0.0                           4954912.5000
+    0:35:12  303531.1      0.00       0.0       0.0                           4954912.5000
+
+
+  Beginning Leakage Power Optimization  (max_leakage_power 0)
+  ------------------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:35:12  303531.1      0.00       0.0       0.0                           4954912.5000
+  Global Optimization (Phase 39)
+  Global Optimization (Phase 40)
+  Global Optimization (Phase 41)
+  Global Optimization (Phase 42)
+  Global Optimization (Phase 43)
+  Global Optimization (Phase 44)
+  Global Optimization (Phase 45)
+  Global Optimization (Phase 46)
+  Global Optimization (Phase 47)
+  Global Optimization (Phase 48)
+  Global Optimization (Phase 49)
+  Global Optimization (Phase 50)
+  Global Optimization (Phase 51)
+  Global Optimization (Phase 52)
+Information: Complementing port 'ho_phase[38]' in design 'bds_acquisition_64_33024_1'.
+	 The new name of the port is 'ho_phase[38]_BAR'. (OPT-319)
+Information: Complementing port 'ho_phase[36]' in design 'bds_acquisition_64_33024_1'.
+	 The new name of the port is 'ho_phase[36]_BAR'. (OPT-319)
+Information: Complementing port 'ho_phase[18]' in design 'bds_acquisition_64_33024_1'.
+	 The new name of the port is 'ho_phase[18]_BAR'. (OPT-319)
+Information: Complementing port 'ho_phase[16]' in design 'bds_acquisition_64_33024_1'.
+	 The new name of the port is 'ho_phase[16]_BAR'. (OPT-319)
+Information: Complementing port 'ho_phase[15]' in design 'bds_acquisition_64_33024_1'.
+	 The new name of the port is 'ho_phase[15]_BAR'. (OPT-319)
+    0:37:40  303563.7      0.00       0.0       0.0                           4952470.0000
+    0:37:40  303563.7      0.00       0.0       0.0                           4952470.0000
+    0:37:40  303563.7      0.00       0.0       0.0                           4952470.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+    0:37:54  303453.6      0.00       0.0       0.0                           4954402.0000
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:38:10  303451.1      0.00       0.0       0.0                           4954402.0000
+    0:38:21  303451.1      0.00       0.0       0.0                           4954402.0000
+    0:38:21  303451.1      0.00       0.0       0.0                           4954402.0000
+    0:38:21  303451.1      0.00       0.0       0.0                           4954402.0000
+    0:38:35  303451.1      0.00       0.0       0.0                           4954402.0000
+    0:41:33  303450.8      0.00       0.0       0.0                           4954398.5000
+    0:41:36  303450.6      0.00       0.0       0.0                           4954394.5000
+    0:41:36  303450.6      0.00       0.0       0.0                           4954394.5000
+    0:41:36  303450.6      0.00       0.0       0.0                           4954394.5000
+    0:41:36  303450.6      0.00       0.0       0.0                           4954394.5000
+    0:41:37  303450.6      0.00       0.0       0.0                           4954394.5000
+    0:41:37  303450.6      0.00       0.0       0.0                           4954394.5000
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ssg0p81v125c.db'
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ffg0p99vm40c.db'
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.db'
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ffg0p99v1p98vm40c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Information: State dependent leakage is now switched from off to on.
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+CHANNEL_COMPILE_DONE time=1794714466
+Writing ddc file 'output/six_pad/channel_initial.ddc'.
+Current design is 'bds_bb_6ch_pad_top'.
+
+  Linking design 'bds_bb_6ch_pad_top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (17 designs)              /temp2/proj/zyf/beidou/logic_synth/bds_bb_6ch_pad_top.db, etc
+  tcbn28hpcplusbwp40p140ssg0p81v125c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ssg0p81v125c.db
+  tcbn28hpcplusbwp40p140ffg0p99vm40c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ffg0p99vm40c.db
+  dw_foundation.sldb (library) /cad/synopsys/syn/R-2020.09/libraries/syn/dw_foundation.sldb
+  tphn28hpcpgv18ssg0p81v1p62v125c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.db
+  tphn28hpcpgv18ffg0p99v1p98vm40c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ffg0p99v1p98vm40c.db
+
+Using operating conditions 'ssg0p81v125c' found in library 'tcbn28hpcplusbwp40p140ssg0p81v125c'.
+Using operating conditions 'ffg0p99vm40c' found in library 'tcbn28hpcplusbwp40p140ffg0p99vm40c'.
+Warning: Converting ideal clock at 'clk' to propagated clock.  (UID-477)
+Information: set_input_delay values are added to the propagated clock skew. (TIM-113)
+Current design is 'bds_bb_6ch_pad_top'.
+Current design is 'bds_bb_6ch_pad_top'.
+TOP_COMPILE_START time=1794714516
+Information: Performing power optimization. (PWR-850)
+Alib files are up-to-date.
+Information: Running optimization using a maximum of 16 cores. (OPT-1500)
+Information: Sequential output inversion is enabled.  SVF file must be used for formal verification. (OPT-1208)
+
+Information: There are 2064 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+  Simplifying Design 'bds_bb_6ch_pad_top'
+
+Loaded alib file '/temp2/proj/zyf/beidou/logic_synth/build/alib_cache/alib-52/tcbn28hpcplusbwp40p140ssg0p81v125c.db.alib'
+Information: State dependent leakage is now switched from on to off.
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'bds_bb_6ch_pad_top'
+Warning: The design named bds_bb_6ch_pad_top has 111 out of 114 cells marked size-only, which may limit optimization. (OPT-301)
+  Processing 'bds_bb_6ch_core'
+Memory usage for J14 task 3626 Mbytes -- main task 3626 Mbytes.
+
+  Updating timing information
+Information: Changed minimum wire load model for 'bds_bb_6ch_core' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Changed minimum wire load model for 'bds_bb_6ch_pad_top' from 'ZeroWireload' to 'ZeroWireload'. (OPT-171)
+Information: Updating design information... (UID-85)
+Information: Input delay ('fall') on clock port 'clk' will be added to the clock's propagated skew. (TIM-112)
+Information: Input delay ('rise') on clock port 'clk' will be added to the clock's propagated skew. (TIM-112)
+Information: The library cell 'TIELBWP40P140' in the library 'tcbn28hpcplusbwp40p140ssg0p81v125c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'TIEHBWP40P140' in the library 'tcbn28hpcplusbwp40p140ssg0p81v125c' is not characterized for internal power. (PWR-536)
+Information: The target library(s) contains cell(s), other than black boxes, that are not characterized for internal power. (PWR-24)
+
+  Beginning Mapping Optimizations  (Ultra High effort)
+  -------------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:05:57 2064914.3      0.00       0.0     290.0                           29757480.0000
+    0:08:04 2064914.3      0.00       0.0     290.0                           29757480.0000
+
+  Beginning Constant Register Removal
+  -----------------------------------
+
+  Beginning Global Optimizations
+  ------------------------------
+  Numerical Synthesis (Phase 1)
+  Numerical Synthesis (Phase 2)
+  Global Optimization (Phase 53)
+  Global Optimization (Phase 54)
+  Global Optimization (Phase 55)
+  Global Optimization (Phase 56)
+  Global Optimization (Phase 57)
+  Global Optimization (Phase 58)
+  Global Optimization (Phase 59)
+  Global Optimization (Phase 60)
+  Global Optimization (Phase 61)
+  Global Optimization (Phase 62)
+  Global Optimization (Phase 63)
+  Global Optimization (Phase 64)
+  Global Optimization (Phase 65)
+  Global Optimization (Phase 66)
+  Global Optimization (Phase 67)
+  Global Optimization (Phase 68)
+  Global Optimization (Phase 69)
+  Global Optimization (Phase 70)
+  Global Optimization (Phase 71)
+  Global Optimization (Phase 72)
+  Global Optimization (Phase 73)
+  Global Optimization (Phase 74)
+  Global Optimization (Phase 75)
+  Global Optimization (Phase 76)
+  Global Optimization (Phase 77)
+  Global Optimization (Phase 78)
+  Global Optimization (Phase 79)
+  Global Optimization (Phase 80)
+Information: Input delay ('fall') on clock port 'clk' will be added to the clock's propagated skew. (TIM-112)
+Information: Input delay ('rise') on clock port 'clk' will be added to the clock's propagated skew. (TIM-112)
+
+  Beginning Isolate Ports
+  -----------------------
+
+  Beginning Delay Optimization
+  ----------------------------
+    0:10:41 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:10:41 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:10:41 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:10:48 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:10:59 2064900.7      0.00       0.0     290.0                           29756922.0000
+    0:13:21 2064900.7      0.00       0.0     290.0                           29756922.0000
+
+  Beginning WLM Backend Optimization
+  --------------------------------------
+    0:14:11 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:14:11 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:14:11 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:16 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:18 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:18 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:18 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:18 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:18 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:18 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:18 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:18 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:18 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:18 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:19 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:19 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:19 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:19 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:19 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:19 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:19 2064901.5      0.00       0.0     290.0                           29756922.0000
+    0:15:19 2064901.5      0.00       0.0     290.0                           29756922.0000
+
+
+  Beginning Design Rule Fixing  (max_fanout)
+  ----------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:15:19 2064901.5      0.00       0.0     290.0                           29756922.0000
+  Global Optimization (Phase 81)
+  Global Optimization (Phase 82)
+  Global Optimization (Phase 83)
+    0:16:05 2064909.4      0.00       0.0       0.0                           29757040.0000
+    0:16:05 2064909.4      0.00       0.0       0.0                           29757040.0000
+
+
+  Beginning Leakage Power Optimization  (max_leakage_power 0)
+  ------------------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:16:05 2064909.4      0.00       0.0       0.0                           29757040.0000
+  Global Optimization (Phase 84)
+  Global Optimization (Phase 85)
+  Global Optimization (Phase 86)
+  Global Optimization (Phase 87)
+  Global Optimization (Phase 88)
+  Global Optimization (Phase 89)
+  Global Optimization (Phase 90)
+  Global Optimization (Phase 91)
+  Global Optimization (Phase 92)
+  Global Optimization (Phase 93)
+  Global Optimization (Phase 94)
+  Global Optimization (Phase 95)
+  Global Optimization (Phase 96)
+    0:16:51 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:16:51 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:16:52 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:55 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:56 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:56 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:56 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:56 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:56 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:56 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:56 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:56 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:56 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:56 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:57 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:57 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:57 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:57 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:57 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:57 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:57 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:17:57 2064907.5      0.00       0.0       0.0                           29757010.0000
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:18:24 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:19:22 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:19:25 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:19:26 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:20:29 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:20:39 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:20:39 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:20:39 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:20:39 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:20:44 2064907.5      0.00       0.0       0.0                           29757010.0000
+    0:20:44 2064907.5      0.00       0.0       0.0                           29757010.0000
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ssg0p81v125c.db'
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ffg0p99vm40c.db'
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.db'
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ffg0p99v1p98vm40c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Warning: The trip points for the library named tphn28hpcpgv18ssg0p81v1p62v125c differ from those in the library named tcbn28hpcplusbwp40p140ssg0p81v125c. (TIM-164)
+Warning: The trip points for the library named tphn28hpcpgv18ffg0p99v1p98vm40c differ from those in the library named tcbn28hpcplusbwp40p140ssg0p81v125c. (TIM-164)
+Information: State dependent leakage is now switched from off to on.
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+TOP_COMPILE_DONE time=1794715886
+SIX_PAD_CHECK unmapped=0 pads=111 channels=6
+Writing ddc file 'output/six_pad/baseline.ddc'.
+Writing verilog file '/temp2/proj/zyf/beidou/logic_synth/output/six_pad/baseline.v'.
+Warning: Verilog 'assign' or 'tran' statements are written out. (VO-4)
+Warning: Verilog writer has added 37 nets to module bds_acquisition_64_33024_1 using SYNOPSYS_UNCONNECTED_ as prefix.  Please use the change_names command to make the correct changes before invoking the verilog writer.  (VO-11)
+Warning: Verilog writer has added 50 nets to module tracking_channel using SYNOPSYS_UNCONNECTED_ as prefix.  Please use the change_names command to make the correct changes before invoking the verilog writer.  (VO-11)
+SIX_PAD_DONE
+exit 0
+
+Memory usage for this session 5079 Mbytes.
+Memory usage for this session including child processes 9210 Mbytes.
+CPU usage for this session 16390 seconds ( 4.55 hours ).
+Elapsed time for this session 4135 seconds ( 1.15 hours ).
+
+Thank you...

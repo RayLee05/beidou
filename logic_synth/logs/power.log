@@ -1,0 +1,98 @@
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+                 Version R-2020.09 for linux64 - Aug 26, 2020 
+
+                    Copyright (c) 1988 - 2020 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+Initializing...
+# VCD -> SAIF -> DC Power Compiler flow on the signoff pad-inclusive design.
+# Fixed filenames and hierarchy per 北斗六通道基带处理器VCD功耗评估说明.pdf.
+source scripts/library.tcl
+/temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db /temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a ../rtl/include ../rtl/common . /cad/synopsys/syn/R-2020.09/libraries/syn /cad/synopsys/syn/R-2020.09/dw/syn_ver /cad/synopsys/syn/R-2020.09/dw/sim_ver
+file mkdir reports
+read_ddc output/final.ddc
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ssg0p81v125c.db'
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ffg0p99vm40c.db'
+Loading db file '/cad/synopsys/syn/R-2020.09/libraries/syn/dw_foundation.sldb'
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.db'
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ffg0p99v1p98vm40c.db'
+Loading db file '/cad/synopsys/syn/R-2020.09/libraries/syn/gtech.db'
+Loading db file '/cad/synopsys/syn/R-2020.09/libraries/syn/standard.sldb'
+  Loading link library 'tcbn28hpcplusbwp40p140ssg0p81v125c'
+  Loading link library 'tcbn28hpcplusbwp40p140ffg0p99vm40c'
+  Loading link library 'tphn28hpcpgv18ssg0p81v1p62v125c'
+  Loading link library 'tphn28hpcpgv18ffg0p99v1p98vm40c'
+  Loading link library 'gtech'
+Reading ddc file '/temp2/proj/zyf/beidou/logic_synth/output/final.ddc'.
+Information: Checking out the license 'DesignWare'. (SEC-104)
+Loaded 17 designs.
+Current design is 'bds_bb_6ch_pad_top'.
+bds_bb_6ch_pad_top bds_bb_6ch_core bds_channel_ACQ_LANES64_BUF_DEPTH33024 prn_code_gen bds_acquisition_64_33024_1 tracking_channel nh_bit_sync carrier_mixer_nco_1 code_nco_1 code_ram_1 carrier_mixer_nco_0 code_nco_0 code_ram_0 correlator_epl track_loop carrier_lut_1 carrier_lut_0
+current_design bds_bb_6ch_pad_top
+Current design is 'bds_bb_6ch_pad_top'.
+{bds_bb_6ch_pad_top}
+if {![link]} { error "Final design link failed" }
+
+  Linking design 'bds_bb_6ch_pad_top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (17 designs)              /temp2/proj/zyf/beidou/logic_synth/output/final.ddc, etc
+  tcbn28hpcplusbwp40p140ssg0p81v125c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ssg0p81v125c.db
+  tcbn28hpcplusbwp40p140ffg0p99vm40c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ffg0p99vm40c.db
+  dw_foundation.sldb (library) /cad/synopsys/syn/R-2020.09/libraries/syn/dw_foundation.sldb
+  tphn28hpcpgv18ssg0p81v1p62v125c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.db
+  tphn28hpcpgv18ffg0p99v1p98vm40c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ffg0p99v1p98vm40c.db
+
+redirect reports/power_check_design.rpt { check_design }
+if {![read_sdc output/final.sdc]} { error "Final SDC read failed" }
+
+Reading SDC version 2.1...
+Using operating conditions 'ssg0p81v125c' found in library 'tcbn28hpcplusbwp40p140ssg0p81v125c'.
+Using operating conditions 'ffg0p99vm40c' found in library 'tcbn28hpcplusbwp40p140ffg0p99vm40c'.
+Current design is 'bds_bb_6ch_pad_top'.
+Current design is 'bds_bb_6ch_pad_top'.
+Information: set_input_delay values are added to the propagated clock skew. (TIM-113)
+Warning: Clock transition specified for propagated clock `clk` will be ignored.  (UID-480)
+Warning: Clock transition specified for propagated clock `clk` will be ignored.  (UID-480)
+Warning: Clock transition specified for propagated clock `clk` will be ignored.  (UID-480)
+Warning: Clock transition specified for propagated clock `clk` will be ignored.  (UID-480)
+if {[sizeof_collection [get_supply_nets -quiet VDD]] > 0} {
+    set_voltage 0.81 -min 0.99 -object_list VDD
+    set_voltage 1.62 -min 1.98 -object_list {VDDPST POC}
+    set_voltage 0.0 -object_list {VSS VSSPST}
+}
+redirect reports/power_check_timing.rpt { check_timing }
+if {![read_saif -input activity/run.saif -instance_name tb/dut]} {
+    error "SAIF annotation failed"
+}
+Warning: There are 66 objects not found during annotation. (PWR-452)
+if {[llength [info commands report_saif]]} {
+    redirect reports/activity_mapping.rpt { report_saif -hierarchy }
+    redirect reports/activity_missing.rpt { report_saif -hierarchy -missing }
+}
+report_power > reports/power.rpt
+report_power -hierarchy > reports/power_hierarchy.rpt
+puts "POWER_REPORTS_WRITTEN"
+POWER_REPORTS_WRITTEN
+quit
+
+Memory usage for this session 4880 Mbytes.
+Memory usage for this session including child processes 4880 Mbytes.
+CPU usage for this session 149 seconds ( 0.04 hours ).
+Elapsed time for this session 156 seconds ( 0.04 hours ).
+
+Thank you...

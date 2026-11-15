@@ -1,0 +1,20 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+        -verbose
+Design : bds_bb_6ch_pad_top
+Version: R-2020.09
+Date   : Sun Nov 15 13:47:42 2026
+****************************************
+
+
+    Design: bds_bb_6ch_pad_top
+
+    max_leakage_power      0.000000
+  - Current Leakage Power  137550192.000000
+  ----------------------------------
+    Slack                  -137550192.000000  (VIOLATED)
+
+
+1

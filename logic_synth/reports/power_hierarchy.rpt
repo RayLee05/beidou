@@ -1,0 +1,167 @@
+ 
+****************************************
+Report : power
+        -hier
+        -analysis_effort low
+Design : bds_bb_6ch_pad_top
+Version: R-2020.09
+Date   : Sun Nov 15 15:50:21 2026
+****************************************
+
+
+Library(s) Used:
+
+    tcbn28hpcplusbwp40p140ssg0p81v125c (File: /temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ssg0p81v125c.db)
+    tphn28hpcpgv18ssg0p81v1p62v125c (File: /temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.db)
+
+
+Operating Conditions: ssg0p81v125c   Library: tcbn28hpcplusbwp40p140ssg0p81v125c
+Wire Load Model Mode: segmented
+
+Design        Wire Load Model            Library
+------------------------------------------------
+bds_bb_6ch_pad_top     ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+bds_bb_6ch_core        ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                       ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+prn_code_gen           ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+bds_acquisition_64_33024_1
+                       ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+tracking_channel       ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+nh_bit_sync            ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+carrier_mixer_nco_1    ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+code_nco_1             ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+code_ram_1             ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+carrier_mixer_nco_0    ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+code_nco_0             ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+code_ram_0             ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+correlator_epl         ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+track_loop             ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+carrier_lut_1          ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+carrier_lut_0          ZeroWireload      tcbn28hpcplusbwp40p140ssg0p81v125c
+
+
+Global Operating Voltage = 0.81 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+--------------------------------------------------------------------------------
+                                       Switch   Int      Leak     Total
+Hierarchy                              Power    Power    Power    Power    %
+--------------------------------------------------------------------------------
+bds_bb_6ch_pad_top                        3.954   33.781 8.70e+07  124.726 100.0
+  u_core (bds_bb_6ch_core)                3.955   33.685 8.69e+07  124.520  99.8
+    g_ch_5__u_channel (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                          0.658    5.616 1.45e+07   20.757  16.6
+      u_nh (nh_bit_sync)               7.63e-03 7.48e-02 3.78e+05    0.460   0.4
+      u_track (tracking_channel)       1.68e-02    0.165 8.31e+05    1.013   0.8
+        u_loop (track_loop)            2.31e-03 2.28e-02 1.48e+05    0.173   0.1
+        u_corr (correlator_epl)        2.91e-03 3.93e-02 8.13e+04    0.124   0.1
+        u_code_ram (code_ram_0)        1.02e-02 9.26e-02 5.28e+05    0.630   0.5
+        u_code_nco (code_nco_0)        2.40e-04 2.27e-03 1.25e+04 1.50e-02   0.0
+        u_carrier (carrier_mixer_nco_0)
+                                       4.07e-04 1.89e-03 2.63e+04 2.86e-02   0.0
+          u_lut (carrier_lut_0)           0.000    0.000 1.63e+04 1.63e-02   0.0
+      u_acq (bds_acquisition_64_33024_1)
+                                          0.632    5.369 1.32e+07   19.233  15.4
+        u_ram (code_ram_1)             1.02e-02 9.25e-02 4.99e+05    0.601   0.5
+        u_code (code_nco_1)            2.40e-04 2.27e-03 1.29e+04 1.54e-02   0.0
+        u_mix (carrier_mixer_nco_1)    1.60e-04 1.52e-03 2.60e+04 2.77e-02   0.0
+          u_lut (carrier_lut_1)           0.000    0.000 1.63e+04 1.63e-02   0.0
+      u_gen (prn_code_gen)             2.99e-04 3.14e-03 1.27e+04 1.61e-02   0.0
+    g_ch_4__u_channel (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                          0.658    5.616 1.45e+07   20.752  16.6
+      u_nh (nh_bit_sync)               7.63e-03 7.48e-02 3.78e+05    0.460   0.4
+      u_track (tracking_channel)       1.69e-02    0.165 8.28e+05    1.010   0.8
+        u_loop (track_loop)            2.31e-03 2.28e-02 1.48e+05    0.173   0.1
+        u_corr (correlator_epl)        2.92e-03 3.93e-02 8.14e+04    0.124   0.1
+        u_code_ram (code_ram_0)        1.02e-02 9.26e-02 5.25e+05    0.628   0.5
+        u_code_nco (code_nco_0)        2.40e-04 2.27e-03 1.25e+04 1.50e-02   0.0
+        u_carrier (carrier_mixer_nco_0)
+                                       4.07e-04 1.89e-03 2.63e+04 2.86e-02   0.0
+          u_lut (carrier_lut_0)           0.000    0.000 1.63e+04 1.63e-02   0.0
+      u_acq (bds_acquisition_64_33024_1)
+                                          0.632    5.369 1.32e+07   19.230  15.4
+        u_ram (code_ram_1)             1.02e-02 9.25e-02 4.96e+05    0.599   0.5
+        u_code (code_nco_1)            2.40e-04 2.27e-03 1.29e+04 1.54e-02   0.0
+        u_mix (carrier_mixer_nco_1)    1.60e-04 1.52e-03 2.60e+04 2.77e-02   0.0
+          u_lut (carrier_lut_1)           0.000    0.000 1.63e+04 1.63e-02   0.0
+      u_gen (prn_code_gen)             2.99e-04 3.14e-03 1.26e+04 1.61e-02   0.0
+    g_ch_3__u_channel (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                          0.658    5.616 1.45e+07   20.752  16.6
+      u_nh (nh_bit_sync)               7.63e-03 7.48e-02 3.78e+05    0.460   0.4
+      u_track (tracking_channel)       1.68e-02    0.165 8.29e+05    1.011   0.8
+        u_loop (track_loop)            2.31e-03 2.28e-02 1.48e+05    0.173   0.1
+        u_corr (correlator_epl)        2.92e-03 3.93e-02 8.14e+04    0.124   0.1
+        u_code_ram (code_ram_0)        1.01e-02 9.25e-02 5.25e+05    0.628   0.5
+        u_code_nco (code_nco_0)        2.40e-04 2.27e-03 1.25e+04 1.50e-02   0.0
+        u_carrier (carrier_mixer_nco_0)
+                                       4.07e-04 1.89e-03 2.63e+04 2.86e-02   0.0
+          u_lut (carrier_lut_0)           0.000    0.000 1.63e+04 1.63e-02   0.0
+      u_acq (bds_acquisition_64_33024_1)
+                                          0.632    5.369 1.32e+07   19.230  15.4
+        u_ram (code_ram_1)             1.01e-02 9.25e-02 4.96e+05    0.599   0.5
+        u_code (code_nco_1)            2.40e-04 2.27e-03 1.29e+04 1.54e-02   0.0
+        u_mix (carrier_mixer_nco_1)    1.60e-04 1.52e-03 2.60e+04 2.77e-02   0.0
+          u_lut (carrier_lut_1)           0.000    0.000 1.63e+04 1.63e-02   0.0
+      u_gen (prn_code_gen)             2.99e-04 3.14e-03 1.26e+04 1.61e-02   0.0
+    g_ch_2__u_channel (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                          0.658    5.616 1.45e+07   20.752  16.6
+      u_nh (nh_bit_sync)               7.63e-03 7.48e-02 3.78e+05    0.460   0.4
+      u_track (tracking_channel)       1.68e-02    0.165 8.28e+05    1.010   0.8
+        u_loop (track_loop)            2.31e-03 2.28e-02 1.48e+05    0.173   0.1
+        u_corr (correlator_epl)        2.91e-03 3.93e-02 8.13e+04    0.124   0.1
+        u_code_ram (code_ram_0)        1.01e-02 9.26e-02 5.25e+05    0.628   0.5
+        u_code_nco (code_nco_0)        2.40e-04 2.27e-03 1.25e+04 1.50e-02   0.0
+        u_carrier (carrier_mixer_nco_0)
+                                       4.07e-04 1.89e-03 2.63e+04 2.86e-02   0.0
+          u_lut (carrier_lut_0)           0.000    0.000 1.63e+04 1.63e-02   0.0
+      u_acq (bds_acquisition_64_33024_1)
+                                          0.632    5.369 1.32e+07   19.230  15.4
+        u_ram (code_ram_1)             1.01e-02 9.25e-02 4.96e+05    0.599   0.5
+        u_code (code_nco_1)            2.40e-04 2.27e-03 1.29e+04 1.54e-02   0.0
+        u_mix (carrier_mixer_nco_1)    1.60e-04 1.52e-03 2.60e+04 2.77e-02   0.0
+          u_lut (carrier_lut_1)           0.000    0.000 1.63e+04 1.63e-02   0.0
+      u_gen (prn_code_gen)             2.99e-04 3.14e-03 1.26e+04 1.61e-02   0.0
+    g_ch_1__u_channel (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                          0.658    5.616 1.45e+07   20.752  16.6
+      u_nh (nh_bit_sync)               7.63e-03 7.48e-02 3.78e+05    0.460   0.4
+      u_track (tracking_channel)       1.68e-02    0.165 8.29e+05    1.011   0.8
+        u_loop (track_loop)            2.31e-03 2.28e-02 1.48e+05    0.173   0.1
+        u_corr (correlator_epl)        2.92e-03 3.93e-02 8.14e+04    0.124   0.1
+        u_code_ram (code_ram_0)        1.01e-02 9.25e-02 5.25e+05    0.628   0.5
+        u_code_nco (code_nco_0)        2.40e-04 2.27e-03 1.25e+04 1.50e-02   0.0
+        u_carrier (carrier_mixer_nco_0)
+                                       4.07e-04 1.89e-03 2.63e+04 2.86e-02   0.0
+          u_lut (carrier_lut_0)           0.000    0.000 1.63e+04 1.63e-02   0.0
+      u_acq (bds_acquisition_64_33024_1)
+                                          0.632    5.369 1.32e+07   19.230  15.4
+        u_ram (code_ram_1)             1.01e-02 9.25e-02 4.96e+05    0.599   0.5
+        u_code (code_nco_1)            2.40e-04 2.27e-03 1.29e+04 1.54e-02   0.0
+        u_mix (carrier_mixer_nco_1)    1.60e-04 1.52e-03 2.60e+04 2.77e-02   0.0
+          u_lut (carrier_lut_1)           0.000    0.000 1.63e+04 1.63e-02   0.0
+      u_gen (prn_code_gen)             2.98e-04 3.14e-03 1.26e+04 1.61e-02   0.0
+    g_ch_0__u_channel (bds_channel_ACQ_LANES64_BUF_DEPTH33024)
+                                          0.658    5.616 1.45e+07   20.756  16.6
+      u_nh (nh_bit_sync)               7.63e-03 7.48e-02 3.78e+05    0.460   0.4
+      u_track (tracking_channel)       1.68e-02    0.165 8.31e+05    1.013   0.8
+        u_loop (track_loop)            2.31e-03 2.28e-02 1.48e+05    0.173   0.1
+        u_corr (correlator_epl)        2.91e-03 3.93e-02 8.13e+04    0.124   0.1
+        u_code_ram (code_ram_0)        1.01e-02 9.25e-02 5.27e+05    0.630   0.5
+        u_code_nco (code_nco_0)        2.40e-04 2.27e-03 1.25e+04 1.50e-02   0.0
+        u_carrier (carrier_mixer_nco_0)
+                                       4.07e-04 1.89e-03 2.63e+04 2.86e-02   0.0
+          u_lut (carrier_lut_0)           0.000    0.000 1.63e+04 1.63e-02   0.0
+      u_acq (bds_acquisition_64_33024_1)
+                                          0.632    5.369 1.32e+07   19.232  15.4
+        u_ram (code_ram_1)             1.01e-02 9.25e-02 4.99e+05    0.601   0.5
+        u_code (code_nco_1)            2.40e-04 2.27e-03 1.29e+04 1.54e-02   0.0
+        u_mix (carrier_mixer_nco_1)    1.60e-04 1.52e-03 2.60e+04 2.77e-02   0.0
+          u_lut (carrier_lut_1)           0.000    0.000 1.63e+04 1.63e-02   0.0
+      u_gen (prn_code_gen)             2.99e-04 3.14e-03 1.27e+04 1.61e-02   0.0
+1

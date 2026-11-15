@@ -1,0 +1,1290 @@
+ 
+****************************************
+Report : reference
+Design : bds_bb_6ch_pad_top
+Version: R-2020.09
+Date   : Sun Nov 15 14:21:10 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+DEL250MD1BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  4.032000      72    290.304005  
+PDDW04SDGZ_H_G     tphn28hpcpgv18ssg0p81v1p62v125c
+                               2200.000000     111  244200.000000 n
+TIEHBWP40P140      tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000       1      0.252000  
+TIELBWP40P140      tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000       1      0.252000  
+bds_bb_6ch_core               7904316.221255
+                                                 1  7904316.221255
+                                                                  h, n
+-----------------------------------------------------------------------------
+Total 5 references                                  8148807.029260
+
+****************************************
+Design: bds_bb_6ch_core 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+INR2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       1      0.504000  
+INVD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000      27      6.804000  
+ND2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       2      0.756000  
+ND3D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       1      0.504000  
+NR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       6      2.268000  
+TIEHBWP40P140      tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000       1      0.252000  
+bds_channel_ACQ_LANES64_BUF_DEPTH33024
+                              1317384.188876
+                                                 6  7904305.133255
+                                                                  h, n
+-----------------------------------------------------------------------------
+Total 7 references                                  7904316.221255
+
+****************************************
+Design: bds_channel_ACQ_LANES64_BUF_DEPTH33024 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AN2D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       1      0.504000  
+AN3D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+AO21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+AO22D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       3      2.268000  
+AOI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      83     41.832001  
+AOI22D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      34     21.420000  
+AOI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+AOI32D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+AOI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       7      4.410000  
+BUFFD1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      15      5.670000  
+DEL250MD1BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  4.032000     500   2016.000032  
+DFCNQD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.268000      16     36.287998  n
+EDFCNQD1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.898000      78    226.044000  n
+FA1D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.142000      88    188.495996  r
+IAO21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       3      1.890000  
+IND2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       1      0.504000  
+INR2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      10      5.040000  
+INVD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000     157     39.564001  
+MAOI22D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      37     27.971999  
+MAOI222D0BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000     111     83.915998  
+MOAI22D0BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+MUX2D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       1      0.882000  
+MUX2ND0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      62     46.871999  
+ND2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      27     10.206000  
+ND3D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       6      3.024000  
+ND4D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+NR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      60     22.679999  
+NR3D0P7BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       6      3.024000  
+NR4D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       5      3.150000  
+OA21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+OA211D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       7      5.292000  
+OAI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      83     41.832001  
+OAI22D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       3      1.890000  
+OAI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       6      3.780000  
+OR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       1      0.504000  
+XNR2UD0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       1      0.882000  
+XNR2UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       2      1.764000  
+XOR2UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       3      2.646000  
+bds_acquisition_64_33024_1    1196483.911716
+                                                 1  1196483.911716
+                                                                  h, n
+nh_bit_sync                   37819.152297       1  37819.152297  h, n
+prn_code_gen                   1208.844011       1   1208.844011  h, n
+tracking_channel              79014.852828       1  79014.852828  h, n
+-----------------------------------------------------------------------------
+Total 42 references                                 1317384.188876
+
+****************************************
+Design: bds_acquisition_64_33024_1 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AN2D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000     216    108.864002  
+AN3D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       8      5.040000  
+AN4D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      19     14.364000  
+AO21D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+AO21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      15      9.450000  
+AO22D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000    5457   4125.491904  
+AO211D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       5      3.780000  
+AOI21D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       2      1.008000  
+AOI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000     441    222.264004  
+AOI22D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       4      2.520000  
+AOI22D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000   36283  22858.289827  
+AOI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      14      8.820000  
+AOI32D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      13      9.828000  
+AOI33D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       4      3.528000  
+AOI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000     101     63.630000  
+AOI221D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      38     28.727999  
+AOI222D0BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.008000     104    104.832002  
+BUFFD1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000   11911   4502.357895  
+CKND0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000     264     66.528001  
+CKND2D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000     317    119.825997  
+DEL250MD1BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  4.032000  217360  876395.534096 
+DFCND1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.520000       1      2.520000  n
+DFCNQD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.268000     632   1433.375929  n
+DFQD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.890000    5386  10179.539923  n
+EDFCND1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  3.024000       1      3.024000  n
+EDFCNQD1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.898000      17     49.266000  n
+EDFQD1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.646000   66050  174768.293953 n
+FA1D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.142000    7202  15426.683712  r
+HA1D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.638000    1047   1714.986012  r
+IAO21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      11      6.930000  
+IND2D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       4      2.016000  
+IND2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      15      7.560000  
+IND3D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      69     43.470000  
+IND3D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       8      5.040000  
+IND4D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+IND4D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       3      2.268000  
+INR2D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000    2267   1142.568018  
+INR2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      26     13.104000  
+INR3D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       3      1.890000  
+INVD0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000       3      0.756000  
+INVD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000    6219   1567.188025  
+IOA21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      36     22.680000  
+MAOI22D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      21     15.876000  
+MAOI222D0BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000     120     90.719998  
+MOAI22D0BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      15     11.340000  
+MUX2D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000    3146   2774.772092  
+MUX2ND0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000     449    339.443992  
+ND2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000     529    199.961995  
+ND3D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       3      1.512000  
+ND3D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      58     29.232000  
+ND4D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+ND4D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000    9012   5677.559957  
+NR2D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      23      8.694000  
+NR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000   41581  15717.617633  
+NR2OPTIBD1BWP40P140
+                   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       2      0.756000  
+NR3D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       2      1.008000  
+NR3D0P7BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      54     27.216000  
+NR4D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000    2241   1411.829989  
+OA21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       5      3.150000  
+OA211D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       8      6.048000  
+OAI21D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       5      2.520000  
+OAI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000     675    340.200005  
+OAI22D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000     229    144.269999  
+OAI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      51     32.130000  
+OAI32D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      20     15.120000  
+OAI211D0BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+OAI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      38     23.940000  
+OAI222D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.008000      73     73.584001  
+OR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      49     24.696000  
+OR3D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+OR3D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       5      3.150000  
+OR4D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      12      9.072000  
+XNR2UD0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000    2460   2169.720072  
+XNR2UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000      47     41.454001  
+XNR3UD0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.764000      11     19.404001  
+XNR3UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.764000       2      3.528000  
+XNR4D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.646000       4     10.584000  
+XOR2UD0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       5      4.410000  
+XOR2UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000     183    161.406005  
+XOR3UD0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.764000      64    112.896004  
+XOR3UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.764000      66    116.424004  
+carrier_mixer_nco_1            1821.329997       1   1821.329997  h, n
+code_nco_1                     1234.422009       1   1234.422009  h, n
+code_ram_1                    48751.164666       1  48751.164666  h, n
+-----------------------------------------------------------------------------
+Total 84 references                                 1196483.911716
+
+****************************************
+Design: carrier_mixer_nco_1 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AN2D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       7      3.528000  
+AO22D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      32     24.191999  
+CKND0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000       1      0.252000  
+DEL250MD1BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  4.032000     160    645.120010  
+DFCNQD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.268000      32     72.575996  n
+FA1D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.142000      68    145.655997  r
+HA1D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.638000       2      3.276000  r
+INR2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       7      3.528000  
+INVD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000      38      9.576000  
+ND2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      24      9.072000  
+NR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       5      1.890000  
+XNR2UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       1      0.882000  
+XOR3UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.764000       1      1.764000  
+carrier_lut_1                   900.017994       1    900.017994  h
+-----------------------------------------------------------------------------
+Total 14 references                                  1821.329997
+
+****************************************
+Design: carrier_lut_1 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AN2D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       3      1.512000  
+AN4D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+AO21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+AO211D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+AOI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      52     26.208000  
+AOI22D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      48     30.240000  
+AOI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      53     33.390000  
+AOI32D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      13      9.828000  
+AOI33D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       1      0.882000  
+AOI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      73     45.990000  
+AOI221D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      19     14.364000  
+BUFFD1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       1      0.378000  
+IND2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       5      2.520000  
+IND3D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       9      5.670000  
+IND4D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      27     20.412000  
+INR2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      10      5.040000  
+INR3D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       7      4.410000  
+INR4D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      31     23.435999  
+INVD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000     301     75.852001  
+MAOI22D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       9      6.804000  
+MOAI22D0BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       2      1.512000  
+MUX2ND0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+ND2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000     258     97.523998  
+ND3D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      52     26.208000  
+ND4D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000     131     82.529999  
+NR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000     260     98.279998  
+NR3D0P7BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      60     30.240000  
+NR4D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000     168    105.839999  
+OA211D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       2      1.512000  
+OAI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      55     27.720000  
+OAI22D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      38     23.940000  
+OAI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      55     34.650000  
+OAI32D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       3      2.268000  
+OAI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      78     49.140000  
+OAI222D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.008000       2      2.016000  
+OR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       5      2.520000  
+OR3D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+OR4D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       4      3.024000  
+-----------------------------------------------------------------------------
+Total 38 references                                   900.017994
+
+****************************************
+Design: code_nco_1 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AO21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+AO22D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      36     27.215999  
+AOI222D0BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.008000      12     12.096000  
+CKAN2D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       1      0.504000  
+CKND2D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       6      2.268000  
+DEL250MD1BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  4.032000     240    967.680016  
+DFCNQD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.268000      48    108.863995  n
+FA1D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.142000      34     72.827999  r
+HA1D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.638000      10     16.380000  r
+INR3D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+INVD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000      34      8.568000  
+ND4D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+NR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       7      2.646000  
+OR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       1      0.504000  
+XNR2UD0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       6      5.292000  
+XOR2UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       8      7.056000  
+-----------------------------------------------------------------------------
+Total 16 references                                  1234.422009
+
+****************************************
+Design: code_ram_1 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AO21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+AOI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      26     13.104000  
+AOI22D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000    1024    645.119995  
+AOI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+AOI32D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       6      4.536000  
+AOI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+BUFFD1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000     233     88.073998  
+CKND0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000      32      8.064000  
+CKND2D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      31     11.718000  
+DEL250MD1BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  4.032000   10230  41247.360663  
+DFQD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.890000    2046   3866.939971  n
+IND2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      24     12.096000  
+INR3D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+INVD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000     536    135.072002  
+MUX2D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000    1453   1281.546042  
+MUX2ND0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+ND2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      95     35.909999  
+ND2OPTIBD1BWP40P140
+                   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       2      0.756000  
+ND3D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      14      7.056000  
+ND4D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000     255    160.649999  
+NR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000    1492    563.975987  
+NR3D0P7BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      12      6.048000  
+NR4D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      72     45.360000  
+OAI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000    1186    597.744010  
+OR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      32     16.128000  
+-----------------------------------------------------------------------------
+Total 25 references                                 48751.164666
+
+****************************************
+Design: nh_bit_sync 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AN2D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       4      2.016000  
+AN4D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      28     21.168000  
+AO21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+AO22D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000     549    415.043990  
+AO211D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+AO211D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       2      1.512000  
+AOI21D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      10      5.040000  
+AOI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      61     30.744000  
+AOI22D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000    1166    734.579994  
+AOI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       5      3.150000  
+AOI32D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       4      3.024000  
+AOI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      75     47.250000  
+AOI221D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      11      8.316000  
+AOI222D0BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.008000       2      2.016000  
+BUFFD1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000     240     90.719998  
+CKND0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000      32      8.064000  
+CKND2D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      12      4.536000  
+CKND2D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       1      0.378000  
+DEL250MD1BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  4.032000    7785  31389.120505  
+DFCNQD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.268000    1557   3531.275825  n
+FA1D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.142000      60    128.519998  r
+IAO21D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       3      1.890000  
+IAO21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+IND2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       4      2.016000  
+IND3D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+IND4D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       3      2.268000  
+INR2D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       1      0.504000  
+INR4D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       2      1.512000  
+INVD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000     791    199.332003  
+IOA21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      11      6.930000  
+MAOI22D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000     662    500.471988  
+MAOI222D0BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      64     48.383999  
+MOAI22D0BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      37     27.971999  
+MUX2ND0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      12      9.072000  
+ND2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000     161     60.857999  
+ND3D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       1      0.504000  
+ND3D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      21     10.584000  
+ND4D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000     161    101.429999  
+NR2D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       7      2.646000  
+NR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000     108     40.823999  
+NR3D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       4      2.016000  
+NR3D0P7BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      11      5.544000  
+NR4D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      30     18.900000  
+OA21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      28     17.640000  
+OA22D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       1      0.882000  
+OA211D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       3      2.268000  
+OAI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000     119     59.976001  
+OAI22D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000     122     76.859999  
+OAI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      14      8.820000  
+OAI32D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       5      3.780000  
+OAI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000     156     98.279999  
+OAI222D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.008000      45     45.360001  
+OR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      11      5.544000  
+OR3D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+XNR2UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000      27     23.814001  
+-----------------------------------------------------------------------------
+Total 55 references                                 37819.152297
+
+****************************************
+Design: prn_code_gen 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AN3D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+AN4D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+AO22D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       3      2.268000  
+AOI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       7      3.528000  
+AOI22D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      25     15.750000  
+AOI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       3      1.890000  
+AOI32D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       4      3.024000  
+AOI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       7      4.410000  
+AOI221D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      15     11.340000  
+CKND2D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       1      0.378000  
+DEL250MD1BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  4.032000     240    967.680016  
+DFCNQD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.268000      25     56.699997  n
+DFSND1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.394000       1      2.394000  n
+DFSNQD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.268000       9     20.411999  n
+EDFCND1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  3.024000       2      6.048000  n
+EDFCNQD1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.898000      10     28.980000  n
+INR2D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       1      0.504000  
+INR2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       1      0.504000  
+INVD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000      72     18.144000  
+IOA21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+MAOI22D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       2      1.512000  
+MOAI22D0BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+MUX2ND0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       3      2.268000  
+ND2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      20      7.560000  
+ND3D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       5      2.520000  
+ND4D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       4      2.520000  
+NR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      16      6.048000  
+NR3D0P7BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       4      2.016000  
+OA21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+OA22D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       2      1.764000  
+OA211D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+OAI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      13      6.552000  
+OAI22D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      17     10.710000  
+OAI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       5      3.150000  
+OAI32D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       7      5.292000  
+OAI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       6      3.780000  
+XNR2UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       2      1.764000  
+XNR4D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.646000       1      2.646000  
+-----------------------------------------------------------------------------
+Total 38 references                                  1208.844011
+
+****************************************
+Design: tracking_channel 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AN2D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       2      1.008000  
+AN3D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+AO21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       6      3.780000  
+AO22D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+AOI21D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       2      1.008000  
+AOI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      29     14.616000  
+AOI22D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      87     54.810000  
+AOI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       3      1.890000  
+AOI32D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       6      4.536000  
+AOI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       6      3.780000  
+AOI221D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       7      5.292000  
+AOI222D0BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.008000       3      3.024000  
+DEL250MD1BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  4.032000     665   2681.280043  
+DFCNQD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.268000     129    292.571985  n
+DFSNQD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.268000       4      9.072000  n
+FA1D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.142000      55    117.809998  r
+HA1D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.638000       1      1.638000  r
+IAO21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       4      2.520000  
+IND2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       3      1.512000  
+INR2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       7      3.528000  
+INR3D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+INVD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000     147     37.044001  
+IOA21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      10      6.300000  
+MAOI22D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      25     18.900000  
+MAOI222D0BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      40     30.239999  
+MOAI22D0BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+MUX2ND0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      35     26.459999  
+ND2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      73     27.593999  
+ND3D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      19      9.576000  
+ND4D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+NR2D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       1      0.378000  
+NR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      31     11.718000  
+NR3D0P7BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       9      4.536000  
+NR4D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+OA21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+OA22D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       3      2.646000  
+OA211D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       4      3.024000  
+OAI21D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       1      0.504000  
+OAI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      61     30.744000  
+OAI22D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       6      3.780000  
+OAI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+OAI32D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      16     12.096000  
+OAI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+OR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       1      0.504000  
+XNR2UD0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       1      0.882000  
+XNR2UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       2      1.764000  
+XOR2UD0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       3      2.646000  
+XOR2UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       2      1.764000  
+carrier_mixer_nco_0            1848.671998       1   1848.671998  h, n
+code_nco_0                     1235.178009       1   1235.178009  h, n
+code_ram_0                    50654.646655       1  50654.646655  h, n
+correlator_epl                 7873.614078       1   7873.614078  h, n
+track_loop                    13956.894062       1  13956.894062  h, n
+-----------------------------------------------------------------------------
+Total 53 references                                 79014.852828
+
+****************************************
+Design: carrier_mixer_nco_0 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AN2D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       3      1.512000  
+AO21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+AOI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       5      2.520000  
+AOI22D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       4      2.520000  
+AOI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+AOI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+AOI222D0BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.008000      29     29.232000  
+CKND2D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       1      0.378000  
+DEL250MD1BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  4.032000     160    645.120010  
+DFCNQD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.268000      32     72.575996  n
+FA1D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.142000      61    130.661998  r
+INR2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       7      3.528000  
+INVD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000      86     21.672000  
+IOA21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+MAOI222D0BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+MUX2ND0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+ND2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      31     11.718000  
+ND4D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+NR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      27     10.206000  
+OA21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+OAI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       2      1.008000  
+XNR2UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       4      3.528000  
+XNR3UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.764000       1      1.764000  
+XOR2UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       2      1.764000  
+XOR3UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.764000       1      1.764000  
+carrier_lut_0                   900.017994       1    900.017994  h
+-----------------------------------------------------------------------------
+Total 26 references                                  1848.671998
+
+****************************************
+Design: carrier_lut_0 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AN2D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       3      1.512000  
+AN4D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+AO21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+AO211D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+AOI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      52     26.208000  
+AOI22D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      48     30.240000  
+AOI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      53     33.390000  
+AOI32D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      13      9.828000  
+AOI33D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       1      0.882000  
+AOI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      73     45.990000  
+AOI221D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      19     14.364000  
+BUFFD1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       1      0.378000  
+IND2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       5      2.520000  
+IND3D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       9      5.670000  
+IND4D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      27     20.412000  
+INR2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      10      5.040000  
+INR3D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       7      4.410000  
+INR4D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      31     23.435999  
+INVD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000     301     75.852001  
+MAOI22D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       9      6.804000  
+MOAI22D0BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       2      1.512000  
+MUX2ND0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+ND2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000     258     97.523998  
+ND3D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      52     26.208000  
+ND4D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000     131     82.529999  
+NR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000     260     98.279998  
+NR3D0P7BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      60     30.240000  
+NR4D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000     168    105.839999  
+OA211D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       2      1.512000  
+OAI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      55     27.720000  
+OAI22D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      38     23.940000  
+OAI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      55     34.650000  
+OAI32D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       3      2.268000  
+OAI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      78     49.140000  
+OAI222D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.008000       2      2.016000  
+OR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       5      2.520000  
+OR3D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+OR4D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       4      3.024000  
+-----------------------------------------------------------------------------
+Total 38 references                                   900.017994
+
+****************************************
+Design: code_nco_0 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AN2D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       2      1.008000  
+AN3D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+AOI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       3      1.512000  
+AOI22D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      14      8.820000  
+AOI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       3      1.890000  
+AOI222D0BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.008000      34     34.272001  
+CKND0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000       1      0.252000  
+CKND2D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       1      0.378000  
+DEL250MD1BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  4.032000     240    967.680016  
+DFCNQD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.268000      48    108.863995  n
+FA1D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.142000      34     72.827999  r
+IAO21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+INR3D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+INVD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000      59     14.868000  
+IOA21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       8      5.040000  
+MUX2ND0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+ND2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       6      2.268000  
+ND4D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+NR2D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       1      0.378000  
+NR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       6      2.268000  
+OA21D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+OA211D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       4      3.024000  
+OAI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       8      4.032000  
+OAI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+-----------------------------------------------------------------------------
+Total 24 references                                  1235.178009
+
+****************************************
+Design: code_ram_0 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AO21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       3      1.890000  
+AOI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      78     39.312001  
+AOI22D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000    3072   1935.359985  
+AOI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       3      1.890000  
+AOI32D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      18     13.608000  
+AOI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       3      1.890000  
+BUFFD1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000     238     89.963998  
+CKND0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000      34      8.568000  
+CKND2D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      33     12.474000  
+DEL250MD1BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  4.032000   10230  41247.360663  
+DFQD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.890000    2046   3866.939971  n
+IND2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      28     14.112000  
+INR3D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+INVD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000     850    214.200003  
+MUX2D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000    1453   1281.546042  
+MUX2ND0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       3      2.268000  
+ND2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000     103     38.933999  
+ND2OPTIBD1BWP40P140
+                   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       1      0.378000  
+ND3D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      40     20.160000  
+ND4D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000     765    481.949996  
+NR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000    1551    586.277986  
+NR3D0P7BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      12      6.048000  
+NR4D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000     216    136.079999  
+OAI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000    1186    597.744010  
+OR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000     108     54.432001  
+-----------------------------------------------------------------------------
+Total 25 references                                 50654.646655
+
+****************************************
+Design: correlator_epl 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AO21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      10      6.300000  
+AO22D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000     156    117.935997  
+AOI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       6      3.024000  
+AOI22D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       6      3.780000  
+AOI22D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      72     45.360000  
+BUFFD1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      69     26.081999  
+CKND2D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       1      0.378000  
+DEL250MD1BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  4.032000    1615   6511.680105  
+DFCNQD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.268000     157    356.075982  n
+EDFCNQD1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.898000     156    452.088000  n
+FA1D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.142000     144    308.447994  r
+INR3D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+INVD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000      46     11.592000  
+ND2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      12      4.536000  
+NR2D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       1      0.378000  
+NR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      17      6.426000  
+NR3D0P7BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       2      1.008000  
+OA21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+OAI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      12      6.048000  
+XOR2UD0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       6      5.292000  
+XOR2UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       6      5.292000  
+-----------------------------------------------------------------------------
+Total 21 references                                  7873.614078
+
+****************************************
+Design: track_loop 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AN2D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      13      6.552000  
+AN3D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+AN4D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+AO21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       7      4.410000  
+AO22D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000     114     86.183998  
+AO211D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      18     13.608000  
+AOI21D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       1      0.504000  
+AOI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000     102     51.408001  
+AOI22D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       3      1.890000  
+AOI22D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000     634    399.419997  
+AOI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      14      8.820000  
+AOI32D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      17     12.852000  
+AOI33D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       1      0.882000  
+AOI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      27     17.010000  
+AOI221D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      21     15.876000  
+AOI222D0BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.008000       3      3.024000  
+BUFFD1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      66     24.947999  
+CKND0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000       3      0.756000  
+CKND2D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000      17      6.426000  
+DEL250MD1BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  4.032000    2370   9555.840154  
+DFCNQD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.268000     474   1075.031947  n
+FA1D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  2.142000     736   1576.511971  r
+IAO21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      10      6.300000  
+IND2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      58     29.232000  
+IND3D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       2      1.260000  
+IND4D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+INR2D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      11      5.544000  
+INR3D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       4      2.520000  
+INR4D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       2      1.512000  
+INVD1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.252000     858    216.216003  
+IOA21D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       1      0.630000  
+IOA21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000       7      4.410000  
+MAOI22D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000     106     80.135998  
+MAOI222D0BWP40P140 tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      87     65.771998  
+MOAI22D0BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      34     25.703999  
+MOAI22D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+MUX2D0BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000      28     24.696001  
+MUX2ND0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000      95     71.819998  
+ND2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000     204     77.111998  
+ND3D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      15      7.560000  
+ND4D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      11      6.930000  
+NR2D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000       2      0.756000  
+NR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.378000     278    105.083998  
+NR3D0P7BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000      20     10.080000  
+NR4D0BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      22     13.860000  
+OA21D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      11      6.930000  
+OA22D1BWP40P140    tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       4      3.528000  
+OA211D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       1      0.756000  
+OAI21D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       4      2.016000  
+OAI21D1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000     211    106.344002  
+OAI22D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000     118     74.339999  
+OAI31D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      73     45.990000  
+OAI32D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.756000       2      1.512000  
+OAI33D0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       1      0.882000  
+OAI211D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.630000      41     25.830000  
+OAI222D1BWP40P140  tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  1.008000       4      4.032000  
+OR2D1BWP40P140     tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.504000       6      3.024000  
+XNR2UD0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000      16     14.112000  
+XNR2UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000      43     37.926001  
+XOR2UD0BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       1      0.882000  
+XOR2UD1BWP40P140   tcbn28hpcplusbwp40p140ssg0p81v125c
+                                  0.882000       7      6.174000  
+-----------------------------------------------------------------------------
+Total 61 references                                 13956.894062
+1

@@ -14,10 +14,14 @@ module tb;
   logic chips[0:12275];
   localparam logic [19:0] NH=20'b00000100110101001110;
   longint n=0;
-  integer checked[6], polarity[6];
+  integer checked[6], polarity[6], power_cycles;
   integer composite, level, sm, bit_id, previous_valid=0;
   bds_bb_6ch_pad_top dut (
+`ifndef GLS
     .POC(power_hi),.VDD(power_hi),.VDDPST(power_hi),.VSS(ground_lo),.VSSPST(ground_lo),
+`elsif GLS_PG_PORTS
+    .POC(power_hi),.VDD(power_hi),.VDDPST(power_hi),.VSS(ground_lo),.VSSPST(ground_lo),
+`endif
     .clk(clk),.rst_n(rst_n),.IF(IF),.cfg_valid(cfg_valid),
     .cfg_channel(cfg_channel),.cfg_enable(cfg_enable),.cfg_prn(cfg_prn),
     .cfg_dop_min(32'sd0),.cfg_dop_step(32'sd0),.cfg_bins(8'd1),
@@ -50,7 +54,13 @@ module tb;
     else IF=2'b00;
   end
   always @(posedge clk) if(rst_n) n<=n+1;
+  always @(negedge clk) if(rst_n && n>2) begin
+    if((^{capture_ok,bit_sync_ok,nav_data,nav_valid})===1'bx)
+      $fatal(1,"DUT output X/Z detected at n=%0d: cap=%b sync=%b dat=%b val=%b",
+             n,capture_ok,bit_sync_ok,nav_data,nav_valid);
+  end
   always @(posedge clk) if(rst_n) begin
+    if(n>0 && n%8184==0) $display("PROGRESS cycles=%0d (%.2f ms) capture=%b sync=%b",n,n/16368.0,capture_ok,bit_sync_ok);
     if(n%1636800==0) $display("STREAM n=%0d capture=%b sync=%b",n,capture_ok,bit_sync_ok);
     if((nav_valid & previous_valid)!=0) $fatal(1,"nav_valid wider than one cycle");
     previous_valid=nav_valid;
@@ -63,23 +73,43 @@ module tb;
     end
   end
 `ifdef GLS
+`ifndef NO_VCD
   initial begin
-`ifdef SDF_MIN
-    $sdf_annotate("output/final_min.sdf", dut,,"logs/sdf_min.log","MINIMUM");
-`else
-    $sdf_annotate("output/final_max.sdf", dut,,"logs/sdf_max.log","MAXIMUM");
-`endif
     $dumpfile("activity/run.vcd");
-    $dumpvars(0,tb.dut);
+    $dumpvars(0, tb.dut);
+  end
+`endif
+  initial begin
+`ifdef GLS_MIN
+    $sdf_annotate("output/final_min.sdf", dut, , "logs/sdf_min.log", "MINIMUM");
+`else
+    $sdf_annotate("output/final_max.sdf", dut, , "logs/sdf.log", "MAXIMUM");
+`endif
   end
 `endif
   initial begin
     $readmemh("sim/prn_reference.hex",chips);
     for(int c=0;c<6;c++) begin checked[c]=0;polarity[c]=-1;end
-    repeat(4) @(negedge clk);rst_n=1;
+    repeat(4) @(negedge clk);
+    #0.1;
+    if({capture_ok,bit_sync_ok,nav_valid}!==18'b0)
+      $fatal(1,"reset status not cleared: cap=%b sync=%b val=%b",capture_ok,bit_sync_ok,nav_valid);
+    rst_n=1;
     for(int c=0;c<6;c++) begin
       @(posedge clk);#2;cfg_valid=1;cfg_channel=3'(c);cfg_prn=6'(c+6);
       @(posedge clk);#2;cfg_valid=0;
+    end
+    if (!$value$plusargs("POWER_CYCLES=%d", power_cycles)) power_cycles = 0;
+    if (power_cycles > 0) begin
+      wait (n >= power_cycles);
+      @(negedge clk);
+      if((^{capture_ok,bit_sync_ok,nav_data,nav_valid})===1'bx)
+        $fatal(1,"DUT output X/Z at window end");
+      $display("POWER_WINDOW cycles=%0d capture=%b sync=%b time_ns=%0f",
+               power_cycles, capture_ok, bit_sync_ok, $realtime);
+      $display("TEST PASSED (gate-level window %0d cycles)", power_cycles);
+      $dumpflush;
+      $finish;
     end
     wait(n>=16368000);
     @(negedge clk);

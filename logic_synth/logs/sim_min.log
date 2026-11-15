@@ -1,0 +1,17 @@
+Command: /temp2/proj/zyf/beidou/logic_synth/./build/vcs_min/simv_min -fgp=num_threads:16,allow_less_cores +POWER_CYCLES=32736 -l logs/sim_min.log
+Chronologic VCS simulator copyright 1991-2020
+Contains Synopsys proprietary information.
+Compiler version R-2020.12-SP2_Full64; Runtime version R-2020.12-SP2_Full64;  Nov 15 15:20 2026
+Doing SDF annotation ...... Done
+STREAM n=0 capture=000000 sync=000000
+PROGRESS cycles=8184 (0.50 ms) capture=000000 sync=000000
+PROGRESS cycles=16368 (1.00 ms) capture=000000 sync=000000
+PROGRESS cycles=24552 (1.50 ms) capture=000000 sync=000000
+POWER_WINDOW cycles=32736 capture=000000 sync=000000 time_ns=2000217.560000
+TEST PASSED (gate-level window 32736 cycles)
+$finish called from file "sim/tb.sv", line 112.
+$finish at simulation time           2000217560
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 2000217560 ps
+CPU Time:  13442.860 seconds;       Data structure size: 660.7Mb
+Sun Nov 15 15:33:18 2026

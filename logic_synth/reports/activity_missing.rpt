@@ -1,0 +1,155 @@
+ 
+****************************************
+Report : saif
+        -missing
+        -hierarchy
+Design : bds_bb_6ch_pad_top
+Version: R-2020.09
+Date   : Sun Nov 15 15:50:00 2026
+****************************************
+
+  
+
+--------------------------------------------------------------------------------
+              User              Default           Propagated
+Object type   Annotated (%)     Activity (%)      Activity (%)       Total
+--------------------------------------------------------------------------------
+  
+ Nets         3036244(100.00%)  0(0.00%)          0(0.00%)           3036244
+ Ports        111(100.00%)      0(0.00%)          0(0.00%)           111
+ Pins         8684251(100.00%)  0(0.00%)          110(0.00%)         8684371
+--------------------------------------------------------------------------------
+
+ List of Non-annotated ports :
+
+   0 ports
+
+ List of Non-annotated nets :
+
+   0 nets
+
+ List of Non-annotated pins :
+
+   u_core/g_ch_5__u_channel/u_acq/DP_OP_987J1_194_4306_U485/CO 
+   u_core/g_ch_5__u_channel/u_acq/DP_OP_67617J1_203_7866_U1736/S 
+   u_core/g_ch_5__u_channel/u_acq/DP_OP_67617J1_203_7866_U1737/S 
+   u_core/g_ch_5__u_channel/u_acq/DP_OP_67617J1_203_7866_U1738/S 
+   u_core/g_ch_5__u_channel/u_acq/DP_OP_67617J1_203_7866_U1739/S 
+   u_core/g_ch_5__u_channel/u_acq/DP_OP_67617J1_203_7866_U1740/S 
+   u_core/g_ch_5__u_channel/u_acq/DP_OP_67617J1_203_7866_U1741/S 
+   u_core/g_ch_5__u_channel/u_acq/DP_OP_67617J1_203_7866_U1742/S 
+   u_core/g_ch_5__u_channel/u_acq/DP_OP_67617J1_203_7866_U1743/S 
+   u_core/g_ch_5__u_channel/u_acq/DP_OP_67617J1_203_7866_U1744/S 
+   u_core/g_ch_5__u_channel/u_acq/DP_OP_67617J1_203_7866_U1745/S 
+   u_core/g_ch_5__u_channel/u_acq/DP_OP_67617J1_203_7866_U1746/S 
+   u_core/g_ch_5__u_channel/u_acq/DP_OP_67617J1_203_7866_U1747/S 
+   u_core/g_ch_5__u_channel/u_acq/DP_OP_67617J1_203_7866_U1748/S 
+   u_core/g_ch_5__u_channel/u_gen/ta_reg_0_/Q 
+   u_core/g_ch_5__u_channel/u_gen/tb_reg_0_/Q 
+   u_core/g_ch_4__u_channel/u_acq/DP_OP_987J1_194_4306_U485/CO 
+   u_core/g_ch_4__u_channel/u_acq/DP_OP_67617J1_203_7866_U1736/S 
+   u_core/g_ch_4__u_channel/u_acq/DP_OP_67617J1_203_7866_U1737/S 
+   u_core/g_ch_4__u_channel/u_acq/DP_OP_67617J1_203_7866_U1738/S 
+   u_core/g_ch_4__u_channel/u_acq/DP_OP_67617J1_203_7866_U1739/S 
+   u_core/g_ch_4__u_channel/u_acq/DP_OP_67617J1_203_7866_U1740/S 
+   u_core/g_ch_4__u_channel/u_acq/DP_OP_67617J1_203_7866_U1741/S 
+   u_core/g_ch_4__u_channel/u_acq/DP_OP_67617J1_203_7866_U1742/S 
+   u_core/g_ch_4__u_channel/u_acq/DP_OP_67617J1_203_7866_U1743/S 
+   u_core/g_ch_4__u_channel/u_acq/DP_OP_67617J1_203_7866_U1744/S 
+   u_core/g_ch_4__u_channel/u_acq/DP_OP_67617J1_203_7866_U1745/S 
+   u_core/g_ch_4__u_channel/u_acq/DP_OP_67617J1_203_7866_U1746/S 
+   u_core/g_ch_4__u_channel/u_acq/DP_OP_67617J1_203_7866_U1747/S 
+   u_core/g_ch_4__u_channel/u_acq/DP_OP_67617J1_203_7866_U1748/S 
+   u_core/g_ch_4__u_channel/u_gen/ta_reg_0_/Q 
+   u_core/g_ch_4__u_channel/u_gen/tb_reg_0_/Q 
+   u_core/g_ch_3__u_channel/u_acq/DP_OP_987J1_194_4306_U485/CO 
+   u_core/g_ch_3__u_channel/u_acq/DP_OP_67617J1_203_7866_U1736/S 
+   u_core/g_ch_3__u_channel/u_acq/DP_OP_67617J1_203_7866_U1737/S 
+   u_core/g_ch_3__u_channel/u_acq/DP_OP_67617J1_203_7866_U1738/S 
+   u_core/g_ch_3__u_channel/u_acq/DP_OP_67617J1_203_7866_U1739/S 
+   u_core/g_ch_3__u_channel/u_acq/DP_OP_67617J1_203_7866_U1740/S 
+   u_core/g_ch_3__u_channel/u_acq/DP_OP_67617J1_203_7866_U1741/S 
+   u_core/g_ch_3__u_channel/u_acq/DP_OP_67617J1_203_7866_U1742/S 
+   u_core/g_ch_3__u_channel/u_acq/DP_OP_67617J1_203_7866_U1743/S 
+   u_core/g_ch_3__u_channel/u_acq/DP_OP_67617J1_203_7866_U1744/S 
+   u_core/g_ch_3__u_channel/u_acq/DP_OP_67617J1_203_7866_U1745/S 
+   u_core/g_ch_3__u_channel/u_acq/DP_OP_67617J1_203_7866_U1746/S 
+   u_core/g_ch_3__u_channel/u_acq/DP_OP_67617J1_203_7866_U1747/S 
+   u_core/g_ch_3__u_channel/u_acq/DP_OP_67617J1_203_7866_U1748/S 
+   u_core/g_ch_3__u_channel/u_gen/ta_reg_0_/Q 
+   u_core/g_ch_3__u_channel/u_gen/tb_reg_0_/Q 
+   u_core/g_ch_2__u_channel/u_acq/DP_OP_987J1_194_4306_U485/CO 
+   u_core/g_ch_2__u_channel/u_acq/DP_OP_67617J1_203_7866_U1736/S 
+   u_core/g_ch_2__u_channel/u_acq/DP_OP_67617J1_203_7866_U1737/S 
+   u_core/g_ch_2__u_channel/u_acq/DP_OP_67617J1_203_7866_U1738/S 
+   u_core/g_ch_2__u_channel/u_acq/DP_OP_67617J1_203_7866_U1739/S 
+   u_core/g_ch_2__u_channel/u_acq/DP_OP_67617J1_203_7866_U1740/S 
+   u_core/g_ch_2__u_channel/u_acq/DP_OP_67617J1_203_7866_U1741/S 
+   u_core/g_ch_2__u_channel/u_acq/DP_OP_67617J1_203_7866_U1742/S 
+   u_core/g_ch_2__u_channel/u_acq/DP_OP_67617J1_203_7866_U1743/S 
+   u_core/g_ch_2__u_channel/u_acq/DP_OP_67617J1_203_7866_U1744/S 
+   u_core/g_ch_2__u_channel/u_acq/DP_OP_67617J1_203_7866_U1745/S 
+   u_core/g_ch_2__u_channel/u_acq/DP_OP_67617J1_203_7866_U1746/S 
+   u_core/g_ch_2__u_channel/u_acq/DP_OP_67617J1_203_7866_U1747/S 
+   u_core/g_ch_2__u_channel/u_acq/DP_OP_67617J1_203_7866_U1748/S 
+   u_core/g_ch_2__u_channel/u_gen/ta_reg_0_/Q 
+   u_core/g_ch_2__u_channel/u_gen/tb_reg_0_/Q 
+   u_core/g_ch_1__u_channel/u_acq/DP_OP_987J1_194_4306_U485/CO 
+   u_core/g_ch_1__u_channel/u_acq/DP_OP_67617J1_203_7866_U1736/S 
+   u_core/g_ch_1__u_channel/u_acq/DP_OP_67617J1_203_7866_U1737/S 
+   u_core/g_ch_1__u_channel/u_acq/DP_OP_67617J1_203_7866_U1738/S 
+   u_core/g_ch_1__u_channel/u_acq/DP_OP_67617J1_203_7866_U1739/S 
+   u_core/g_ch_1__u_channel/u_acq/DP_OP_67617J1_203_7866_U1740/S 
+   u_core/g_ch_1__u_channel/u_acq/DP_OP_67617J1_203_7866_U1741/S 
+   u_core/g_ch_1__u_channel/u_acq/DP_OP_67617J1_203_7866_U1742/S 
+   u_core/g_ch_1__u_channel/u_acq/DP_OP_67617J1_203_7866_U1743/S 
+   u_core/g_ch_1__u_channel/u_acq/DP_OP_67617J1_203_7866_U1744/S 
+   u_core/g_ch_1__u_channel/u_acq/DP_OP_67617J1_203_7866_U1745/S 
+   u_core/g_ch_1__u_channel/u_acq/DP_OP_67617J1_203_7866_U1746/S 
+   u_core/g_ch_1__u_channel/u_acq/DP_OP_67617J1_203_7866_U1747/S 
+   u_core/g_ch_1__u_channel/u_acq/DP_OP_67617J1_203_7866_U1748/S 
+   u_core/g_ch_1__u_channel/u_gen/ta_reg_0_/Q 
+   u_core/g_ch_1__u_channel/u_gen/tb_reg_0_/Q 
+   u_core/g_ch_0__u_channel/u_acq/DP_OP_987J1_194_4306_U485/CO 
+   u_core/g_ch_0__u_channel/u_acq/DP_OP_67617J1_203_7866_U1736/S 
+   u_core/g_ch_0__u_channel/u_acq/DP_OP_67617J1_203_7866_U1737/S 
+   u_core/g_ch_0__u_channel/u_acq/DP_OP_67617J1_203_7866_U1738/S 
+   u_core/g_ch_0__u_channel/u_acq/DP_OP_67617J1_203_7866_U1739/S 
+   u_core/g_ch_0__u_channel/u_acq/DP_OP_67617J1_203_7866_U1740/S 
+   u_core/g_ch_0__u_channel/u_acq/DP_OP_67617J1_203_7866_U1741/S 
+   u_core/g_ch_0__u_channel/u_acq/DP_OP_67617J1_203_7866_U1742/S 
+   u_core/g_ch_0__u_channel/u_acq/DP_OP_67617J1_203_7866_U1743/S 
+   u_core/g_ch_0__u_channel/u_acq/DP_OP_67617J1_203_7866_U1744/S 
+   u_core/g_ch_0__u_channel/u_acq/DP_OP_67617J1_203_7866_U1745/S 
+   u_core/g_ch_0__u_channel/u_acq/DP_OP_67617J1_203_7866_U1746/S 
+   u_core/g_ch_0__u_channel/u_acq/DP_OP_67617J1_203_7866_U1747/S 
+   u_core/g_ch_0__u_channel/u_acq/DP_OP_67617J1_203_7866_U1748/S 
+   u_core/g_ch_0__u_channel/u_gen/ta_reg_0_/Q 
+   u_core/g_ch_0__u_channel/u_gen/tb_reg_0_/Q 
+   g_output_pad_23__u_pad/C 
+   g_output_pad_22__u_pad/C 
+   g_output_pad_21__u_pad/C 
+   g_output_pad_20__u_pad/C 
+   g_output_pad_19__u_pad/C 
+   g_output_pad_18__u_pad/C 
+   g_output_pad_17__u_pad/C 
+   g_output_pad_16__u_pad/C 
+   g_output_pad_15__u_pad/C 
+   g_output_pad_14__u_pad/C 
+   g_output_pad_13__u_pad/C 
+   g_output_pad_12__u_pad/C 
+   g_output_pad_11__u_pad/C 
+   g_output_pad_10__u_pad/C 
+   g_output_pad_9__u_pad/C 
+   g_output_pad_8__u_pad/C 
+   g_output_pad_7__u_pad/C 
+   g_output_pad_6__u_pad/C 
+   g_output_pad_5__u_pad/C 
+   g_output_pad_4__u_pad/C 
+   g_output_pad_3__u_pad/C 
+   g_output_pad_2__u_pad/C 
+   g_output_pad_1__u_pad/C 
+   g_output_pad_0__u_pad/C 
+
+--------------------------------------------------------------------------------
+1
