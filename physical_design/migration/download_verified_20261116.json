@@ -1,0 +1,26 @@
+{
+  "status": "DOWNLOAD_VERIFIED",
+  "archives": [
+    {
+      "name": "tsmc28_pdk_full.tar.gz",
+      "bytes": 1852063919,
+      "sha256": "8d8884dd47284513eb2ae474d81f94ac1dd312a198ed538a023e2455326fa7fa"
+    },
+    {
+      "name": "icc_floorplan_checkpoint.tar.gz",
+      "bytes": 526129714,
+      "sha256": "dd1c40b39f64ed3e9f0960d5316b8a90b8c0941fe0625270910deb70a0478da4"
+    },
+    {
+      "name": "project_source.tar.gz",
+      "bytes": 10179945,
+      "sha256": "05161c8fc58bf2d1a698c6e595d9db5a743d1c2399c7cad3054da1105abe5774"
+    }
+  ],
+  "full_netlist_sha256": "a7d8b9f3451bbef886812b9ffa41a5ad1209f85c2a32753c7ea3f172279e3906",
+  "checkpoint": "floorplan_initialized",
+  "complete_physical_implementation": false,
+  "source_remote": "/home/7902_13/beidou_exports/physical_migration_20261116",
+  "local_target_vm": "E:\\BaiduNetdiskDownload\\617\\EDA.vmx",
+  "tools_and_license_copied": false
+}

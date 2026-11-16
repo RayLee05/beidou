@@ -1,0 +1,13 @@
+# Raw local evidence and foundry/implementation data are not published.
+预检证据_20261116/
+执行证据_20261116/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.tf
+*.db
+*.tluplus
+*.gds
+*.def
+*.mw/

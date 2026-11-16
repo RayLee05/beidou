@@ -1,0 +1,8 @@
+{
+  "source": "logic_synth/output/final.sdc",
+  "source_sha256": "e4e81325b5ab5215d2a2ce501f9a226fd92442f6a6df91f86da3e799765aa1b7",
+  "compatibility_copy": "版图设计/输入/final_icc2016.sdc",
+  "compatibility_sha256": "cb786267c3b1ea25a13ece87c7a395d75ac6e1d4a7e4f8b4e2b43a5503955ba9",
+  "change": "Only set sdc_version 2.1 becomes set sdc_version 2.0; all constraint commands, values, objects and exceptions unchanged",
+  "original_preserved": true
+}

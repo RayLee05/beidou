@@ -1,0 +1,184 @@
+{
+  "date": "2026-11-16",
+  "top": "bds_bb_6ch_pad_top",
+  "baseline": "de81419ca4e0a38cba004197ac02b488ee9d164a",
+  "metadata_audit": {
+    "area_checks": 97,
+    "active_layer_checks": 271,
+    "signal_pins_checked": 403,
+    "active_layers": [
+      "CO",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "VIA1",
+      "VIA2",
+      "VIA3",
+      "VIA4",
+      "VIA5",
+      "VIA6"
+    ],
+    "scope": "Verilog logical directions, Milkyway pin names/directions and bbox area, LEF dimensions and used-layer numeric mapping; does not replace Library Compiler characterization or signoff DRC",
+    "issues": [],
+    "required_cells": 97
+  },
+  "undriven_net_audit": {
+    "expected": 6330,
+    "resolved": 6330,
+    "timing_endpoint_fanout_all_arcs": 0,
+    "netlist_edited": false
+  },
+  "floorplan": {
+    "checkpoint": "floorplan_initialized",
+    "die_um": [
+      4079.88,
+      4079.8
+    ],
+    "core_um": [
+      3799.88,
+      3799.8
+    ],
+    "core_utilization_approx": 0.547,
+    "rows": 4222,
+    "signal_pads": 111,
+    "supply_pads": 16,
+    "corners": 4,
+    "pre_place_check_errors": 0,
+    "pre_place_check_warnings": 338,
+    "timing_checks_enabled": false,
+    "elapsed": "7:36.29",
+    "peak_rss_kib": 8415152,
+    "full_chip_placement_completed": false,
+    "cts_completed": false,
+    "routing_completed": false,
+    "signoff_completed": false
+  },
+  "jobs": [
+    {
+      "job": "pd-library-audit-20261116-v2",
+      "stage": "audit_library",
+      "scope": "small physical probe / required-reference audit",
+      "exit_code": 0,
+      "source_git": "de81419ca4e0a38cba004197ac02b488ee9d164a",
+      "snapshot_sha256": {
+        "scripts/audit_lef_metadata.py": "9724bf98ed0702df78578681b097de38ba75b9bf56cbcac3784366a0918f7292",
+        "scripts/audit_library.tcl": "b60404f95821b9870c79e3e968633f011d648f0620f190c6ed8d238ae0cb0797",
+        "scripts/library_setup.tcl": "a84a8416f5a1af3bb96798a0335062a830dadc3235fae0e5085463fe406637ee",
+        "input/required_cells.tcl": "d3b6b69d623c8adce08a5dfa498e37bdfea542766afa12c3b1ebed0d5714e8f8",
+        "input/final.sdc": "cb786267c3b1ea25a13ece87c7a395d75ac6e1d4a7e4f8b4e2b43a5503955ba9",
+        "input/undriven_nets.tcl": "f540acb58a49e63e453c3e5e0b7b0e57d88cff5856f662849be0fe639db2afe0",
+        "worker.sh": "7be937d5aacaa0c31954408f1276911cd977983e08f1d0abc9dd89013588dd82"
+      },
+      "raw_evidence_sha256": {
+        "logs/icc.log": "fa01ee48b8796a5f70030c3c3b17e7fa9a16faca6d237904e70c196803813080",
+        "reports/reference_metadata_audit.json": "78361e0c5d324ceebb48715025ee6eabd2e748e85b8d398e55b3ecffacde21f6"
+      }
+    },
+    {
+      "job": "pd-connectivity-audit-20261116-v1",
+      "stage": "audit_connectivity",
+      "scope": "full six-channel design",
+      "exit_code": 0,
+      "source_git": "de81419ca4e0a38cba004197ac02b488ee9d164a",
+      "snapshot_sha256": {
+        "scripts/audit_connectivity.tcl": "07144a24bb8a4bcc3c111e4624e5fab544665228f5793541b2d805a744285066",
+        "scripts/audit_lef_metadata.py": "9724bf98ed0702df78578681b097de38ba75b9bf56cbcac3784366a0918f7292",
+        "scripts/audit_library.tcl": "b60404f95821b9870c79e3e968633f011d648f0620f190c6ed8d238ae0cb0797",
+        "scripts/floorplan_common.tcl": "80577283f51c9a133ee811c5b01db1c35a28f52d1bf5f4825b3ae33fea9139e4",
+        "scripts/library_setup.tcl": "a84a8416f5a1af3bb96798a0335062a830dadc3235fae0e5085463fe406637ee",
+        "scripts/probe_floorplan.tcl": "a94cc0087d8983bd615478714ed6ab423bba91fcdfc4e8ec8ba1de21172e7e0b",
+        "input/required_cells.tcl": "d3b6b69d623c8adce08a5dfa498e37bdfea542766afa12c3b1ebed0d5714e8f8",
+        "input/final.sdc": "cb786267c3b1ea25a13ece87c7a395d75ac6e1d4a7e4f8b4e2b43a5503955ba9",
+        "input/undriven_nets.tcl": "f540acb58a49e63e453c3e5e0b7b0e57d88cff5856f662849be0fe639db2afe0",
+        "worker.sh": "bbdeaae0636708573cf22437bafd86b4f743ce3ed47868096885e7fdfd1d6cb8"
+      },
+      "raw_evidence_sha256": {
+        "logs/icc.log": "b9926fca40add3f985f05c3463dafc0bbcb06211a066d8cedcee08ae54970efb",
+        "reports/undriven_fanout.rpt": "2adc17eced66bab91e9e0d1835807e97f09b495abea04e311f36396d39584c07"
+      }
+    },
+    {
+      "job": "pd-floorplan-probe-20261116-v3",
+      "stage": "probe_floorplan",
+      "scope": "small physical probe / required-reference audit",
+      "exit_code": 0,
+      "source_git": "de81419ca4e0a38cba004197ac02b488ee9d164a",
+      "snapshot_sha256": {
+        "scripts/audit_connectivity.tcl": "07144a24bb8a4bcc3c111e4624e5fab544665228f5793541b2d805a744285066",
+        "scripts/audit_lef_metadata.py": "9724bf98ed0702df78578681b097de38ba75b9bf56cbcac3784366a0918f7292",
+        "scripts/audit_library.tcl": "b60404f95821b9870c79e3e968633f011d648f0620f190c6ed8d238ae0cb0797",
+        "scripts/floorplan_common.tcl": "ac1155f7bf36994a75aa0d29aba6d5c92b08f347c71fd551611c024f8f56829b",
+        "scripts/library_setup.tcl": "a84a8416f5a1af3bb96798a0335062a830dadc3235fae0e5085463fe406637ee",
+        "scripts/prepare_floorplan.tcl": "f451ac827864057082776a4b547f03f59d5042b3dcd3e3cb8a601db31b9fbc1c",
+        "scripts/probe_floorplan.tcl": "aadb1812d86d32f34c55bc29a78a28f075ca7b43e4495839ac26be4a837b0366",
+        "input/required_cells.tcl": "d3b6b69d623c8adce08a5dfa498e37bdfea542766afa12c3b1ebed0d5714e8f8",
+        "input/final.sdc": "cb786267c3b1ea25a13ece87c7a395d75ac6e1d4a7e4f8b4e2b43a5503955ba9",
+        "input/undriven_nets.tcl": "f540acb58a49e63e453c3e5e0b7b0e57d88cff5856f662849be0fe639db2afe0",
+        "worker.sh": "907fd9cd38c063116629e1c9ac57066c9162435a7bbf8c1d6a8ba17fcaf7f484"
+      },
+      "raw_evidence_sha256": {
+        "logs/icc.log": "57cecb69463ba816c89956873d531a02a96fd468dac8501678e194eeffdce029"
+      }
+    },
+    {
+      "job": "pd-placement-probe-20261116-v2",
+      "stage": "probe_placement",
+      "scope": "small physical probe / required-reference audit",
+      "exit_code": 0,
+      "source_git": "de81419ca4e0a38cba004197ac02b488ee9d164a",
+      "snapshot_sha256": {
+        "scripts/audit_connectivity.tcl": "07144a24bb8a4bcc3c111e4624e5fab544665228f5793541b2d805a744285066",
+        "scripts/audit_lef_metadata.py": "9724bf98ed0702df78578681b097de38ba75b9bf56cbcac3784366a0918f7292",
+        "scripts/audit_library.tcl": "b60404f95821b9870c79e3e968633f011d648f0620f190c6ed8d238ae0cb0797",
+        "scripts/floorplan_common.tcl": "ac1155f7bf36994a75aa0d29aba6d5c92b08f347c71fd551611c024f8f56829b",
+        "scripts/initial_placement.tcl": "bfa9ec42b29dd15a56c8a5eb90070ced6e405e9568f8e2cf9a71dd68ae49ba63",
+        "scripts/library_setup.tcl": "a84a8416f5a1af3bb96798a0335062a830dadc3235fae0e5085463fe406637ee",
+        "scripts/placement_common.tcl": "1a9db90770a51c7c20d70788e7b82738f92ed59e0dab4e61dda623bbee9e4e67",
+        "scripts/prepare_floorplan.tcl": "f451ac827864057082776a4b547f03f59d5042b3dcd3e3cb8a601db31b9fbc1c",
+        "scripts/probe_floorplan.tcl": "aadb1812d86d32f34c55bc29a78a28f075ca7b43e4495839ac26be4a837b0366",
+        "scripts/probe_placement.tcl": "0a69aef1c8409328825abb4598f3f924993818680b372d7123557bf2c555a0ad",
+        "input/required_cells.tcl": "d3b6b69d623c8adce08a5dfa498e37bdfea542766afa12c3b1ebed0d5714e8f8",
+        "input/final.sdc": "cb786267c3b1ea25a13ece87c7a395d75ac6e1d4a7e4f8b4e2b43a5503955ba9",
+        "input/undriven_nets.tcl": "f540acb58a49e63e453c3e5e0b7b0e57d88cff5856f662849be0fe639db2afe0",
+        "worker.sh": "92d9e2b084934270a136e785d143c86baf5341046a0253a57c4ddd7a43bb334a"
+      },
+      "raw_evidence_sha256": {
+        "logs/icc.log": "65e3f37f04dd6d418f79f104eb2cce18a8bbd34039e9202b580140d35b194b13",
+        "reports/legality.rpt": "8723a94b27c1646b21155c5cb825058dd3dc1bbe01a00e7e1976d3390487b95d"
+      }
+    },
+    {
+      "job": "pd-floorplan-20261116-v1",
+      "stage": "prepare_floorplan",
+      "scope": "full six-channel design",
+      "exit_code": 0,
+      "source_git": "de81419ca4e0a38cba004197ac02b488ee9d164a",
+      "snapshot_sha256": {
+        "scripts/audit_connectivity.tcl": "07144a24bb8a4bcc3c111e4624e5fab544665228f5793541b2d805a744285066",
+        "scripts/audit_lef_metadata.py": "9724bf98ed0702df78578681b097de38ba75b9bf56cbcac3784366a0918f7292",
+        "scripts/audit_library.tcl": "b60404f95821b9870c79e3e968633f011d648f0620f190c6ed8d238ae0cb0797",
+        "scripts/floorplan_common.tcl": "ac1155f7bf36994a75aa0d29aba6d5c92b08f347c71fd551611c024f8f56829b",
+        "scripts/library_setup.tcl": "a84a8416f5a1af3bb96798a0335062a830dadc3235fae0e5085463fe406637ee",
+        "scripts/prepare_floorplan.tcl": "f451ac827864057082776a4b547f03f59d5042b3dcd3e3cb8a601db31b9fbc1c",
+        "scripts/probe_floorplan.tcl": "aadb1812d86d32f34c55bc29a78a28f075ca7b43e4495839ac26be4a837b0366",
+        "input/required_cells.tcl": "d3b6b69d623c8adce08a5dfa498e37bdfea542766afa12c3b1ebed0d5714e8f8",
+        "input/final.sdc": "cb786267c3b1ea25a13ece87c7a395d75ac6e1d4a7e4f8b4e2b43a5503955ba9",
+        "input/undriven_nets.tcl": "f540acb58a49e63e453c3e5e0b7b0e57d88cff5856f662849be0fe639db2afe0",
+        "worker.sh": "6838d71099243ee3e5873846c31d4a8a4a502a5289d47dbe17b35bd88a73eeee"
+      },
+      "raw_evidence_sha256": {
+        "logs/icc.log": "d10a795a1f7cd1b8bc6e33d01b16224366ae242af6847467f86e671916042ac2",
+        "reports/floorplan_geometry.rpt": "fdc84402d75b4259ed469398cabbce46f5badc4e6f79e26fa8cac4123451b357",
+        "reports/physical_check.rpt": "dacb536a8a96f3af42ad969dc815e19f1519e0cbc5a33089cbc410cb13b307e3",
+        "reports/design_physical.rpt": "c25a23d25aa33b22a146796c7f8ecb263fe198a9e86da713e602aa5f6492675a",
+        "reports/pg_nets.rpt": "3c7ece57b4e4b689092912145dd8204062b6aa71d70c86e41beaf87f35c3ceff",
+        "reports/pad_placement.tsv": "52e5fcf66155f7927bf4c12ea248bb2c35889a62652b2450fc8f94167c68b680"
+      }
+    }
+  ],
+  "provenance": "Measured results are from immutable job snapshots. Current scripts include later migration/configuration changes. Raw logs, vendor data and Milkyway databases remain local."
+}

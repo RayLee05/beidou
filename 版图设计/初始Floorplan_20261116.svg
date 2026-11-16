@@ -1,0 +1,406 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="960" viewBox="0 0 1000 960">
+<rect width="1000" height="960" fill="white"/>
+<g font-family="Microsoft YaHei, sans-serif" fill="#0f172a">
+<text x="120" y="35" font-size="24">六通道芯片初始 Floorplan</text>
+<text x="120" y="64" font-size="15">根据 ICC 实际坐标绘制；核心区尚未显示标准单元布局</text>
+<rect x="120.000" y="90.000" width="760.000" height="759.985" fill="#f1f5f9" stroke="#334155" stroke-width="0.6"/>
+<rect x="146.079" y="116.079" width="707.842" height="707.827" fill="#dbeafe" stroke="#334155" stroke-width="0.6"/>
+<g><title>g_input_pad_48__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="587.548" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_67__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="618.108" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_23__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="262.220" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_24__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="240.545" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_79__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="295.081" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_vddio_2 / PVDD2DGZ_H_G / S</title>
+<rect x="609.901" y="90.000" width="3.726" height="20.491" fill="#f59e0b" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_vdd_3 / PVDD1DGZ_H_G / W</title>
+<rect x="859.509" y="825.769" width="20.491" height="3.726" fill="#f59e0b" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_vssio_2 / PVSS2DGZ_H_G / S</title>
+<rect x="855.784" y="90.000" width="3.726" height="20.491" fill="#f59e0b" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_18__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="392.269" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_8__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="630.694" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_14__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="478.969" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_64__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="687.329" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_4__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="717.394" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_84__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="179.714" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_53__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="721.665" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_0__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="166.983" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_34__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="252.255" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_36__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="296.960" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_41__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="431.077" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_71__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="502.742" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_33__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="229.901" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_9__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="609.019" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_20__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="749.811" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_vss_1 / PVSS1DGZ_H_G / E</title>
+<rect x="120.000" y="587.344" width="20.491" height="3.726" fill="#f59e0b" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_83__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="202.788" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_32__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="207.549" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_corner_ur / PCORNER_G / S</title>
+<rect x="859.509" y="90.000" width="20.491" height="20.491" fill="#94a3b8" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_37__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="319.313" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_vss_3 / PVSS1DGZ_H_G / W</title>
+<rect x="859.509" y="595.035" width="20.491" height="3.726" fill="#f59e0b" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_1__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="782.419" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_8__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="405.413" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_74__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="433.522" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_54__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="744.017" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_25__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="218.869" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_59__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="802.696" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_76__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="387.375" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_3__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="246.459" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_26__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="197.195" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_72__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="479.668" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_vdd_1 / PVDD1DGZ_H_G / E</title>
+<rect x="120.000" y="825.769" width="20.491" height="3.726" fill="#f59e0b" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_75__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="410.448" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_58__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="833.429" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_14__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="564.365" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_66__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="641.182" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_27__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="175.519" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_44__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="498.136" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_69__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="548.889" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_42__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="453.430" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_38__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="341.666" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_6__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="325.935" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_86__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="133.567" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_20__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="327.244" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_39__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="386.372" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_40__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="408.725" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_vss_4 / PVSS1DGZ_H_G / N</title>
+<rect x="378.920" y="829.494" width="3.726" height="20.491" fill="#f59e0b" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_17__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="413.945" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_55__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="766.370" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_63__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="710.402" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_0__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="804.094" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_60__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="779.622" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_21__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="305.570" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_13__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="537.874" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_7__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="652.369" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_16__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="435.619" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_73__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="456.595" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_vddio_3 / PVDD2DGZ_H_G / W</title>
+<rect x="859.509" y="364.301" width="20.491" height="3.726" fill="#f59e0b" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_11__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="543.994" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_vdd_2 / PVDD1DGZ_H_G / S</title>
+<rect x="140.491" y="90.000" width="3.726" height="20.491" fill="#f59e0b" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_47__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="565.194" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_6__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="674.045" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_21__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="776.303" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_17__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="670.334" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_9__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="431.904" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_22__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="802.795" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_82__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="225.861" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_11__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="484.889" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_19__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="370.594" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_12__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="522.320" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_corner_ul / PCORNER_G / E</title>
+<rect x="120.000" y="90.000" width="20.491" height="20.491" fill="#94a3b8" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_vss_2 / PVSS1DGZ_H_G / S</title>
+<rect x="364.019" y="90.000" width="3.726" height="20.491" fill="#f59e0b" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_2__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="219.967" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_16__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="643.842" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_5__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="695.719" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_52__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="699.312" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_22__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="283.894" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_29__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="132.170" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_vssio_3 / PVSS2DGZ_H_G / W</title>
+<rect x="859.509" y="110.491" width="20.491" height="3.726" fill="#f59e0b" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_12__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="511.381" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_13__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="500.644" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_56__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="788.723" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_78__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="318.155" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_5__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="299.444" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_31__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="185.196" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_62__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="733.475" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_vddio_4 / PVDD2DGZ_H_G / N</title>
+<rect x="617.350" y="829.494" width="3.726" height="20.491" fill="#f59e0b" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_28__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="153.845" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_3__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="739.069" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_77__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="341.228" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_46__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="542.842" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_vssio_4 / PVSS2DGZ_H_G / N</title>
+<rect x="855.784" y="829.494" width="3.726" height="20.491" fill="#f59e0b" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_vddio_1 / PVDD2POC_H_G / E</title>
+<rect x="120.000" y="348.920" width="20.491" height="3.726" fill="#f59e0b" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_35__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="274.608" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_10__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="458.396" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_30__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="162.843" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_81__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="248.934" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_10__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="565.670" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_1__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="193.474" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_4__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="272.952" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_65__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="664.256" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_corner_ll / PCORNER_G / N</title>
+<rect x="120.000" y="829.494" width="20.491" height="20.491" fill="#94a3b8" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_vdd_4 / PVDD1DGZ_H_G / N</title>
+<rect x="140.491" y="829.494" width="3.726" height="20.491" fill="#f59e0b" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_23__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="829.287" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_15__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="590.857" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_85__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="156.641" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_7__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="352.428" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_vssio_1 / PVSS2DGZ_H_G / E</title>
+<rect x="120.000" y="110.491" width="20.491" height="3.726" fill="#f59e0b" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_45__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="520.489" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>PD_corner_lr / PCORNER_G / W</title>
+<rect x="859.509" y="829.494" width="20.491" height="20.491" fill="#94a3b8" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_49__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="632.253" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_50__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="654.606" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_80__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="272.008" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_15__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="457.295" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_70__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="525.815" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_18__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="696.826" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_57__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="811.076" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_2__u_pad / PDDW04SDGZ_H_G / E</title>
+<rect x="120.000" y="760.744" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_68__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="571.962" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_61__u_pad / PDDW04SDGZ_H_G / W</title>
+<rect x="859.509" y="756.549" width="20.491" height="3.726" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_51__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="676.959" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_output_pad_19__u_pad / PDDW04SDGZ_H_G / N</title>
+<rect x="723.318" y="829.494" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<g><title>g_input_pad_43__u_pad / PDDW04SDGZ_H_G / S</title>
+<rect x="475.784" y="90.000" width="3.726" height="20.491" fill="#14b8a6" stroke="#334155" stroke-width="0.6"/>
+</g>
+<text x="500" y="430" text-anchor="middle" font-size="22">核心区 3.7999 × 3.7998 mm</text>
+<text x="500" y="468" text-anchor="middle" font-size="18">初始面积利用率约 54.7%</text>
+<text x="120" y="885" font-size="16">芯片 4.0799 × 4.0798 mm；111 个信号 PAD，16 个电源 PAD，4 个角单元</text>
+<text x="120" y="920" font-size="15">青色：信号 PAD　橙色：电源 PAD　灰色：角单元　蓝色：核心区</text>
+<text x="120" y="946" font-size="13">阶段示意；不代表 CTS、布线、DRC、LVS 或电源完整性已通过。</text>
+</g></svg>
