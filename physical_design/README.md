@@ -1,7 +1,8 @@
 # 六通道物理实现脚本
 
-当前进度：完整设计已保存初始 Floorplan `floorplan_initialized`，尚未完成全芯片布局、CTS、布线或签核。
-具体实测数据、遗留项与后续出口条件见 [进展与计划](../docs/PHYSICAL_DESIGN_STATUS_20261116.md)。
+当前进度（2026-11）：**LSF 集群**上已完成 init / floorplan / place / CTS；Route 多次尝试后暂停，检查点 **`cts:1`** 可用。详见 [版图签核进度](../deliverables/模块实验报告/05_版图设计与签核进度_20261120.md)。**集群脚本**见 [physical_design/lsf](lsf/README.md)。
+
+历史 **vm-ic** 方案与 `floorplan_initialized` 见 [进展与计划](../docs/PHYSICAL_DESIGN_STATUS_20261116.md)。
 
 输入基线为 `de81419`，真实 PAD 顶层 `bds_bb_6ch_pad_top`。脚本沿用最终综合网表及约束，不改变通道数和算法参数。
 实验室工具为 ICC L-2016.03-SP1（64 位）、4 CPU、约 10 GiB RAM。远程入口使用 SSH 别名 `vm-ic`，强制校验主机密钥；SSH 密钥与配置由本机提供。
