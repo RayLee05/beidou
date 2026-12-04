@@ -1,0 +1,118 @@
+Sender: LSF System <lsfadmin@bupt-cs4>
+Subject: Job 406308: <bds_route> in cluster <bupt> Exited
+
+Job <bds_route> was submitted from host <bupt-vncs2> by user <yuanfuz> in cluster <bupt>.
+Job was executed on host(s) <16*bupt-cs4>, in queue <normal>, as user <yuanfuz> in cluster <bupt>.
+</home/yuanfuz> was used as the home directory.
+</home/yuanfuz> was used as the working directory.
+Started at Sat Nov 21 14:07:13 2026
+Results reported on Tue Nov 24 19:41:29 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+bash /temp2/proj/zyf/beidou/physical_design/scripts/icc_worker.sh route 05_route.tcl 16
+------------------------------------------------------------
+
+TERM_OWNER: job killed by owner.
+Exited with exit code 143.
+
+Resource usage summary:
+
+    CPU time :                                   4156220.25 sec.
+    Max Memory :                                 109611 MB
+    Average Memory :                             69999.92 MB
+    Total Requested Memory :                     131072.00 MB
+    Delta Memory :                               21461.00 MB
+    Max Processes :                              8
+    Max Threads :                                71
+
+The output (if any) follows:
+
+[START] stage=route host=bupt-cs4 cores=16 time=2026-11-21T14:07:14+0800
+
+
+PS:
+
+Read file </temp2/proj/zyf/beidou/physical_design/logs/route.bsub.err> for stderr output of this job.
+
+Sender: LSF System <lsfadmin@bupt-cs4>
+Subject: Job 406350: <bds_route> in cluster <bupt> Exited
+
+Job <bds_route> was submitted from host <bupt-vncs2> by user <yuanfuz> in cluster <bupt>.
+Job was executed on host(s) <16*bupt-cs4>, in queue <normal>, as user <yuanfuz> in cluster <bupt>.
+</home/yuanfuz> was used as the home directory.
+</home/yuanfuz> was used as the working directory.
+Started at Tue Nov 24 19:41:39 2026
+Results reported on Thu Nov 26 19:40:39 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+bash /temp2/proj/zyf/beidou/physical_design/scripts/icc_worker.sh route 05_route.tcl 16
+------------------------------------------------------------
+
+TERM_OWNER: job killed by owner.
+Exited with exit code 143.
+
+Resource usage summary:
+
+    CPU time :                                   2567181.50 sec.
+    Max Memory :                                 98338 MB
+    Average Memory :                             49382.44 MB
+    Total Requested Memory :                     131072.00 MB
+    Delta Memory :                               32734.00 MB
+    Max Swap :                                   2 MB
+    Max Processes :                              8
+    Max Threads :                                69
+
+The output (if any) follows:
+
+[START] stage=route host=bupt-cs4 cores=16 time=2026-11-24T19:41:40+0800
+
+
+PS:
+
+Read file </temp2/proj/zyf/beidou/physical_design/logs/route.bsub.err> for stderr output of this job.
+
+Sender: LSF System <lsfadmin@bupt-cs4>
+Subject: Job 406404: <bds_route> in cluster <bupt> Exited
+
+Job <bds_route> was submitted from host <bupt-vncs2> by user <yuanfuz> in cluster <bupt>.
+Job was executed on host(s) <16*bupt-cs4>, in queue <normal>, as user <yuanfuz> in cluster <bupt>.
+</home/yuanfuz> was used as the home directory.
+</temp2/proj/zyf/beidou/physical_design> was used as the working directory.
+Started at Fri Nov 27 16:04:31 2026
+Results reported on Sun Nov 29 13:37:49 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+bash /temp2/proj/zyf/beidou/physical_design/scripts/icc_worker.sh route 05_route.tcl 16
+------------------------------------------------------------
+
+TERM_OWNER: job killed by owner.
+Exited with exit code 143.
+
+Resource usage summary:
+
+    CPU time :                                   2386804.25 sec.
+    Max Memory :                                 104688 MB
+    Average Memory :                             47254.46 MB
+    Total Requested Memory :                     131072.00 MB
+    Delta Memory :                               26384.00 MB
+    Max Processes :                              8
+    Max Threads :                                69
+
+The output (if any) follows:
+
+[START] stage=route host=bupt-cs4 cores=16 time=2026-11-27T16:04:31+0800
+
+
+PS:
+
+Read file </temp2/proj/zyf/beidou/physical_design/logs/route.bsub.err> for stderr output of this job.
+

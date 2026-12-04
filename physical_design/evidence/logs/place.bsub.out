@@ -1,0 +1,201 @@
+Sender: LSF System <lsfadmin@bupt-cs4>
+Subject: Job 406301: <bds_place> in cluster <bupt> Exited
+
+Job <bds_place> was submitted from host <bupt-vncs2> by user <yuanfuz> in cluster <bupt>.
+Job was executed on host(s) <16*bupt-cs4>, in queue <normal>, as user <yuanfuz> in cluster <bupt>.
+</home/yuanfuz> was used as the home directory.
+</temp2/proj/zyf/beidou/physical_design> was used as the working directory.
+Started at Fri Nov 20 16:38:16 2026
+Results reported on Fri Nov 20 16:38:20 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+bash scripts/icc_worker.sh place 03_place.tcl 16
+------------------------------------------------------------
+
+Exited with exit code 1.
+
+Resource usage summary:
+
+    CPU time :                                   3.01 sec.
+    Max Memory :                                 172 MB
+    Average Memory :                             77.00 MB
+    Total Requested Memory :                     131072.00 MB
+    Delta Memory :                               130900.00 MB
+    Max Processes :                              5
+    Max Threads :                                6
+
+The output (if any) follows:
+
+[START] stage=place host=bupt-cs4 cores=16 time=2026-11-20T16:38:17+0800
+Error: could not open script file "/temp2/proj/zyf/beidou/physical_design/scripts/03_place.tcl" (CMD-015)
+[FAILED] stage=place did not reach STAGE_COMPLETE; see logs/place.log
+               Version O-2018.06-SP5 for linux64 - Jan 17, 2019 
+
+                    Copyright (c) 1988 - 2019 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+Initializing...
+Error: could not open script file "/temp2/proj/zyf/beidou/physical_design/scripts/03_place.tcl" (CMD-015)
+icc_shell> 
+Memory usage for main task 94 Mbytes.
+Memory usage for this session 94 Mbytes.
+CPU usage for this session 2 seconds ( 0.00 hours ).
+Elapsed time for this session 3 seconds ( 0.00 hours ).
+
+Thank you...
+Exit IC Compiler!
+	Command being timed: "icc_shell -64bit -f /temp2/proj/zyf/beidou/physical_design/scripts/03_place.tcl"
+	User time (seconds): 2.42
+	System time (seconds): 0.32
+	Percent of CPU this job got: 93%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.95
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 213980
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 39340
+	Voluntary context switches: 1513
+	Involuntary context switches: 24
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 80
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+
+PS:
+
+Read file <logs/place.bsub.err> for stderr output of this job.
+
+Sender: LSF System <lsfadmin@bupt-cs4>
+Subject: Job 406302: <bds_place> in cluster <bupt> Exited
+
+Job <bds_place> was submitted from host <bupt-vncs2> by user <yuanfuz> in cluster <bupt>.
+Job was executed on host(s) <16*bupt-cs4>, in queue <normal>, as user <yuanfuz> in cluster <bupt>.
+</home/yuanfuz> was used as the home directory.
+</temp2/proj/zyf/beidou/physical_design> was used as the working directory.
+Started at Fri Nov 20 16:38:55 2026
+Results reported on Fri Nov 20 16:38:59 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+bash scripts/icc_worker.sh place 03_place.tcl 16
+------------------------------------------------------------
+
+Exited with exit code 1.
+
+Resource usage summary:
+
+    CPU time :                                   2.68 sec.
+    Max Memory :                                 171 MB
+    Average Memory :                             77.00 MB
+    Total Requested Memory :                     131072.00 MB
+    Delta Memory :                               130901.00 MB
+    Max Processes :                              5
+    Max Threads :                                6
+
+The output (if any) follows:
+
+[START] stage=place host=bupt-cs4 cores=16 time=2026-11-20T16:38:56+0800
+Error: could not open script file "/temp2/proj/zyf/beidou/physical_design/scripts/03_place.tcl" (CMD-015)
+[FAILED] stage=place did not reach STAGE_COMPLETE; see logs/place.log
+               Version O-2018.06-SP5 for linux64 - Jan 17, 2019 
+
+                    Copyright (c) 1988 - 2019 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+Initializing...
+Error: could not open script file "/temp2/proj/zyf/beidou/physical_design/scripts/03_place.tcl" (CMD-015)
+icc_shell> 
+Memory usage for main task 94 Mbytes.
+Memory usage for this session 94 Mbytes.
+CPU usage for this session 2 seconds ( 0.00 hours ).
+Elapsed time for this session 2 seconds ( 0.00 hours ).
+
+Thank you...
+Exit IC Compiler!
+	Command being timed: "icc_shell -64bit -f /temp2/proj/zyf/beidou/physical_design/scripts/03_place.tcl"
+	User time (seconds): 2.20
+	System time (seconds): 0.24
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.51
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 212932
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 39579
+	Voluntary context switches: 586
+	Involuntary context switches: 24
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 80
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+
+PS:
+
+Read file <logs/place.bsub.err> for stderr output of this job.
+
+Sender: LSF System <lsfadmin@bupt-cs4>
+Subject: Job 406303: <bds_place> in cluster <bupt> Done
+
+Job <bds_place> was submitted from host <bupt-vncs2> by user <yuanfuz> in cluster <bupt>.
+Job was executed on host(s) <16*bupt-cs4>, in queue <normal>, as user <yuanfuz> in cluster <bupt>.
+</home/yuanfuz> was used as the home directory.
+</temp2/proj/zyf/beidou/physical_design> was used as the working directory.
+Started at Fri Nov 20 16:39:36 2026
+Results reported on Sat Nov 21 04:33:20 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+bash scripts/icc_worker.sh place 03_place.tcl 16
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   89794.62 sec.
+    Max Memory :                                 14550 MB
+    Average Memory :                             10552.32 MB
+    Total Requested Memory :                     131072.00 MB
+    Delta Memory :                               116522.00 MB
+    Max Processes :                              9
+    Max Threads :                                38
+
+The output (if any) follows:
+
+[START] stage=place host=bupt-cs4 cores=16 time=2026-11-20T16:39:37+0800
+puts "STAGE_COMPLETE place"
+STAGE_COMPLETE place
+[DONE] stage=place time=2026-11-21T04:33:19+0800
+
+
+PS:
+
+Read file <logs/place.bsub.err> for stderr output of this job.
+

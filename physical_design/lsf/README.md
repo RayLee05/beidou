@@ -25,8 +25,16 @@ bash scripts/run_icc_stage.sh place 03_place.tcl 16 131072
 
 ## 路线说明
 
-- 综合后 **DC  strip DEL250**，再 ICC（非 298 万单元膨胀网表）。
-- Route 默认 **`route_opt -effort medium`**（见 `05_route.tcl`）；high 全芯片可 >3 天且无检查点。
-- 进度与集群作业 ID：`deliverables/模块实验报告/05_版图设计与签核进度_20261120.md`
+- 综合后 **DC strip DEL250**，再 ICC（非 298 万单元膨胀网表）。
+- **Route（借鉴 yj/post）**：`fanout_fix.tcl` → **`route_opt -effort medium`**（或 `export BDS_ROUTE_EFFORT=low`）→ `route_raw` → `route_hold_settle.tcl` → `route`。
+- **不要用 high 单次全长 route_opt**（全芯片易多轮 DR Iter、数天无检查点）。
+- `01_init.tcl` 已加载 **`apply_core_limits.tcl`**（max_transition/cap 与 SDC 对齐）。
+- 进度：`deliverables/模块实验报告/05_版图设计与签核进度_20261120.md`
+
+```bash
+# 更保守、优先跑通
+export BDS_ROUTE_EFFORT=low
+bash scripts/submit_icc_stage.sh route 05_route.tcl 16 131072
+```
 
 不入库：Milkyway 检查点、SPEF、集群 `logs/` 全量。

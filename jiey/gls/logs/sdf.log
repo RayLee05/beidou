@@ -1,0 +1,23 @@
+
+   ***   $sdf_annotate() version 1.2R
+   ***    SDF file: "design.sdf"
+   ***    Annotation scope: tb_postroute_startup.dut
+   ***    SDF Annotator log file: "sdf.log"
+   ***    MTM selection: "MAXIMUM"
+   ***    No SCALE FACTORS argument specified
+   ***    No SCALE TYPE argument specified
+   ***    SCALE FACTORS defaulted to "1.0:1.0:1.0":
+   ***    SCALE TYPE defaulted to: "FROM_MTM"
+   ***    Turnoff delay: "FROM_FILE"
+   ***    Approximation (mipd) policy: "MAXIMUM"
+
+   ***    SDF annotation begin: Sat Nov 28 09:45:50 2026
+
+
+SDF Info: +pulse_r/100, +pulse_e/100 in effect
+
+          Total errors: 0
+          Total warnings: 0
+   ***    SDF annotation completed: Sat Nov 28 09:46:08 2026
+
+

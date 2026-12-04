@@ -1,0 +1,128 @@
+﻿puts "INFO: \[DC\] Removed $total_removed_cells module-level DEL250 buffers across $total_removed_defs modules in [expr {$t1 - $t0}] s"
+INFO: [DC] Removed 251867 module-level DEL250 buffers across 14 modules in 58 s
+puts "DC_STRIP_COMPLETE"
+DC_STRIP_COMPLETE
+Elapsed time for this session 200 seconds ( 0.06 hours ).
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:21.91
+	Maximum resident set size (kbytes): 4351208
+---TAIL---
+Removing net 'HOLD_PAD_OUT_NET_52' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_51' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_50' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_49' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_48' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_47' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_46' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_45' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_44' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_43' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_42' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_41' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_40' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_39' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_38' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_37' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_36' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_35' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_34' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_33' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_32' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_31' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_30' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_29' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_28' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_27' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_26' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_25' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_24' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_23' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_22' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_21' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_20' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_19' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_18' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_17' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_16' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_15' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_14' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_13' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_12' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_11' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_10' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_9' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_8' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_7' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_6' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_5' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_4' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_3' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_2' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET_1' in design 'bds_bb_6ch_pad_top'.
+Removing net 'HOLD_PAD_OUT_NET' in design 'bds_bb_6ch_pad_top'.
+set t1 [clock seconds]
+1795162747
+puts "INFO: \[DC\] Removed $total_removed_cells module-level DEL250 buffers across $total_removed_defs modules in [expr {$t1 - $t0}] s"
+INFO: [DC] Removed 251867 module-level DEL250 buffers across 14 modules in 58 s
+current_design $TOP
+Current design is 'bds_bb_6ch_pad_top'.
+{bds_bb_6ch_pad_top}
+if {![link]} {
+    error "FATAL: DC post-strip link failed"
+}
+
+  Linking design 'bds_bb_6ch_pad_top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (17 designs)              /temp2/proj/zyf/beidou/physical_design/inputs/bds_bb_6ch_pad_top.db, etc
+  tcbn28hpcplusbwp40p140ssg0p81v125c (library)
+                              /temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ssg0p81v125c.db
+  tphn28hpcpgv18ssg0p81v1p62v125c (library)
+                              /temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.db
+
+set rem [sizeof_collection [get_cells -quiet -hierarchical -filter "ref_name == DEL250MD1BWP40P140"]]
+0
+puts "INFO: \[DC\] Remaining hierarchical DEL250MD1BWP40P140 cells = $rem"
+INFO: [DC] Remaining hierarchical DEL250MD1BWP40P140 cells = 0
+if {$rem != 0} {
+    error "FATAL: Expected 0 DEL250 cells remaining, got $rem"
+}
+redirect -file $ROOT/reports/init/dc_area_after_del250_strip.rpt {report_area -hierarchy}
+change_names -rules verilog -hierarchy
+Warning: The specified replacement character (_) is conflicting with the specified allowed or restricted character.   (UCN-4)
+1
+write -format verilog -hierarchy -output $ROOT/inputs/final_prelayout_clean.v
+Writing verilog file '/temp2/proj/zyf/beidou/physical_design/inputs/final_prelayout_clean.v'.
+1
+puts "DC_STRIP_COMPLETE"
+DC_STRIP_COMPLETE
+exit 0
+
+Memory usage for this session 4132 Mbytes.
+Memory usage for this session including child processes 4132 Mbytes.
+CPU usage for this session 193 seconds ( 0.05 hours ).
+Elapsed time for this session 200 seconds ( 0.06 hours ).
+
+Thank you...
+	Command being timed: "dc_shell -f /temp2/proj/zyf/beidou/physical_design/scripts/00b_strip_del250_dc.tcl"
+	User time (seconds): 193.55
+	System time (seconds): 5.47
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:21.91
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4351208
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 39
+	Minor (reclaiming a frame) page faults: 3841657
+	Voluntary context switches: 2075
+	Involuntary context switches: 152
+	Swaps: 0
+	File system inputs: 886272
+	File system outputs: 261072
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

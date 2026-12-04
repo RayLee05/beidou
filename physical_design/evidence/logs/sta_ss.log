@@ -1,0 +1,189 @@
+Information: Changing the license checkout maximum wait time from '259200' seconds to '120' seconds. (PT-054)
+
+                                 PrimeTime (R)
+
+               Version O-2018.06-SP5 for linux64 - Jan 17, 2019 
+
+                    Copyright (c) 1988 - 2019 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+# PrimeTime Post-Route STA Script (strictly follows PrimeTime最简STA分析指导手册.docx)
+# Run from /temp2/proj/zyf/beidou/physical_design/sta:
+#   STA_CORNER=ss pt_shell -f run_sta.tcl > run_ss.log 2>&1
+#   STA_CORNER=ff pt_shell -f run_sta.tcl > run_ff.log 2>&1
+set_app_var sh_continue_on_error false
+false
+catch {set_host_options -max_cores 4}
+0
+set corner "ss"
+ss
+if {[info exists ::env(STA_CORNER)]} {
+    set corner $::env(STA_CORNER)
+}
+ss
+set TOP bds_bb_6ch_pad_top
+bds_bb_6ch_pad_top
+set NETLIST ./input/bds_bb_6ch_pad_top_postroute.v
+./input/bds_bb_6ch_pad_top_postroute.v
+set SDC ./input/bds_bb_6ch_pad_top.sdc
+./input/bds_bb_6ch_pad_top.sdc
+set REAL_CLOCKS [list clk]
+clk
+if {$corner eq "ss"} {
+    set SPEF ./input/bds_bb_6ch_pad_top_rcworst.spef
+    set STD_LIB_NAME tcbn28hpcplusbwp40p140ssg0p81v125c
+    set PAD_LIB_NAME tphn28hpcpgv18ssg0p81v1p62v125c
+    set STD_COND ssg0p81v125c
+    set PAD_COND ssg0p81v1p62v125c
+    set CORE_V 0.81
+    set IO_V   1.62
+    set OUT ./reports/ss_rcworst
+} elseif {$corner eq "ff"} {
+    set SPEF ./input/bds_bb_6ch_pad_top_rcbest.spef
+    set STD_LIB_NAME tcbn28hpcplusbwp40p140ffg0p99vm40c
+    set PAD_LIB_NAME tphn28hpcpgv18ffg0p99v1p98vm40c
+    set STD_COND ffg0p99vm40c
+    set PAD_COND ffg0p99v1p98vm40c
+    set CORE_V 0.99
+    set IO_V   1.98
+    set OUT ./reports/ff_rcbest
+} else {
+    error "Unsupported STA_CORNER=$corner (expected ss or ff)"
+}
+./reports/ss_rcworst
+set LIBS [list ./libs/${STD_LIB_NAME}.db ./libs/${PAD_LIB_NAME}.db]
+./libs/tcbn28hpcplusbwp40p140ssg0p81v125c.db ./libs/tphn28hpcpgv18ssg0p81v1p62v125c.db
+file mkdir $OUT
+set_app_var search_path [list . ./libs ./input]
+. ./libs ./input
+set_app_var link_path [concat [list *] $LIBS]
+* ./libs/tcbn28hpcplusbwp40p140ssg0p81v125c.db ./libs/tphn28hpcpgv18ssg0p81v1p62v125c.db
+set_app_var link_create_black_boxes false
+false
+read_verilog $NETLIST
+1
+if {![link_design $TOP]} {
+    error "FATAL: link_design $TOP failed"
+}
+Loading verilog file '/temp2/proj/zyf/beidou/physical_design/sta/input/bds_bb_6ch_pad_top_postroute.v'
+Loading db file '/temp2/proj/zyf/beidou/physical_design/sta/libs/tcbn28hpcplusbwp40p140ssg0p81v125c.db'
+Loading db file '/temp2/proj/zyf/beidou/physical_design/sta/libs/tphn28hpcpgv18ssg0p81v1p62v125c.db'
+Linking design bds_bb_6ch_pad_top...
+Information: Removing 145 unneeded designs..... (LNK-034)
+Information: 782 (78.20%) library cells are unused in library tcbn28hpcplusbwp40p140ssg0p81v125c..... (LNK-045)
+Information: 122 (99.19%) library cells are unused in library tphn28hpcpgv18ssg0p81v1p62v125c..... (LNK-045)
+Information: total 904 library cells are unused (LNK-046)
+Design 'bds_bb_6ch_pad_top' was successfully linked.
+Information: There are 561768 leaf cells, ports, hiers and 650904 nets in the design (LNK-047)
+read_sdc $SDC
+
+Reading SDC version 2.1...
+Warning: Nothing implicitly matched 'tcbn28hpcplusbwp40p140ffg0p99vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Warning: Nothing implicitly matched 'tphn28hpcpgv18ffg0p99v1p98vm40c.db:tphn28hpcpgv18ffg0p99v1p98vm40c' (SEL-003)
+Error: Nothing matched for min_lib (SEL-005)
+Information: Current instance is the top-level of design 'bds_bb_6ch_pad_top'. (DES-070)
+1
+1
+# Bind single-corner operating condition & dual-rail I/O PAD voltages (VDD=Core, VDDPST/POC=IO)
+set_operating_conditions -analysis_type single -library $STD_LIB_NAME $STD_COND
+1
+set pad_cells [get_cells -hierarchical -filter "ref_name == PDDW04SDGZ_H_G"]
+Warning: No cell objects matched '*' (SEL-004)
+Error: Nothing matched for cells (SEL-005)
+if {[sizeof_collection $pad_cells] != 111} {
+    error "FATAL: Expected 111 PDDW04SDGZ_H_G cells, got [sizeof_collection $pad_cells]"
+}
+Error: FATAL: Expected 111 PDDW04SDGZ_H_G cells, got 0
+	Use error_info for more info. (CMD-013)
+Information: script '/temp2/proj/zyf/beidou/physical_design/scripts/run_sta.tcl'
+	stopped at line 61 due to error. (CMD-081)
+Extended error info:
+FATAL: Expected 111 PDDW04SDGZ_H_G cells, got 0
+    while executing
+"error "FATAL: Expected 111 PDDW04SDGZ_H_G cells, got [sizeof_collection $pad_cells]""
+    invoked from within
+"if {[sizeof_collection $pad_cells] != 111} {
+    error "FATAL: Expected 111 PDDW04SDGZ_H_G cells, got [sizeof_collection $pad_cells]"
+}"
+ -- End Extended Error Info
+Information: Defining new variable 'PAD_COND'. (CMD-041)
+Information: Defining new variable 'LIBS'. (CMD-041)
+Information: Defining new variable 'STD_LIB_NAME'. (CMD-041)
+Information: Defining new variable 'STD_COND'. (CMD-041)
+Information: Defining new variable 'pad_cells'. (CMD-041)
+Information: Defining new variable 'SPEF'. (CMD-041)
+Information: Defining new variable 'CORE_V'. (CMD-041)
+Information: Defining new variable 'NETLIST'. (CMD-041)
+Information: Defining new variable 'corner'. (CMD-041)
+Information: Defining new variable 'OUT'. (CMD-041)
+Information: Defining new variable 'IO_V'. (CMD-041)
+Information: Defining new variable 'SDC'. (CMD-041)
+Information: Defining new variable 'TOP'. (CMD-041)
+Information: Defining new variable 'REAL_CLOCKS'. (CMD-041)
+Information: Defining new variable 'PAD_LIB_NAME'. (CMD-041)
+pt_shell> 
+Timing updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full, 0 logical)
+Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
+Maximum memory usage for this session: 1441.47 MB
+CPU usage for this session: 19 seconds 
+Elapsed time for this session: 18 seconds
+Diagnostics summary: 31 errors, 30 warnings, 23 informationals
+
+Thank you for using pt_shell!

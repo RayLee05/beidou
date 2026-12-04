@@ -40,6 +40,7 @@ puts "INFO: Reading pre-CTS SDC $ROOT/inputs/design_prects.sdc"
 read_sdc $ROOT/inputs/design_prects.sdc
 remove_propagated_clock -all
 
+source $ROOT/scripts/apply_core_limits.tcl
 bds_setup_rc
 redirect -file $ROOT/reports/init/tlu_check.rpt     {check_tlu_plus_files}
 redirect -file $ROOT/reports/init/mw_ref_libs.rpt   {report_mw_lib -mw_reference_library}

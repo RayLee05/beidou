@@ -1,0 +1,1733 @@
+Command: vcs -full64 -sverilog -j4 -debug_access+r +define+NTC+RECREM +neg_tchk +overlap \
+-negdelay -f gls.f -top tb_postroute_startup -Mdir=csrc -o simv -l compile.log
+                         Chronologic VCS (TM)
+      Version O-2018.09-SP2-5_Full64 -- Sat Nov 28 09:45:27 2026
+               Copyright (c) 1991-2018 by Synopsys Inc.
+                         ALL RIGHTS RESERVED
+
+This program is proprietary and confidential information of Synopsys Inc.
+and may be used and disclosed only as authorized in a license agreement
+controlling such use and disclosure.
+
+Parsing design file '/temp2/proj/yj/beidou/syn/lib/tsmc28/logic/verilog/extracted/TSMCHOME/digital/Front_End/verilog/tcbn28hpcplusbwp40p140_110a/tcbn28hpcplusbwp40p140.v'
+Parsing design file '/temp2/proj/yj/beidou/syn/lib/tsmc28/pad/simulation_vlg/TSMCHOME/digital/Front_End/verilog/tphn28hpcpgv18_110a/tphn28hpcpgv18.v'
+Parsing design file '/temp2/proj/yj/beidou/post/experiments/util80_20261127/runs/startup_gls_ss_hold_env_406452_qADRmD/bdi_b1i_prn_pkg.sv'
+Parsing design file '/temp2/proj/yj/beidou/post/experiments/util80_20261127/runs/startup_gls_ss_hold_env_406452_qADRmD/b1i_sig6_2bit_source.sv'
+Parsing design file '/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v'
+Parsing design file '/temp2/proj/yj/beidou/post/experiments/util80_20261127/runs/startup_gls_ss_hold_env_406452_qADRmD/tb_postroute_startup.sv'
+Top Level Modules:
+       tb_postroute_startup
+TimeScale is 1 ns / 1 ps
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 244
+b1i_d1_word_0, "b1i_bch15_0 decode_b( .information (information[10:0]),  .codeword ({tail[14], tail[13], tail[12], tail[11], tail[10], tail[9], tail[8], tail[7], tail[6], tail[5], tail[4], tail[3], tail[2], tail[1], raw_word[0]}));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 250
+b1i_d1_word_0, "b1i_bch15_1 decode_a( .information (a),  .codeword ({n_0_net__14_, n_0_net__13_, n_0_net__12_, n_0_net__11_, n_0_net__10_, n_0_net__9_, n_0_net__8_, n_0_net__7_, n_0_net__6_, n_0_net__5_, n_0_net__4_, n_0_net__3_, n_0_net__2_, n_0_net__1_, n_0_net__0_}));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 385
+b1i_d1_frame_sync_0, "b1i_d1_word_0 word_decoder( .first_word_BAR (collecting),  .information ({SYNOPSYS_UNCONNECTED_0, SYNOPSYS_UNCONNECTED_1, SYNOPSYS_UNCONNECTED_2, SYNOPSYS_UNCONNECTED_3, decoded[21], decoded[20], decoded[19], decoded[18], decoded[17], decoded[16], decoded[15], decoded[14], decoded[13], decoded[12], decoded[11], decoded[10], decoded[9], decoded[8], decoded[7], decoded[6], decoded[5], decoded[4], decoded[3], decoded[2], decoded[1], decoded[0]}),  .raw_word (normalized));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 34049
+b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_0, "b1i_d1_frame_sync_0 navigation( .IN0 (IN5),  .clk (n288_G6B2I1),  .rst_n (n8),  .flush (n_1_net_),  .bit_valid (bit_valid),  .data_bit (data_bit),  .nav_ready (1'b0),  .bit_ready (bit_ready),  .generation ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .channel ({1'b0, 1'b0, 1'b0, 1'b0}),  .prn ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .bit_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .bit_code_epoch ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0 ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 34094
+b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_0, "b1i_nh_bit_sync_CONFIRM_BITS3_0 secondary( .corr_ready (sync_ready),  .nh_valid (n215),  .bit_sync_valid (bit_sync_valid),  .sync_lost (sync_lost),  .bit_valid (bit_valid),  .data_bit (data_bit),  .clk (n288),  .rst_n (rst_n),  .corr_valid (n_0_net_),  .locked (corr_locked),  .bit_ready (bit_ready),  .flush_BAR (n282),  .code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .code_epoch (corr_code_periods),  .window_end (corr_end_sample),  .window_start (corr_start_sample),  .prompt_q (corr_prompt_q),  .prompt_i (corr_prompt_i),  .IN0 (n8),  .IN1 (n6),  .IN2 (IN2),  .IN3 (IN3),  .clk_cts_0 (CTS_clk_CTO_ ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 34378
+b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_0, "b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_0 channels_0__channel( .IN0 (IN0),  .IN1 (IN1),  .IN2 (IN2),  .IN3 (IN3),  .IN4 (IN4),  .bit_sync_valid (bit_sync_valid[0]),  .nav_bit (nav_data[0]),  .nav_bit_valid (nav_bit_valid[0]),  .clk (clk),  .rst_n (rst_n),  .initialize (initialize),  .cancel (cancel_valid),  .corr_valid (corr_valid[0]),  .corr_locked (tracking_valid[0]),  .nav_ready (1'b0),  .corr_ready (corr_ready[0]),  .corr_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .corr_code_periods (corr_code_periods),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 48464
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_0, "b1i_unsigned_divider_0 ratio_unit( .clk (n7058),  .rst_n (rst_n),  .abort (initialize),  .start (n_0_net_),  .done (ratio_done),  .quotient ({SYNOPSYS_UNCONNECTED_4, SYNOPSYS_UNCONNECTED_5, SYNOPSYS_UNCONNECTED_6, SYNOPSYS_UNCONNECTED_7, SYNOPSYS_UNCONNECTED_8, SYNOPSYS_UNCONNECTED_9, SYNOPSYS_UNCONNECTED_10, SYNOPSYS_UNCONNECTED_11, SYNOPSYS_UNCONNECTED_12, SYNOPSYS_UNCONNECTED_13, SYNOPSYS_UNCONNECTED_14, SYNOPSYS_UNCONNECTED_15, SYNOPSYS_UNCONNECTED_16, SYNOPSYS_UNCONNECTED_17, SYNOPSYS_UNCONNECTED_18, SYNOPSYS_UNCONNECTED_19, SYNOPSYS_UNCONNECTED_20, SYNOPSYS_UNCONNECTED_21, SYNOPSYS_UNCONNECTED_22, SYNOPSYS_UNCONNECTED_23, SYNOPSYS_UNCONNECTED_24, SYNOPSYS_UNCONNECTED_25, SYNOPSYS_UNCONNECTED_26, SYNOPSYS_UNCONNECTED_27, SYNOPSYS_UNCONNECTED_28, SY ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 48552
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_0, "b1i_costas_angle_0 angle_unit( .clk (n7059),  .rst_n (IN103),  .abort (initialize),  .start (n4886),  .done (angle_done),  .angle (angle_result),  .q_value ({IN10, IN8, IN70, IN34, IN48, IN92, IN94, IN38, IN6, IN50, IN30, IN68, IN88, IN22, IN86, IN84, IN82, IN80, IN26, IN78, IN32, IN76, IN36, IN74}),  .i_value ({IN20, IN66, IN98, IN100, IN64, IN44, IN62, IN42, IN60, IN58, IN18, IN96, IN46, IN28, IN16, IN14, IN90, IN56, IN54, IN52, IN12, IN72, IN24, IN40}),  .IN0 (n30),  .IN1 (IN111),  .IN2 (IN120),  .IN3 (IN121),  .IN4 (IN126),  .IN5 (IN130),  .clk_cts_0 (CTS_clk_CTO_delay951));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 49959
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_0, "FA1D1BWP40P140 U9757( .S (n6824),  .CI (n6822),  .A (n6823),  .B (intadd_2278_B_7_));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 63810
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_0, "HA1D0BWP40P140 DP_OP_320J14_131_5674_U58( .CO (DP_OP_320J14_131_5674_n56),  .B (DP_OP_320J14_131_5674_n119),  .A (DP_OP_320J14_131_5674_n57));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 63812
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_0, "HA1D0BWP40P140 DP_OP_320J14_131_5674_U57( .CO (DP_OP_320J14_131_5674_n55),  .B (DP_OP_320J14_131_5674_n118),  .A (DP_OP_320J14_131_5674_n56));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 63814
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_0, "HA1D0BWP40P140 DP_OP_320J14_131_5674_U56( .CO (DP_OP_320J14_131_5674_n54),  .B (DP_OP_320J14_131_5674_n117),  .A (DP_OP_320J14_131_5674_n55));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 63821
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_0, "HA1D0BWP40P140 DP_OP_321J14_134_6459_U64( .CO (DP_OP_321J14_134_6459_n62),  .B (DP_OP_321J14_134_6459_n126),  .A (DP_OP_321J14_134_6459_n63));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 63823
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_0, "HA1D0BWP40P140 DP_OP_321J14_134_6459_U60( .CO (DP_OP_321J14_134_6459_n58),  .B (DP_OP_321J14_134_6459_n122),  .A (DP_OP_321J14_134_6459_n59));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 63825
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_0, "HA1D0BWP40P140 DP_OP_321J14_134_6459_U58( .CO (DP_OP_321J14_134_6459_n56),  .B (DP_OP_321J14_134_6459_n120),  .A (DP_OP_321J14_134_6459_n57));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 63827
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_0, "HA1D0BWP40P140 DP_OP_321J14_134_6459_U55( .CO (DP_OP_321J14_134_6459_n53),  .B (DP_OP_321J14_134_6459_n117),  .A (DP_OP_321J14_134_6459_n54));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 63829
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_0, "HA1D0BWP40P140 DP_OP_321J14_134_6459_U52( .CO (DP_OP_321J14_134_6459_n50),  .B (DP_OP_321J14_134_6459_n114),  .A (DP_OP_321J14_134_6459_n51));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 77872
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_0, "b1i_epoch_fifo_WIDTH438_DEPTH4_0 result_fifo( .pop_ready (corr_ready),  .overflow (fifo_overflow),  .pop_valid (corr_valid),  .IN0 (n8816),  .clk_cts_0 (n2_G6B2I1),  .pop_data ({SYNOPSYS_UNCONNECTED_36, SYNOPSYS_UNCONNECTED_37, corr_prn[3], corr_prn[2], corr_prn[1], corr_prn[0], corr_generation[15], corr_generation[14], corr_generation[13], corr_generation[12], corr_generation[11], corr_generation[10], corr_generation[9], corr_generation[8], corr_generation[7], corr_generation[6], corr_generation[5], corr_generation[4], corr_generation[3], corr_generation[2], corr_generation[1], corr_generation[0], SYNOPSYS_UNCONNECTED_38, SYNOPSYS_UNCONNECTED_39, SYNOPSYS_UNCONNECTED_40, SYNOPSYS_UNCONNECTED_41, SYNOPSYS_UNCONNECTED_42, SYNOPSYS_UNCONNECTED_43, SYNOPSY ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 78141
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_0, "b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_0 loops( .overrun (loop_overrun),  .IN0 (n8816),  .IN1 (n8816),  .IN2 (n8816),  .clk (n11566),  .rst_n (IN71),  .initialize (n8818),  .epoch_valid (n_4_net_),  .locked (locked),  .phase_locked (phase_locked),  .code_word ({SYNOPSYS_UNCONNECTED_214, SYNOPSYS_UNCONNECTED_215, code_word[29], code_word[28], code_word[27], code_word[26], code_word[25], code_word[24], code_word[23], code_word[22], code_word[21], code_word[20], code_word[19], code_word[18], code_word[17], code_word[16], code_word[15], code_word[14], code_word[13], code_word[12], code_word[11], code_word[10], code_word[9], code_word[8], code_word[7], code_word[6], code_word[5], code_word[4], code_word[3], code_word[2], code_word[1], code_word[0]}),  .carr ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 78307
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_0, "b1i_prn_gen_0 local_code( .chip_index (prn_index),  .clk (n11566_G7B2I1),  .rst_n (IN72),  .start (n_0_net_),  .valid (prn_valid),  .chip (prn_bit),  .prn ({1'b0, 1'b0, init_prn[3], init_prn[2], init_prn[1], init_prn[0]}),  .IN0 (IN67),  .IN1 (IN68),  .IN2 (IN69),  .IN3 (n44),  .IN4 (IN84));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 109107
+b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_0, "b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_0 channels_0__channel( .corr_valid (corr_valid[0]),  .IN0 (IN0),  .IN1 (IN1),  .IN2 (IN2),  .IN3 (IN3),  .corr_ready (corr_ready[0]),  .init_ready (init_ready),  .tracking_valid (tracking_valid[0]),  .phase_locked (phase_locked[0]),  .corr_code_periods (corr_code_periods),  .clk (clk),  .rst_n (rst_n),  .init_valid (init_valid),  .sample_valid (1'b0),  .cancel_valid (cancel_valid),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_generation (corr_generation),  .corr_prn ({SYNOPSYS_UNCONNECTED_218, SYNOPSYS_UNCONNECTED_219, corr_prn[3], corr_prn[2], corr_prn[1], corr_prn[0]}),  .min_pr ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 120017
+b1i_stream_acquisition_08_10_3426_2048000_n1024000_05, "b1i_nco_word_6 nco( .nco_word_7_ (configured_offset[7]),  .nco_word_6_ (configured_offset[6]),  .nco_word_5_ (configured_offset[5]),  .nco_word_4_ (configured_offset[4]),  .nco_word_3_ (configured_offset[3]),  .nco_word_2_ (configured_offset[2]),  .nco_word_1_ (configured_offset[1]),  .nco_word_0_ (configured_offset[0]),  .nco_word_15__BAR (configured_offset[15]),  .nco_word_14_ (configured_offset[14]),  .nco_word_13_ (configured_offset[13]),  .nco_word_12_ (configured_offset[12]),  .nco_word_11_ (configured_offset[11]),  .nco_word_10_ (configured_offset[10]),  .nco_word_9_ (configured_offset[9]),  .nco_word_8_ (configured_offset[8]),  .nco_word_21_ (configured_offset[21]),  .nco_word_20_ (configured_offset[20]),  .nco_word_19_ (configured_offset[19]),  ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 120049
+b1i_stream_acquisition_08_10_3426_2048000_n1024000_05, "b1i_unsigned_divider_WIDTH40_0 frequency_divider( .clk (n14958_G8B2I2),  .rst_n (rst_n),  .abort (1'b0),  .start (n342),  .done (frequency_divide_done),  .quotient ({frequency_quotient[39], frequency_quotient[38], frequency_quotient[37], frequency_quotient[36], frequency_quotient[35], frequency_quotient[34], frequency_quotient[33], frequency_quotient[32], frequency_quotient[31], frequency_quotient[30], frequency_quotient[29], frequency_quotient[28], frequency_quotient[27], frequency_quotient[26], frequency_quotient[25], frequency_quotient[24], frequency_quotient[23], frequency_quotient[22], frequency_quotient[21], frequency_quotient[20], frequency_quotient[19], frequency_quotient[18], frequency_quotient[17], frequency_quotient[16], frequency_quotient[15 ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 120100
+b1i_stream_acquisition_08_10_3426_2048000_n1024000_05, "b1i_costas_angle_6 frequency_estimator( .clk (n14958_G8B2I2),  .rst_n (IN7),  .abort (1'b0),  .start (n_1_net_),  .done (angle_done),  .angle (measured_angle),  .q_value ({sum_q[23], sum_q[22], sum_q[21], sum_q[20], sum_q[19], sum_q[18], sum_q[17], sum_q[16], sum_q[15], sum_q[14], sum_q[13], sum_q[12], sum_q[11], sum_q[10], sum_q[9], sum_q[8], sum_q[7], sum_q[6], sum_q[5], sum_q[4], sum_q[3], sum_q[2], sum_q[1], q2_0_}),  .i_value ({sum_i[23], sum_i[22], sum_i[21], sum_i[20], sum_i[19], sum_i[18], sum_i[17], sum_i[16], sum_i[15], sum_i[14], sum_i[13], sum_i[12], sum_i[11], sum_i[10], sum_i[9], sum_i[8], sum_i[7], sum_i[6], sum_i[5], sum_i[4], sum_i[3], sum_i[2], sum_i[1], i2_0_}),  .IN0 (n17),  .IN1 (IN10),  .IN2 (IN13));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 120116
+b1i_stream_acquisition_08_10_3426_2048000_n1024000_05, "b1i_prn_gen_6 generator( .chip_index (code_index),  .clk (n14958_G8B1I1),  .rst_n (IN5),  .start (n231),  .valid (code_valid),  .chip (code_bit),  .prn ({1'b0, 1'b0, prn[3], prn[2], prn[1], prn[0]}),  .IN0 (n14306),  .IN1 (IN1),  .IN2 (IN2),  .IN3 (IN3),  .IN4 (n14));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 154733
+b1i_receiver_channel_1_10_3426_08_0b_0b_6_2048000_n1024000_05, "b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_0 navigation( .cancel_valid (n440),  .IN0 (n27),  .IN1 (n18),  .IN2 (n17),  .IN3 (IN9),  .IN4 (IN11),  .clk (n1),  .rst_n (n35),  .initialize (n1087),  .nav_data (nav_data),  .nav_bit_valid (nav_valid),  .nav_ready (1'b0),  .bit_sync_valid (bit_sync_ok),  .corr_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .corr_code_periods (corr_code_periods),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_generation (corr_generation),  .tracking_valid (n_11_net__0_ ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 154764
+b1i_receiver_channel_1_10_3426_08_0b_0b_6_2048000_n1024000_05, "b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_0 tracking( .cancel_valid (n440),  .init_ready (init_ready),  .IN0 (acq_doppler[13]),  .IN1 (acq_doppler[13]),  .IN2 (acq_doppler[14]),  .corr_code_periods (corr_code_periods),  .clk (n1),  .rst_n (n38),  .init_valid (n441),  .sample_valid (1'b0),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_generation (corr_generation),  .corr_prn ({SYNOPSYS_UNCONNECTED_220, SYNOPSYS_UNCONNECTED_221, corr_prn[3], corr_prn[2], corr_prn[1], corr_prn[0]}),  .corr_valid (corr_valid_0_),  .corr_ready (corr_ready_0_),  .phase_locked (phase_locked_0_),  .min_prompt_energy ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0 ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 154918
+b1i_receiver_channel_1_10_3426_08_0b_0b_6_2048000_n1024000_05, "b1i_stream_acquisition_08_10_3426_2048000_n1024000_05 capture( .handoff_phase (acq_handoff_phase),  .clk (n1),  .rst_n (rst_n),  .start (n_0_net_),  .abort (1'b0),  .busy (acq_busy),  .done (acq_result_valid),  .success (acq_success),  .result_doppler ({acq_doppler[31], acq_doppler[30], acq_doppler[29], acq_doppler[28], acq_doppler[27], acq_doppler[26], acq_doppler[25], acq_doppler[24], acq_doppler[23], acq_doppler[22], acq_doppler[21], acq_doppler[20], acq_doppler[19], acq_doppler[18], acq_doppler[17], acq_doppler[16], acq_doppler[15], acq_doppler[14], acq_doppler[13], SYNOPSYS_UNCONNECTED_225, SYNOPSYS_UNCONNECTED_226, SYNOPSYS_UNCONNECTED_227, SYNOPSYS_UNCONNECTED_228, SYNOPSYS_UNCONNECTED_229, SYNOPSYS_UNCONNECTED_230, SYNOPSYS_UNCONNECTED_231, SYNO ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 158017
+b1i_receiver_channel_1_10_3426_08_0b_0b_6_2048000_n1024000_05, "FA1D1BWP40P140 intadd_77_U6( .CO (intadd_77_n5),  .CI (n1702),  .A (n1702),  .B (intadd_77_A_0_));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 159226
+b1i_d1_word_1, "b1i_bch15_2 decode_b( .information (information[10:0]),  .codeword ({tail[14], tail[13], tail[12], tail[11], tail[10], tail[9], tail[8], tail[7], tail[6], tail[5], tail[4], tail[3], tail[2], tail[1], raw_word[0]}));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 159232
+b1i_d1_word_1, "b1i_bch15_3 decode_a( .information (a),  .codeword ({n_0_net__14_, n_0_net__13_, n_0_net__12_, n_0_net__11_, n_0_net__10_, n_0_net__9_, n_0_net__8_, n_0_net__7_, n_0_net__6_, n_0_net__5_, n_0_net__4_, n_0_net__3_, n_0_net__2_, n_0_net__1_, n_0_net__0_}));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 159367
+b1i_d1_frame_sync_1, "b1i_d1_word_1 word_decoder( .first_word_BAR (collecting),  .information ({SYNOPSYS_UNCONNECTED_238, SYNOPSYS_UNCONNECTED_239, SYNOPSYS_UNCONNECTED_240, SYNOPSYS_UNCONNECTED_241, decoded[21], decoded[20], decoded[19], decoded[18], decoded[17], decoded[16], decoded[15], decoded[14], decoded[13], decoded[12], decoded[11], decoded[10], decoded[9], decoded[8], decoded[7], decoded[6], decoded[5], decoded[4], decoded[3], decoded[2], decoded[1], decoded[0]}),  .raw_word (normalized));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 192969
+b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_1, "b1i_d1_frame_sync_1 navigation( .IN0 (IN4),  .clk (n283_G7B2I1),  .rst_n (IN2),  .flush (n_1_net_),  .bit_valid (bit_valid),  .data_bit (n13),  .nav_ready (1'b0),  .bit_ready (bit_ready),  .generation ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .channel ({1'b0, 1'b0, 1'b0, 1'b0}),  .prn ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .bit_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .bit_code_epoch ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1' ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 193014
+b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_1, "b1i_nh_bit_sync_CONFIRM_BITS3_1 secondary( .corr_ready (sync_ready),  .nh_valid (n215),  .bit_sync_valid (bit_sync_valid),  .sync_lost (sync_lost),  .bit_valid (bit_valid),  .data_bit (data_bit),  .clk (n283_G7B1I1),  .rst_n (IN1),  .corr_valid (n_0_net_),  .locked (corr_locked),  .bit_ready (bit_ready),  .flush_BAR (n278),  .code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .code_epoch (corr_code_periods),  .window_end (corr_end_sample),  .window_start (corr_start_sample),  .prompt_q (corr_prompt_q),  .prompt_i (corr_prompt_i),  .IN0 (n13),  .IN1 (IN5));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 193278
+b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_1, "b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_1 channels_0__channel( .IN0 (IN0),  .IN1 (IN1),  .IN2 (IN2),  .IN3 (IN3),  .IN4 (IN4),  .bit_sync_valid (bit_sync_valid[0]),  .nav_bit (nav_data[0]),  .nav_bit_valid (nav_bit_valid[0]),  .clk (clk),  .rst_n (rst_n),  .initialize (initialize),  .cancel (cancel_valid),  .corr_valid (corr_valid[0]),  .corr_locked (tracking_valid[0]),  .nav_ready (1'b0),  .corr_ready (corr_ready[0]),  .corr_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .corr_code_periods (corr_code_periods),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 207331
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_1, "b1i_unsigned_divider_1 ratio_unit( .clk (n7116),  .rst_n (n40),  .abort (initialize),  .start (n_0_net_),  .done (ratio_done),  .quotient ({SYNOPSYS_UNCONNECTED_242, SYNOPSYS_UNCONNECTED_243, SYNOPSYS_UNCONNECTED_244, SYNOPSYS_UNCONNECTED_245, SYNOPSYS_UNCONNECTED_246, SYNOPSYS_UNCONNECTED_247, SYNOPSYS_UNCONNECTED_248, SYNOPSYS_UNCONNECTED_249, SYNOPSYS_UNCONNECTED_250, SYNOPSYS_UNCONNECTED_251, SYNOPSYS_UNCONNECTED_252, SYNOPSYS_UNCONNECTED_253, SYNOPSYS_UNCONNECTED_254, SYNOPSYS_UNCONNECTED_255, SYNOPSYS_UNCONNECTED_256, SYNOPSYS_UNCONNECTED_257, SYNOPSYS_UNCONNECTED_258, SYNOPSYS_UNCONNECTED_259, SYNOPSYS_UNCONNECTED_260, SYNOPSYS_UNCONNECTED_261, SYNOPSYS_UNCONNECTED_262, SYNOPSYS_UNCONNECTED_263, SYNOPSYS_UNCONNECTED_264, SYNOPSYS_UNCONNECTED_265, ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 207418
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_1, "b1i_costas_angle_1 angle_unit( .clk (n7117),  .rst_n (n41),  .abort (IN1),  .start (n4775),  .done (angle_done),  .angle (angle_result),  .q_value ({IN63, IN75, IN93, IN61, IN87, IN55, IN73, IN71, IN67, IN43, IN47, IN41, IN97, IN39, IN37, IN33, IN99, IN57, IN31, IN29, IN53, IN83, IN65, IN27}),  .i_value ({IN25, IN45, IN101, IN79, IN77, IN23, IN21, IN19, IN17, IN91, IN51, IN15, IN95, IN49, IN13, IN89, IN69, IN81, IN11, IN59, IN9, IN35, IN7, IN85}),  .IN0 (IN103),  .IN1 (IN109),  .IN2 (IN110),  .IN3 (IN112),  .IN4 (IN114),  .IN5 (IN115),  .IN6 (IN120),  .IN7 (IN123));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 208929
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_1, "FA1D1BWP40P140 U9814( .S (n6882),  .CI (n6880),  .A (n6881),  .B (intadd_2082_B_7_));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 222875
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_1, "HA1D0BWP40P140 DP_OP_320J15_131_5674_U58( .CO (DP_OP_320J15_131_5674_n56),  .B (DP_OP_320J15_131_5674_n119),  .A (DP_OP_320J15_131_5674_n57));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 222877
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_1, "HA1D0BWP40P140 DP_OP_320J15_131_5674_U57( .CO (DP_OP_320J15_131_5674_n55),  .B (DP_OP_320J15_131_5674_n118),  .A (DP_OP_320J15_131_5674_n56));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 222879
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_1, "HA1D0BWP40P140 DP_OP_320J15_131_5674_U56( .CO (DP_OP_320J15_131_5674_n54),  .B (DP_OP_320J15_131_5674_n117),  .A (DP_OP_320J15_131_5674_n55));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 222886
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_1, "HA1D0BWP40P140 DP_OP_321J15_134_6459_U64( .CO (DP_OP_321J15_134_6459_n62),  .B (DP_OP_321J15_134_6459_n126),  .A (DP_OP_321J15_134_6459_n63));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 222888
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_1, "HA1D0BWP40P140 DP_OP_321J15_134_6459_U55( .CO (DP_OP_321J15_134_6459_n53),  .B (DP_OP_321J15_134_6459_n117),  .A (DP_OP_321J15_134_6459_n54));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 236675
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_1, "b1i_epoch_fifo_WIDTH438_DEPTH4_1 result_fifo( .pop_ready (corr_ready),  .overflow (fifo_overflow),  .pop_valid (corr_valid),  .IN0 (n_3_net_),  .pop_data ({SYNOPSYS_UNCONNECTED_274, SYNOPSYS_UNCONNECTED_275, corr_prn[3], corr_prn[2], corr_prn[1], SYNOPSYS_UNCONNECTED_276, corr_generation[15], corr_generation[14], corr_generation[13], corr_generation[12], corr_generation[11], corr_generation[10], corr_generation[9], corr_generation[8], corr_generation[7], corr_generation[6], corr_generation[5], corr_generation[4], corr_generation[3], corr_generation[2], corr_generation[1], corr_generation[0], SYNOPSYS_UNCONNECTED_277, SYNOPSYS_UNCONNECTED_278, SYNOPSYS_UNCONNECTED_279, SYNOPSYS_UNCONNECTED_280, SYNOPSYS_UNCONNECTED_281, SYNOPSYS_UNCONNECTED_282, SYNOPSYS ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 236942
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_1, "b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_1 loops( .carrier_word_2_ (carrier_word[2]),  .carrier_word_1_ (carrier_word[1]),  .carrier_word_0_ (carrier_word[0]),  .IN0 (n_3_net_),  .IN1 (n_3_net_),  .IN2 (n_3_net_),  .carrier_word_10_ (carrier_word[10]),  .carrier_word_9_ (carrier_word[9]),  .carrier_word_8_ (carrier_word[8]),  .carrier_word_7_ (carrier_word[7]),  .carrier_word_6_ (carrier_word[6]),  .carrier_word_5_ (carrier_word[5]),  .carrier_word_4_ (carrier_word[4]),  .carrier_word_3_ (carrier_word[3]),  .carrier_word_18_ (carrier_word[18]),  .carrier_word_17_ (carrier_word[17]),  .carrier_word_16_ (carrier_word[16]),  .carrier_word_15_ (carrier_word[15]),  .carrier_word_14_ (carrier_word[14]),  .carrier_word_13_ (carrier_word[13]),  .carrier_word_12_ ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 237122
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_1, "b1i_prn_gen_1 local_code( .chip_index (prn_index),  .clk (n11531),  .rst_n (IN64),  .start (n_0_net_),  .valid (prn_valid),  .chip (prn_bit),  .prn ({1'b0, 1'b0, init_prn[3], IN60, init_prn[1], 1'b0}),  .IN0 (IN62),  .IN1 (IN65),  .IN2 (IN69));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 267830
+b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_1, "b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_1 channels_0__channel( .corr_valid (corr_valid[0]),  .IN0 (IN0),  .IN1 (IN1),  .IN2 (IN2),  .IN3 (IN3),  .corr_ready (corr_ready[0]),  .init_ready (init_ready),  .tracking_valid (tracking_valid[0]),  .phase_locked (phase_locked[0]),  .corr_code_periods (corr_code_periods),  .clk (clk),  .rst_n (rst_n),  .init_valid (init_valid),  .sample_valid (1'b0),  .cancel_valid (cancel_valid),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_generation (corr_generation),  .corr_prn ({SYNOPSYS_UNCONNECTED_456, SYNOPSYS_UNCONNECTED_457, corr_prn[3], corr_prn[2], corr_prn[1], SYNOPSYS_UNCONNECTED_45 ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 278699
+b1i_stream_acquisition_08_10_2744_2048000_n1024000_05, "b1i_unsigned_divider_WIDTH40_1 frequency_divider( .clk (n14961_G8B2I2),  .rst_n (n36),  .abort (1'b0),  .start (frequency_divide_start),  .done (frequency_divide_done),  .quotient ({frequency_quotient[39], frequency_quotient[38], frequency_quotient[37], frequency_quotient[36], frequency_quotient[35], frequency_quotient[34], frequency_quotient[33], frequency_quotient[32], frequency_quotient[31], frequency_quotient[30], frequency_quotient[29], frequency_quotient[28], frequency_quotient[27], frequency_quotient[26], frequency_quotient[25], frequency_quotient[24], frequency_quotient[23], frequency_quotient[22], frequency_quotient[21], frequency_quotient[20], frequency_quotient[19], frequency_quotient[18], frequency_quotient[17], frequency_quotient[16], frequ ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 278733
+b1i_stream_acquisition_08_10_2744_2048000_n1024000_05, "b1i_costas_angle_7 frequency_estimator( .clk (n14961_G8B2I2),  .rst_n (IN7),  .abort (1'b0),  .start (n_1_net_),  .done (angle_done),  .angle (measured_angle),  .q_value ({sum_q[23], sum_q[22], sum_q[21], sum_q[20], sum_q[19], sum_q[18], sum_q[17], sum_q[16], sum_q[15], sum_q[14], sum_q[13], sum_q[12], sum_q[11], sum_q[10], sum_q[9], sum_q[8], sum_q[7], sum_q[6], sum_q[5], sum_q[4], sum_q[3], sum_q[2], sum_q[1], q2_0_}),  .i_value ({sum_i[23], sum_i[22], sum_i[21], sum_i[20], sum_i[19], sum_i[18], sum_i[17], sum_i[16], sum_i[15], sum_i[14], sum_i[13], sum_i[12], sum_i[11], sum_i[10], sum_i[9], sum_i[8], sum_i[7], sum_i[6], sum_i[5], sum_i[4], sum_i[3], sum_i[2], sum_i[1], i2_0_}));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 278748
+b1i_stream_acquisition_08_10_2744_2048000_n1024000_05, "b1i_prn_gen_7 generator( .chip_index (code_index),  .clk (n14961_G8B1I1),  .rst_n (IN3),  .start (n_0_net_),  .valid (code_valid),  .chip (code_bit),  .prn ({1'b0, 1'b0, prn[3], prn[2], prn[1], 1'b0}),  .IN0 (IN1),  .IN1 (IN9));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 312957
+b1i_receiver_channel_1_10_2744_08_0a_0b_6_2048000_n1024000_05, "b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_1 navigation( .cancel_valid (n438),  .IN0 (n21),  .IN1 (n19),  .IN2 (n12),  .IN3 (n12),  .IN4 (IN4),  .clk (n1),  .rst_n (n28),  .initialize (n579),  .nav_data (nav_data),  .nav_bit_valid (nav_valid),  .nav_ready (1'b0),  .bit_sync_valid (bit_sync_ok),  .corr_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .corr_code_periods (corr_code_periods),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_generation (corr_generation),  .tracking_valid (n_11_net__0_), ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 312991
+b1i_receiver_channel_1_10_2744_08_0a_0b_6_2048000_n1024000_05, "b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_1 tracking( .cancel_valid (n438),  .init_ready (init_ready),  .IN0 (acq_doppler[22]),  .IN1 (acq_doppler[22]),  .IN2 (acq_doppler[27]),  .corr_code_periods (corr_code_periods),  .clk (n1_G5B1I1),  .rst_n (n29),  .init_valid (n439),  .sample_valid (1'b0),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_generation (corr_generation),  .corr_prn ({SYNOPSYS_UNCONNECTED_468, SYNOPSYS_UNCONNECTED_469, corr_prn[3], corr_prn[2], corr_prn[1], SYNOPSYS_UNCONNECTED_470}),  .corr_valid (corr_valid_0_),  .corr_ready (corr_ready_0_),  .phase_locked (phase_locked_0_),  .min_prompt_energy ({1'b0, 1'b0, 1' ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 313141
+b1i_receiver_channel_1_10_2744_08_0a_0b_6_2048000_n1024000_05, "b1i_stream_acquisition_08_10_2744_2048000_n1024000_05 capture( .handoff_phase (acq_handoff_phase),  .clk (n1),  .rst_n (n29),  .start (n_0_net_),  .abort (1'b0),  .busy (acq_busy),  .done (acq_result_valid),  .success (acq_success),  .result_doppler ({acq_doppler[31], acq_doppler[30], acq_doppler[29], acq_doppler[28], acq_doppler[27], acq_doppler[26], acq_doppler[25], acq_doppler[24], acq_doppler[23], acq_doppler[22], acq_doppler[21], acq_doppler[20], acq_doppler[19], acq_doppler[18], acq_doppler[17], acq_doppler[16], acq_doppler[15], acq_doppler[14], acq_doppler[13], SYNOPSYS_UNCONNECTED_474, SYNOPSYS_UNCONNECTED_475, SYNOPSYS_UNCONNECTED_476, SYNOPSYS_UNCONNECTED_477, SYNOPSYS_UNCONNECTED_478, SYNOPSYS_UNCONNECTED_479, SYNOPSYS_UNCONNECTED_480, SYNOPS ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 317356
+b1i_d1_word_2, "b1i_bch15_4 decode_b( .information (information[10:0]),  .codeword ({tail[14], tail[13], tail[12], tail[11], tail[10], tail[9], tail[8], tail[7], tail[6], tail[5], tail[4], tail[3], tail[2], tail[1], raw_word[0]}));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 317362
+b1i_d1_word_2, "b1i_bch15_5 decode_a( .information (a),  .codeword ({n_0_net__14_, n_0_net__13_, n_0_net__12_, n_0_net__11_, n_0_net__10_, n_0_net__9_, n_0_net__8_, n_0_net__7_, n_0_net__6_, n_0_net__5_, n_0_net__4_, n_0_net__3_, n_0_net__2_, n_0_net__1_, n_0_net__0_}));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 317500
+b1i_d1_frame_sync_2, "b1i_d1_word_2 word_decoder( .first_word_BAR (collecting),  .information ({SYNOPSYS_UNCONNECTED_487, SYNOPSYS_UNCONNECTED_488, SYNOPSYS_UNCONNECTED_489, SYNOPSYS_UNCONNECTED_490, decoded[21], decoded[20], decoded[19], decoded[18], decoded[17], decoded[16], decoded[15], decoded[14], decoded[13], decoded[12], decoded[11], decoded[10], decoded[9], decoded[8], decoded[7], decoded[6], decoded[5], decoded[4], decoded[3], decoded[2], decoded[1], decoded[0]}),  .raw_word (normalized));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 351094
+b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_2, "b1i_d1_frame_sync_2 navigation( .IN0 (IN0),  .clk (n287_G6B1I1),  .rst_n (rst_n),  .flush (n_1_net_),  .bit_valid (bit_valid),  .data_bit (data_bit),  .nav_ready (1'b0),  .bit_ready (bit_ready),  .generation ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .channel ({1'b0, 1'b0, 1'b0, 1'b0}),  .prn ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .bit_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .bit_code_epoch ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1 ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 351140
+b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_2, "b1i_nh_bit_sync_CONFIRM_BITS3_2 secondary( .corr_ready (sync_ready),  .nh_valid (n215),  .bit_sync_valid (bit_sync_valid),  .sync_lost (sync_lost),  .bit_valid (bit_valid),  .data_bit (data_bit),  .clk (n287),  .rst_n (IN1),  .corr_valid (n_0_net_),  .locked (corr_locked),  .bit_ready (bit_ready),  .flush_BAR (n281),  .code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .code_epoch (corr_code_periods),  .window_end (corr_end_sample),  .window_start (corr_start_sample),  .prompt_q (corr_prompt_q),  .prompt_i (corr_prompt_i),  .IN0 (IN4),  .IN1 (IN5),  .IN2 (IN6),  .IN3 (n12),  .IN4 (IN7),  .IN5 (IN8), ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 351420
+b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_2, "b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_2 channels_0__channel( .IN0 (IN0),  .IN1 (IN1),  .IN2 (IN2),  .IN3 (IN3),  .IN4 (IN4),  .bit_sync_valid (bit_sync_valid[0]),  .nav_bit (nav_data[0]),  .nav_bit_valid (nav_bit_valid[0]),  .clk (clk),  .rst_n (rst_n),  .initialize (initialize),  .cancel (cancel_valid),  .corr_valid (corr_valid[0]),  .corr_locked (tracking_valid[0]),  .nav_ready (1'b0),  .corr_ready (corr_ready[0]),  .corr_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .corr_code_periods (corr_code_periods),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 365563
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_2, "b1i_unsigned_divider_2 ratio_unit( .clk (n7058),  .rst_n (n43),  .abort (n4587),  .start (n_0_net_),  .done (ratio_done),  .quotient ({SYNOPSYS_UNCONNECTED_491, SYNOPSYS_UNCONNECTED_492, SYNOPSYS_UNCONNECTED_493, SYNOPSYS_UNCONNECTED_494, SYNOPSYS_UNCONNECTED_495, SYNOPSYS_UNCONNECTED_496, SYNOPSYS_UNCONNECTED_497, SYNOPSYS_UNCONNECTED_498, SYNOPSYS_UNCONNECTED_499, SYNOPSYS_UNCONNECTED_500, SYNOPSYS_UNCONNECTED_501, SYNOPSYS_UNCONNECTED_502, SYNOPSYS_UNCONNECTED_503, SYNOPSYS_UNCONNECTED_504, SYNOPSYS_UNCONNECTED_505, SYNOPSYS_UNCONNECTED_506, SYNOPSYS_UNCONNECTED_507, SYNOPSYS_UNCONNECTED_508, SYNOPSYS_UNCONNECTED_509, SYNOPSYS_UNCONNECTED_510, SYNOPSYS_UNCONNECTED_511, SYNOPSYS_UNCONNECTED_512, SYNOPSYS_UNCONNECTED_513, SYNOPSYS_UNCONNECTED_514, SYNO ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 365652
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_2, "b1i_costas_angle_2 angle_unit( .clk (n7059),  .rst_n (n44),  .abort (n4587),  .start (n4826),  .done (angle_done),  .angle (angle_result),  .q_value ({IN27, IN26, IN24, IN22, IN63, IN95, IN89, IN81, IN40, IN84, IN20, IN43, IN71, IN55, IN17, IN93, IN91, IN57, IN16, IN66, IN97, IN69, IN13, IN85}),  .i_value ({IN79, IN11, IN75, IN9, IN41, IN47, IN51, IN7, IN5, IN53, IN67, IN3, IN45, IN37, IN49, IN77, IN87, IN35, IN33, IN59, IN31, IN61, IN73, IN29}),  .IN0 (n38),  .IN1 (IN102),  .IN2 (n30),  .IN3 (IN107),  .IN4 (IN113),  .IN5 (n14),  .IN6 (n10),  .IN7 (n7));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 367177
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_2, "FA1D1BWP40P140 U9757( .S (n6825),  .CI (n6823),  .A (n6824),  .B (intadd_1886_B_7_));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 381051
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_2, "HA1D0BWP40P140 DP_OP_320J16_131_5674_U58( .CO (DP_OP_320J16_131_5674_n56),  .B (DP_OP_320J16_131_5674_n119),  .A (DP_OP_320J16_131_5674_n57));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 381053
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_2, "HA1D0BWP40P140 DP_OP_320J16_131_5674_U57( .CO (DP_OP_320J16_131_5674_n55),  .B (DP_OP_320J16_131_5674_n118),  .A (DP_OP_320J16_131_5674_n56));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 381055
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_2, "HA1D0BWP40P140 DP_OP_320J16_131_5674_U56( .CO (DP_OP_320J16_131_5674_n54),  .B (DP_OP_320J16_131_5674_n117),  .A (DP_OP_320J16_131_5674_n55));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 381062
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_2, "HA1D0BWP40P140 DP_OP_321J16_134_6459_U64( .CO (DP_OP_321J16_134_6459_n62),  .B (DP_OP_321J16_134_6459_n126),  .A (DP_OP_321J16_134_6459_n63));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 381064
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_2, "HA1D0BWP40P140 DP_OP_321J16_134_6459_U60( .CO (DP_OP_321J16_134_6459_n58),  .B (DP_OP_321J16_134_6459_n122),  .A (DP_OP_321J16_134_6459_n59));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 381066
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_2, "HA1D0BWP40P140 DP_OP_321J16_134_6459_U58( .CO (DP_OP_321J16_134_6459_n56),  .B (DP_OP_321J16_134_6459_n120),  .A (DP_OP_321J16_134_6459_n57));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 381068
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_2, "HA1D0BWP40P140 DP_OP_321J16_134_6459_U55( .CO (DP_OP_321J16_134_6459_n53),  .B (DP_OP_321J16_134_6459_n117),  .A (DP_OP_321J16_134_6459_n54));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 381070
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_2, "HA1D0BWP40P140 DP_OP_321J16_134_6459_U52( .CO (DP_OP_321J16_134_6459_n50),  .B (DP_OP_321J16_134_6459_n114),  .A (DP_OP_321J16_134_6459_n51));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 394994
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_2, "b1i_epoch_fifo_WIDTH438_DEPTH4_2 result_fifo( .pop_ready (corr_ready),  .overflow (fifo_overflow),  .pop_valid (corr_valid),  .IN0 (n10057),  .IN1 (n15),  .pop_data ({SYNOPSYS_UNCONNECTED_523, SYNOPSYS_UNCONNECTED_524, corr_prn[3], corr_prn[2], corr_prn[1], corr_prn[0], corr_generation[15], corr_generation[14], corr_generation[13], corr_generation[12], corr_generation[11], corr_generation[10], corr_generation[9], corr_generation[8], corr_generation[7], corr_generation[6], corr_generation[5], corr_generation[4], corr_generation[3], corr_generation[2], corr_generation[1], corr_generation[0], SYNOPSYS_UNCONNECTED_525, SYNOPSYS_UNCONNECTED_526, SYNOPSYS_UNCONNECTED_527, SYNOPSYS_UNCONNECTED_528, SYNOPSYS_UNCONNECTED_529, SYNOPSYS_UNCONNECTED_530, SYNOPSYS_U ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 395266
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_2, "b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_2 loops( .overrun (loop_overrun),  .IN0 (n10057),  .IN1 (n10057),  .IN2 (n10057),  .clk (n11571),  .rst_n (IN69),  .initialize (n10057),  .epoch_valid (n_4_net_),  .locked (locked),  .phase_locked (phase_locked),  .code_word ({SYNOPSYS_UNCONNECTED_701, SYNOPSYS_UNCONNECTED_702, code_word[29], code_word[28], code_word[27], code_word[26], code_word[25], code_word[24], code_word[23], code_word[22], code_word[21], code_word[20], code_word[19], code_word[18], code_word[17], code_word[16], code_word[15], code_word[14], code_word[13], code_word[12], code_word[11], code_word[10], code_word[9], code_word[8], code_word[7], code_word[6], code_word[5], code_word[4], code_word[3], code_word[2], code_word[1], code_word[0]}),  . ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 395430
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_2, "b1i_prn_gen_2 local_code( .chip_index (prn_index),  .clk (n11571_G7B2I1),  .rst_n (IN99),  .start (n_0_net_),  .valid (prn_valid),  .chip (prn_bit),  .prn ({1'b0, 1'b0, init_prn[3], init_prn[2], init_prn[1], init_prn[0]}),  .IN0 (IN65),  .IN1 (IN66),  .IN2 (IN67));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 426200
+b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_2, "b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_2 channels_0__channel( .corr_valid (corr_valid[0]),  .IN0 (IN0),  .IN1 (IN1),  .IN2 (IN2),  .IN3 (IN3),  .corr_ready (corr_ready[0]),  .init_ready (init_ready),  .tracking_valid (tracking_valid[0]),  .phase_locked (phase_locked[0]),  .corr_code_periods (corr_code_periods),  .clk (clk),  .rst_n (rst_n),  .init_valid (init_valid),  .sample_valid (1'b0),  .cancel_valid (cancel_valid),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_generation (corr_generation),  .corr_prn ({SYNOPSYS_UNCONNECTED_705, SYNOPSYS_UNCONNECTED_706, corr_prn[3], corr_prn[2], corr_prn[1], corr_prn[0]}),  .min_pr ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 437117
+b1i_stream_acquisition_08_10_2062_2048000_n1024000_05, "b1i_nco_word_8 nco( .nco_word_7_ (configured_offset[7]),  .nco_word_6_ (configured_offset[6]),  .nco_word_5_ (configured_offset[5]),  .nco_word_4_ (configured_offset[4]),  .nco_word_3_ (configured_offset[3]),  .nco_word_2_ (configured_offset[2]),  .nco_word_1_ (configured_offset[1]),  .nco_word_0_ (configured_offset[0]),  .nco_word_15__BAR (configured_offset[15]),  .nco_word_14_ (configured_offset[14]),  .nco_word_13_ (configured_offset[13]),  .nco_word_12_ (configured_offset[12]),  .nco_word_11_ (configured_offset[11]),  .nco_word_10_ (configured_offset[10]),  .nco_word_9_ (configured_offset[9]),  .nco_word_8_ (configured_offset[8]),  .nco_word_21_ (configured_offset[21]),  .nco_word_20_ (n2134),  .nco_word_19_ (configured_offset[19]),  .nco_word_18_ ( ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 437148
+b1i_stream_acquisition_08_10_2062_2048000_n1024000_05, "b1i_unsigned_divider_WIDTH40_2 frequency_divider( .clk (n14987),  .rst_n (n38),  .abort (1'b0),  .start (frequency_divide_start),  .done (frequency_divide_done),  .quotient ({frequency_quotient[39], frequency_quotient[38], frequency_quotient[37], frequency_quotient[36], frequency_quotient[35], frequency_quotient[34], frequency_quotient[33], frequency_quotient[32], frequency_quotient[31], frequency_quotient[30], frequency_quotient[29], frequency_quotient[28], frequency_quotient[27], frequency_quotient[26], frequency_quotient[25], frequency_quotient[24], frequency_quotient[23], frequency_quotient[22], frequency_quotient[21], frequency_quotient[20], frequency_quotient[19], frequency_quotient[18], frequency_quotient[17], frequency_quotient[16], frequency_qu ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 437199
+b1i_stream_acquisition_08_10_2062_2048000_n1024000_05, "b1i_costas_angle_8 frequency_estimator( .clk (n14987),  .rst_n (rst_n),  .abort (1'b0),  .start (n_1_net_),  .done (angle_done),  .angle (measured_angle),  .q_value ({sum_q[23], sum_q[22], sum_q[21], sum_q[20], sum_q[19], sum_q[18], sum_q[17], sum_q[16], sum_q[15], sum_q[14], sum_q[13], sum_q[12], sum_q[11], sum_q[10], sum_q[9], sum_q[8], sum_q[7], sum_q[6], sum_q[5], sum_q[4], sum_q[3], sum_q[2], sum_q[1], q2_0_}),  .i_value ({sum_i[23], sum_i[22], sum_i[21], sum_i[20], sum_i[19], sum_i[18], sum_i[17], sum_i[16], sum_i[15], sum_i[14], sum_i[13], sum_i[12], sum_i[11], sum_i[10], sum_i[9], sum_i[8], sum_i[7], sum_i[6], sum_i[5], sum_i[4], sum_i[3], sum_i[2], sum_i[1], i2_0_}),  .IN0 (n34),  .IN1 (n26),  .IN2 (IN27),  .IN3 (n11),  .IN4 (IN35),  .clk_cts_0 ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 437216
+b1i_stream_acquisition_08_10_2062_2048000_n1024000_05, "b1i_prn_gen_8 generator( .chip_index (code_index),  .clk (n14987),  .rst_n (IN23),  .start (n251),  .valid (code_valid),  .chip (code_bit),  .prn ({1'b0, 1'b0, prn[3], prn[2], prn[1], prn[0]}),  .IN0 (n13465),  .IN1 (IN19),  .IN2 (IN20),  .IN3 (IN21),  .IN4 (IN25),  .IN5 (IN31),  .IN6 (IN32));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 448700
+b1i_stream_acquisition_08_10_2062_2048000_n1024000_05, "FA1D1BWP40P140 U7945( .CO (n14911),  .CI (n9919),  .A (n14916),  .B (n14916));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 471752
+b1i_receiver_channel_1_10_2062_08_09_0b_6_2048000_n1024000_05, "b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_2 navigation( .cancel_valid (n438),  .IN0 (IN4),  .IN1 (IN7),  .IN2 (IN23),  .IN3 (IN30),  .IN4 (IN31),  .clk (n1),  .rst_n (rst_n),  .initialize (n1916),  .nav_data (nav_data),  .nav_bit_valid (nav_valid),  .nav_ready (1'b0),  .bit_sync_valid (bit_sync_ok),  .corr_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .corr_code_periods (corr_code_periods),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_generation (corr_generation),  .tracking_valid (n_11_net ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 471785
+b1i_receiver_channel_1_10_2062_08_09_0b_6_2048000_n1024000_05, "b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_2 tracking( .cancel_valid (n438),  .init_ready (init_ready),  .IN0 (acq_doppler[13]),  .IN1 (acq_doppler[13]),  .IN2 (acq_doppler[14]),  .corr_code_periods (corr_code_periods),  .clk (clk),  .rst_n (IN3),  .init_valid (n439),  .sample_valid (1'b0),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_generation (corr_generation),  .corr_prn ({SYNOPSYS_UNCONNECTED_707, SYNOPSYS_UNCONNECTED_708, corr_prn[3], corr_prn[2], corr_prn[1], corr_prn[0]}),  .corr_valid (corr_valid_0_),  .corr_ready (corr_ready_0_),  .phase_locked (phase_locked_0_),  .min_prompt_energy ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 471945
+b1i_receiver_channel_1_10_2062_08_09_0b_6_2048000_n1024000_05, "b1i_stream_acquisition_08_10_2062_2048000_n1024000_05 capture( .handoff_phase (acq_handoff_phase),  .clk (clk_cts_2_1),  .rst_n (IN6),  .start (n_0_net_),  .abort (1'b0),  .busy (acq_busy),  .done (acq_result_valid),  .success (acq_success),  .result_doppler ({acq_doppler[31], acq_doppler[30], acq_doppler[29], acq_doppler[28], acq_doppler[27], acq_doppler[26], acq_doppler[25], acq_doppler[24], acq_doppler[23], acq_doppler[22], acq_doppler[21], acq_doppler[20], acq_doppler[19], acq_doppler[18], acq_doppler[17], acq_doppler[16], acq_doppler[15], acq_doppler[14], acq_doppler[13], SYNOPSYS_UNCONNECTED_712, SYNOPSYS_UNCONNECTED_713, SYNOPSYS_UNCONNECTED_714, SYNOPSYS_UNCONNECTED_715, SYNOPSYS_UNCONNECTED_716, SYNOPSYS_UNCONNECTED_717, SYNOPSYS_UNCONNECTED_71 ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 476204
+b1i_d1_word_3, "b1i_bch15_6 decode_b( .information (information[10:0]),  .codeword ({tail[14], tail[13], tail[12], tail[11], tail[10], tail[9], tail[8], tail[7], tail[6], tail[5], tail[4], tail[3], tail[2], tail[1], raw_word[0]}));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 476210
+b1i_d1_word_3, "b1i_bch15_7 decode_a( .information (a),  .codeword ({n_0_net__14_, n_0_net__13_, n_0_net__12_, n_0_net__11_, n_0_net__10_, n_0_net__9_, n_0_net__8_, n_0_net__7_, n_0_net__6_, n_0_net__5_, n_0_net__4_, n_0_net__3_, n_0_net__2_, n_0_net__1_, n_0_net__0_}));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 476345
+b1i_d1_frame_sync_3, "b1i_d1_word_3 word_decoder( .first_word_BAR (collecting),  .information ({SYNOPSYS_UNCONNECTED_725, SYNOPSYS_UNCONNECTED_726, SYNOPSYS_UNCONNECTED_727, SYNOPSYS_UNCONNECTED_728, decoded[21], decoded[20], decoded[19], decoded[18], decoded[17], decoded[16], decoded[15], decoded[14], decoded[13], decoded[12], decoded[11], decoded[10], decoded[9], decoded[8], decoded[7], decoded[6], decoded[5], decoded[4], decoded[3], decoded[2], decoded[1], decoded[0]}),  .raw_word (normalized));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 509849
+b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_3, "b1i_d1_frame_sync_3 navigation( .IN0 (IN7),  .clk (n283_G5B1I1),  .rst_n (n11),  .flush (n_1_net_),  .bit_valid (bit_valid),  .data_bit (data_bit),  .nav_ready (1'b0),  .bit_ready (bit_ready),  .generation ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .channel ({1'b0, 1'b0, 1'b0, 1'b0}),  .prn ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .bit_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .bit_code_epoch ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 509894
+b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_3, "b1i_nh_bit_sync_CONFIRM_BITS3_3 secondary( .corr_ready (sync_ready),  .nh_valid (n215),  .bit_sync_valid (bit_sync_valid),  .sync_lost (sync_lost),  .bit_valid (bit_valid),  .data_bit (data_bit),  .clk (n283),  .rst_n (rst_n),  .corr_valid (n_0_net_),  .locked (corr_locked),  .bit_ready (bit_ready),  .flush_BAR (n277),  .code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .code_epoch (corr_code_periods),  .window_end (corr_end_sample),  .window_start (corr_start_sample),  .prompt_q (corr_prompt_q),  .prompt_i (corr_prompt_i),  .IN0 (IN0),  .IN1 (IN3),  .IN2 (IN4),  .IN3 (IN5),  .IN4 (IN6),  .IN5 (IN8));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 510167
+b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_3, "b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_3 channels_0__channel( .IN0 (IN0),  .IN1 (IN1),  .IN2 (IN2),  .IN3 (IN3),  .IN4 (IN4),  .bit_sync_valid (bit_sync_valid[0]),  .nav_bit (nav_data[0]),  .nav_bit_valid (nav_bit_valid[0]),  .clk (clk),  .rst_n (rst_n),  .initialize (initialize),  .cancel (cancel_valid),  .corr_valid (corr_valid[0]),  .corr_locked (tracking_valid[0]),  .nav_ready (1'b0),  .corr_ready (corr_ready[0]),  .corr_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .corr_code_periods (corr_code_periods),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 524264
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_3, "b1i_unsigned_divider_3 ratio_unit( .clk (n7058),  .rst_n (n45),  .abort (initialize),  .start (n_0_net_),  .done (ratio_done),  .quotient ({SYNOPSYS_UNCONNECTED_729, SYNOPSYS_UNCONNECTED_730, SYNOPSYS_UNCONNECTED_731, SYNOPSYS_UNCONNECTED_732, SYNOPSYS_UNCONNECTED_733, SYNOPSYS_UNCONNECTED_734, SYNOPSYS_UNCONNECTED_735, SYNOPSYS_UNCONNECTED_736, SYNOPSYS_UNCONNECTED_737, SYNOPSYS_UNCONNECTED_738, SYNOPSYS_UNCONNECTED_739, SYNOPSYS_UNCONNECTED_740, SYNOPSYS_UNCONNECTED_741, SYNOPSYS_UNCONNECTED_742, SYNOPSYS_UNCONNECTED_743, SYNOPSYS_UNCONNECTED_744, SYNOPSYS_UNCONNECTED_745, SYNOPSYS_UNCONNECTED_746, SYNOPSYS_UNCONNECTED_747, SYNOPSYS_UNCONNECTED_748, SYNOPSYS_UNCONNECTED_749, SYNOPSYS_UNCONNECTED_750, SYNOPSYS_UNCONNECTED_751, SYNOPSYS_UNCONNECTED_752, ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 524351
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_3, "b1i_costas_angle_3 angle_unit( .clk (n7059),  .rst_n (rst_n),  .abort (IN3),  .start (n4770),  .done (angle_done),  .angle (angle_result),  .q_value ({IN92, IN100, IN68, IN38, IN52, IN62, IN60, IN34, IN36, IN32, IN30, IN54, IN58, IN72, IN48, IN28, IN26, IN84, IN42, IN94, IN70, IN80, IN24, IN22}),  .i_value ({IN20, IN44, IN18, IN16, IN74, IN14, IN56, IN12, IN86, IN10, IN99, IN9, IN7, IN91, IN89, IN46, IN96, IN66, IN82, IN65, IN50, IN40, IN76, IN78}),  .IN0 (IN102),  .IN1 (IN103),  .IN2 (IN123),  .IN3 (IN124),  .IN4 (IN125),  .IN5 (IN126),  .IN6 (IN127),  .IN7 (IN128));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 539842
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_3, "HA1D0BWP40P140 DP_OP_320J17_131_5674_U58( .CO (DP_OP_320J17_131_5674_n56),  .B (DP_OP_320J17_131_5674_n119),  .A (DP_OP_320J17_131_5674_n57));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 539844
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_3, "HA1D0BWP40P140 DP_OP_320J17_131_5674_U57( .CO (DP_OP_320J17_131_5674_n55),  .B (DP_OP_320J17_131_5674_n118),  .A (DP_OP_320J17_131_5674_n56));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 539846
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_3, "HA1D0BWP40P140 DP_OP_320J17_131_5674_U56( .CO (DP_OP_320J17_131_5674_n54),  .B (DP_OP_320J17_131_5674_n117),  .A (DP_OP_320J17_131_5674_n55));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 539853
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_3, "HA1D0BWP40P140 DP_OP_321J17_134_6459_U64( .CO (DP_OP_321J17_134_6459_n62),  .B (DP_OP_321J17_134_6459_n126),  .A (DP_OP_321J17_134_6459_n63));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 539855
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_3, "HA1D0BWP40P140 DP_OP_321J17_134_6459_U55( .CO (DP_OP_321J17_134_6459_n53),  .B (DP_OP_321J17_134_6459_n117),  .A (DP_OP_321J17_134_6459_n54));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 553628
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_3, "b1i_epoch_fifo_WIDTH438_DEPTH4_3 result_fifo( .pop_ready (corr_ready),  .overflow (fifo_overflow),  .pop_valid (corr_valid),  .IN0 (n_3_net_),  .pop_data ({SYNOPSYS_UNCONNECTED_761, SYNOPSYS_UNCONNECTED_762, corr_prn[3], corr_prn[2], corr_prn[1], SYNOPSYS_UNCONNECTED_763, corr_generation[15], corr_generation[14], corr_generation[13], corr_generation[12], corr_generation[11], corr_generation[10], corr_generation[9], corr_generation[8], corr_generation[7], corr_generation[6], corr_generation[5], corr_generation[4], corr_generation[3], corr_generation[2], corr_generation[1], corr_generation[0], SYNOPSYS_UNCONNECTED_764, SYNOPSYS_UNCONNECTED_765, SYNOPSYS_UNCONNECTED_766, SYNOPSYS_UNCONNECTED_767, SYNOPSYS_UNCONNECTED_768, SYNOPSYS_UNCONNECTED_769, SYNOPSYS ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 553898
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_3, "b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_3 loops( .carrier_word_2_ (carrier_word[2]),  .carrier_word_1_ (carrier_word[1]),  .carrier_word_0_ (carrier_word[0]),  .IN0 (n_3_net_),  .IN1 (n_3_net_),  .IN2 (n_3_net_),  .carrier_word_10_ (carrier_word[10]),  .carrier_word_9_ (carrier_word[9]),  .carrier_word_8_ (carrier_word[8]),  .carrier_word_7_ (carrier_word[7]),  .carrier_word_6_ (carrier_word[6]),  .carrier_word_5_ (carrier_word[5]),  .carrier_word_4_ (carrier_word[4]),  .carrier_word_3_ (carrier_word[3]),  .carrier_word_18_ (carrier_word[18]),  .carrier_word_17_ (carrier_word[17]),  .carrier_word_16_ (carrier_word[16]),  .carrier_word_15_ (carrier_word[15]),  .carrier_word_14_ (carrier_word[14]),  .carrier_word_13_ (carrier_word[13]),  .carrier_word_12_ ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 554083
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_3, "b1i_prn_gen_3 local_code( .chip_index (prn_index),  .clk (n11531_G7B1I2),  .rst_n (n45),  .start (n_0_net_),  .valid (prn_valid),  .chip (prn_bit),  .prn ({1'b0, 1'b0, init_prn[3], IN60, init_prn[1], 1'b0}),  .IN0 (IN61),  .IN1 (n22));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 584806
+b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_3, "b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_3 channels_0__channel( .corr_valid (corr_valid[0]),  .IN0 (IN0),  .IN1 (IN1),  .IN2 (IN2),  .IN3 (IN3),  .corr_ready (corr_ready[0]),  .init_ready (init_ready),  .tracking_valid (tracking_valid[0]),  .phase_locked (phase_locked[0]),  .corr_code_periods (corr_code_periods),  .clk (clk),  .rst_n (rst_n),  .init_valid (init_valid),  .sample_valid (1'b0),  .cancel_valid (cancel_valid),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_generation (corr_generation),  .corr_prn ({SYNOPSYS_UNCONNECTED_943, SYNOPSYS_UNCONNECTED_944, corr_prn[3], corr_prn[2], corr_prn[1], SYNOPSYS_UNCONNECTED_94 ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 595635
+b1i_stream_acquisition_08_10_1380_2048000_n1024000_05, "b1i_unsigned_divider_WIDTH40_3 frequency_divider( .clk (n14839_G7B2I2),  .rst_n (n36),  .abort (1'b0),  .start (frequency_divide_start),  .done (frequency_divide_done),  .quotient ({frequency_quotient[39], frequency_quotient[38], frequency_quotient[37], frequency_quotient[36], frequency_quotient[35], frequency_quotient[34], frequency_quotient[33], frequency_quotient[32], frequency_quotient[31], frequency_quotient[30], frequency_quotient[29], frequency_quotient[28], frequency_quotient[27], frequency_quotient[26], frequency_quotient[25], frequency_quotient[24], frequency_quotient[23], frequency_quotient[22], frequency_quotient[21], frequency_quotient[20], frequency_quotient[19], frequency_quotient[18], frequency_quotient[17], frequency_quotient[16], frequ ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 595686
+b1i_stream_acquisition_08_10_1380_2048000_n1024000_05, "b1i_costas_angle_9 frequency_estimator( .clk (n14839_G7B2I2),  .rst_n (n35),  .abort (1'b0),  .start (n_1_net_),  .done (angle_done),  .angle (measured_angle),  .q_value ({sum_q[23], sum_q[22], sum_q[21], sum_q[20], sum_q[19], sum_q[18], sum_q[17], sum_q[16], sum_q[15], sum_q[14], sum_q[13], sum_q[12], sum_q[11], sum_q[10], sum_q[9], sum_q[8], sum_q[7], sum_q[6], sum_q[5], sum_q[4], sum_q[3], sum_q[2], sum_q[1], q2_0_}),  .i_value ({sum_i[23], sum_i[22], sum_i[21], sum_i[20], sum_i[19], sum_i[18], sum_i[17], sum_i[16], sum_i[15], sum_i[14], sum_i[13], sum_i[12], sum_i[11], sum_i[10], sum_i[9], sum_i[8], sum_i[7], sum_i[6], sum_i[5], sum_i[4], sum_i[3], sum_i[2], sum_i[1], i2_0_}),  .IN0 (n31),  .IN1 (n15),  .IN2 (n13),  .IN3 (IN28));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 595702
+b1i_stream_acquisition_08_10_1380_2048000_n1024000_05, "b1i_prn_gen_9 generator( .chip_index (code_index),  .clk (n14839_G7B1I1),  .rst_n (IN26),  .start (n232),  .valid (code_valid),  .chip (code_bit),  .prn ({1'b0, 1'b0, prn[3], prn[2], prn[1], 1'b0}),  .IN0 (n_0_net_),  .IN1 (IN19));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 629886
+b1i_receiver_channel_1_10_1380_08_08_0b_6_2048000_n1024000_05, "b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_3 navigation( .cancel_valid (n437),  .IN0 (IN3),  .IN1 (n36),  .IN2 (n35),  .IN3 (IN6),  .IN4 (IN7),  .clk (n1_G4B5I1),  .rst_n (IN2),  .initialize (n_7_net_),  .nav_data (nav_data),  .nav_bit_valid (nav_valid),  .nav_ready (1'b0),  .bit_sync_valid (bit_sync_ok),  .corr_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .corr_code_periods (corr_code_periods),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_generation (corr_generation),  .tracking_valid (n_1 ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 629918
+b1i_receiver_channel_1_10_1380_08_08_0b_6_2048000_n1024000_05, "b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_3 tracking( .cancel_valid (n437),  .init_ready (init_ready),  .IN0 (acq_doppler[14]),  .IN1 (acq_doppler[14]),  .IN2 (acq_doppler[13]),  .corr_code_periods (corr_code_periods),  .clk (n1_G4B3I3),  .rst_n (n42),  .init_valid (n438),  .sample_valid (1'b0),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_generation (corr_generation),  .corr_prn ({SYNOPSYS_UNCONNECTED_955, SYNOPSYS_UNCONNECTED_956, corr_prn[3], corr_prn[2], corr_prn[1], SYNOPSYS_UNCONNECTED_957}),  .corr_valid (corr_valid_0_),  .corr_ready (corr_ready_0_),  .phase_locked (phase_locked_0_),  .min_prompt_energy ({1'b0, 1'b0, 1' ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 630066
+b1i_receiver_channel_1_10_1380_08_08_0b_6_2048000_n1024000_05, "b1i_stream_acquisition_08_10_1380_2048000_n1024000_05 capture( .handoff_phase (acq_handoff_phase),  .clk (clk),  .rst_n (rst_n),  .start (n_0_net_),  .abort (1'b0),  .busy (acq_busy),  .done (acq_result_valid),  .success (acq_success),  .result_doppler ({acq_doppler[31], acq_doppler[30], acq_doppler[29], acq_doppler[28], acq_doppler[27], acq_doppler[26], acq_doppler[25], acq_doppler[24], acq_doppler[23], acq_doppler[22], acq_doppler[21], acq_doppler[20], acq_doppler[19], acq_doppler[18], acq_doppler[17], acq_doppler[16], acq_doppler[15], acq_doppler[14], acq_doppler[13], SYNOPSYS_UNCONNECTED_961, SYNOPSYS_UNCONNECTED_962, SYNOPSYS_UNCONNECTED_963, SYNOPSYS_UNCONNECTED_964, SYNOPSYS_UNCONNECTED_965, SYNOPSYS_UNCONNECTED_966, SYNOPSYS_UNCONNECTED_967, SYN ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 634286
+b1i_d1_word_4, "b1i_bch15_8 decode_b( .information (information[10:0]),  .codeword ({tail[14], tail[13], tail[12], tail[11], tail[10], tail[9], tail[8], tail[7], tail[6], tail[5], tail[4], tail[3], tail[2], tail[1], raw_word[0]}));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 634292
+b1i_d1_word_4, "b1i_bch15_9 decode_a( .information (a),  .codeword ({n_0_net__14_, n_0_net__13_, n_0_net__12_, n_0_net__11_, n_0_net__10_, n_0_net__9_, n_0_net__8_, n_0_net__7_, n_0_net__6_, n_0_net__5_, n_0_net__4_, n_0_net__3_, n_0_net__2_, n_0_net__1_, n_0_net__0_}));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 634430
+b1i_d1_frame_sync_4, "b1i_d1_word_4 word_decoder( .first_word_BAR (collecting),  .information ({SYNOPSYS_UNCONNECTED_974, SYNOPSYS_UNCONNECTED_975, SYNOPSYS_UNCONNECTED_976, SYNOPSYS_UNCONNECTED_977, decoded[21], decoded[20], decoded[19], decoded[18], decoded[17], decoded[16], decoded[15], decoded[14], decoded[13], decoded[12], decoded[11], decoded[10], decoded[9], decoded[8], decoded[7], decoded[6], decoded[5], decoded[4], decoded[3], decoded[2], decoded[1], decoded[0]}),  .raw_word (normalized));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 668057
+b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_4, "b1i_d1_frame_sync_4 navigation( .IN0 (IN2),  .clk (n287_G6B2I1),  .rst_n (rst_n),  .flush (n_1_net_),  .bit_valid (bit_valid),  .data_bit (data_bit),  .nav_ready (1'b0),  .bit_ready (bit_ready),  .generation ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .channel ({1'b0, 1'b0, 1'b0, 1'b0}),  .prn ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .bit_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .bit_code_epoch ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1 ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 668103
+b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_4, "b1i_nh_bit_sync_CONFIRM_BITS3_4 secondary( .corr_ready (sync_ready),  .nh_valid (n215),  .bit_sync_valid (bit_sync_valid),  .sync_lost (sync_lost),  .bit_valid (bit_valid),  .data_bit (data_bit),  .clk (CTS_clk_CTO_delay101),  .rst_n (IN1),  .corr_valid (n_0_net_),  .locked (corr_locked),  .bit_ready (bit_ready),  .flush_BAR (n282),  .code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .code_epoch (corr_code_periods),  .window_end (corr_end_sample),  .window_start (corr_start_sample),  .prompt_q (corr_prompt_q),  .prompt_i (corr_prompt_i),  .IN0 (IN5),  .IN1 (IN6),  .IN2 (IN10),  .IN3 (IN11),  .clk_c ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 668381
+b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_4, "b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_4 channels_0__channel( .IN0 (IN0),  .IN1 (IN1),  .IN2 (IN2),  .IN3 (IN3),  .IN4 (IN4),  .bit_sync_valid (bit_sync_valid[0]),  .nav_bit (nav_data[0]),  .nav_bit_valid (nav_bit_valid[0]),  .clk (clk),  .rst_n (rst_n),  .initialize (initialize),  .cancel (cancel_valid),  .corr_valid (corr_valid[0]),  .corr_locked (tracking_valid[0]),  .nav_ready (1'b0),  .corr_ready (corr_ready[0]),  .corr_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .corr_code_periods (corr_code_periods),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 682476
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_4, "b1i_unsigned_divider_4 ratio_unit( .clk (n7056),  .rst_n (rst_n),  .abort (initialize),  .start (n_0_net_),  .done (ratio_done),  .quotient ({SYNOPSYS_UNCONNECTED_978, SYNOPSYS_UNCONNECTED_979, SYNOPSYS_UNCONNECTED_980, SYNOPSYS_UNCONNECTED_981, SYNOPSYS_UNCONNECTED_982, SYNOPSYS_UNCONNECTED_983, SYNOPSYS_UNCONNECTED_984, SYNOPSYS_UNCONNECTED_985, SYNOPSYS_UNCONNECTED_986, SYNOPSYS_UNCONNECTED_987, SYNOPSYS_UNCONNECTED_988, SYNOPSYS_UNCONNECTED_989, SYNOPSYS_UNCONNECTED_990, SYNOPSYS_UNCONNECTED_991, SYNOPSYS_UNCONNECTED_992, SYNOPSYS_UNCONNECTED_993, SYNOPSYS_UNCONNECTED_994, SYNOPSYS_UNCONNECTED_995, SYNOPSYS_UNCONNECTED_996, SYNOPSYS_UNCONNECTED_997, SYNOPSYS_UNCONNECTED_998, SYNOPSYS_UNCONNECTED_999, SYNOPSYS_UNCONNECTED_1000, SYNOPSYS_UNCONNECTED_1 ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 682564
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_4, "b1i_costas_angle_4 angle_unit( .clk (CTS_clk_CTO_delay671),  .rst_n (IN101),  .abort (IN0),  .start (n4861),  .done (angle_done),  .angle (angle_result),  .q_value ({IN33, IN85, IN93, IN31, IN55, IN29, IN27, IN53, IN75, IN83, IN25, IN51, IN23, IN95, IN21, IN91, IN19, IN79, IN17, IN89, IN15, IN13, IN11, IN9}),  .i_value ({IN7, IN41, IN5, IN81, IN3, IN73, IN71, IN69, IN67, IN97, IN77, IN63, IN61, IN59, IN57, IN49, IN47, IN65, IN45, IN43, IN39, IN37, IN87, IN35}),  .IN0 (IN102),  .IN1 (n44),  .IN2 (IN114),  .IN3 (IN116),  .IN4 (n31),  .IN5 (n29),  .IN6 (IN120),  .IN7 (IN130),  .IN8 (n9),  .IN9 (IN133),  .IN10 (IN138),  .clk_cts_1 (CTS_clk_CTO_delay1651),  .clk_cts_2 (CTS_clk_CTO_delay1831),  .clk_cts_3 (CTS_clk_CTO_delay2261),  .clk_cts_4 (CTS_clk_CTO_dela ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 684100
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_4, "FA1D1BWP40P140 U9755( .S (n6824),  .CI (n6822),  .A (n6823),  .B (intadd_1494_B_7_));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 698001
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_4, "HA1D0BWP40P140 DP_OP_320J18_131_5674_U58( .CO (DP_OP_320J18_131_5674_n56),  .B (DP_OP_320J18_131_5674_n119),  .A (DP_OP_320J18_131_5674_n57));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 698003
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_4, "HA1D0BWP40P140 DP_OP_320J18_131_5674_U56( .CO (DP_OP_320J18_131_5674_n54),  .B (DP_OP_320J18_131_5674_n117),  .A (DP_OP_320J18_131_5674_n55));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 698005
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_4, "HA1D0BWP40P140 DP_OP_320J18_131_5674_U54( .CO (DP_OP_320J18_131_5674_n52),  .B (DP_OP_320J18_131_5674_n115),  .A (DP_OP_320J18_131_5674_n53));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 698012
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_4, "HA1D0BWP40P140 DP_OP_321J18_134_6459_U64( .CO (DP_OP_321J18_134_6459_n62),  .B (DP_OP_321J18_134_6459_n126),  .A (DP_OP_321J18_134_6459_n63));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 698014
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_4, "HA1D0BWP40P140 DP_OP_321J18_134_6459_U60( .CO (DP_OP_321J18_134_6459_n58),  .B (DP_OP_321J18_134_6459_n122),  .A (DP_OP_321J18_134_6459_n59));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 698016
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_4, "HA1D0BWP40P140 DP_OP_321J18_134_6459_U58( .CO (DP_OP_321J18_134_6459_n56),  .B (DP_OP_321J18_134_6459_n120),  .A (DP_OP_321J18_134_6459_n57));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 698018
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_4, "HA1D0BWP40P140 DP_OP_321J18_134_6459_U55( .CO (DP_OP_321J18_134_6459_n53),  .B (DP_OP_321J18_134_6459_n117),  .A (DP_OP_321J18_134_6459_n54));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 698020
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_4, "HA1D0BWP40P140 DP_OP_321J18_134_6459_U52( .CO (DP_OP_321J18_134_6459_n50),  .B (DP_OP_321J18_134_6459_n114),  .A (DP_OP_321J18_134_6459_n51));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 711983
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_4, "b1i_epoch_fifo_WIDTH438_DEPTH4_4 result_fifo( .pop_ready (corr_ready),  .overflow (fifo_overflow),  .pop_valid (corr_valid),  .IN0 (n10062),  .clk_cts_0 (n3_G7B2I2),  .pop_data ({SYNOPSYS_UNCONNECTED_1010, SYNOPSYS_UNCONNECTED_1011, corr_prn[3], corr_prn[2], corr_prn[1], corr_prn[0], corr_generation[15], corr_generation[14], corr_generation[13], corr_generation[12], corr_generation[11], corr_generation[10], corr_generation[9], corr_generation[8], corr_generation[7], corr_generation[6], corr_generation[5], corr_generation[4], corr_generation[3], corr_generation[2], corr_generation[1], corr_generation[0], SYNOPSYS_UNCONNECTED_1012, SYNOPSYS_UNCONNECTED_1013, SYNOPSYS_UNCONNECTED_1014, SYNOPSYS_UNCONNECTED_1015, SYNOPSYS_UNCONNECTED_1016, SYNOPSYS_UNCONNEC ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 712256
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_4, "b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_4 loops( .overrun (loop_overrun),  .IN0 (n9856),  .IN1 (n10062),  .IN2 (n9607),  .clk (n3),  .rst_n (IN69),  .initialize (n10062),  .epoch_valid (n_4_net_),  .locked (locked),  .phase_locked (phase_locked),  .code_word ({SYNOPSYS_UNCONNECTED_1188, SYNOPSYS_UNCONNECTED_1189, code_word[29], code_word[28], code_word[27], code_word[26], code_word[25], code_word[24], code_word[23], code_word[22], code_word[21], code_word[20], code_word[19], code_word[18], code_word[17], code_word[16], code_word[15], code_word[14], code_word[13], code_word[12], code_word[11], code_word[10], code_word[9], code_word[8], code_word[7], code_word[6], code_word[5], code_word[4], code_word[3], code_word[2], code_word[1], code_word[0]}),  .carr ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 712427
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_4, "b1i_prn_gen_4 local_code( .chip_index (prn_index),  .clk (n11570_G8B2I2),  .rst_n (IN74),  .start (n_0_net_),  .valid (prn_valid),  .chip (prn_bit),  .prn ({1'b0, 1'b0, init_prn[3], init_prn[2], init_prn[1], init_prn[0]}),  .IN0 (IN65),  .IN1 (IN66),  .IN2 (IN67),  .IN3 (IN110),  .IN4 (IN111),  .IN5 (IN127));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 743257
+b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_4, "b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_4 channels_0__channel( .corr_valid (corr_valid[0]),  .IN0 (IN0),  .IN1 (IN1),  .IN2 (IN2),  .IN3 (IN3),  .corr_ready (corr_ready[0]),  .init_ready (init_ready),  .tracking_valid (tracking_valid[0]),  .phase_locked (phase_locked[0]),  .corr_code_periods (corr_code_periods),  .clk (clk),  .rst_n (rst_n),  .init_valid (init_valid),  .sample_valid (1'b0),  .cancel_valid (cancel_valid),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_generation (corr_generation),  .corr_prn ({SYNOPSYS_UNCONNECTED_1192, SYNOPSYS_UNCONNECTED_1193, corr_prn[3], corr_prn[2], corr_prn[1], corr_prn[0]}),  .min_ ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 754225
+b1i_stream_acquisition_08_10_698_2048000_n1024000_05, "b1i_unsigned_divider_WIDTH40_4 frequency_divider( .clk (n14870_G8B2I2),  .rst_n (IN17),  .abort (1'b0),  .start (frequency_divide_start),  .done (frequency_divide_done),  .quotient ({frequency_quotient[39], frequency_quotient[38], frequency_quotient[37], frequency_quotient[36], frequency_quotient[35], frequency_quotient[34], frequency_quotient[33], frequency_quotient[32], frequency_quotient[31], frequency_quotient[30], frequency_quotient[29], frequency_quotient[28], frequency_quotient[27], frequency_quotient[26], frequency_quotient[25], frequency_quotient[24], frequency_quotient[23], frequency_quotient[22], frequency_quotient[21], frequency_quotient[20], frequency_quotient[19], frequency_quotient[18], frequency_quotient[17], frequency_quotient[16], freq ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 754278
+b1i_stream_acquisition_08_10_698_2048000_n1024000_05, "b1i_costas_angle_10 frequency_estimator( .clk (n14870_G8B2I2),  .rst_n (n44),  .abort (1'b0),  .start (n_1_net_),  .done (angle_done),  .angle (measured_angle),  .q_value ({sum_q[23], sum_q[22], sum_q[21], sum_q[20], sum_q[19], sum_q[18], sum_q[17], sum_q[16], sum_q[15], sum_q[14], sum_q[13], sum_q[12], sum_q[11], sum_q[10], sum_q[9], sum_q[8], sum_q[7], sum_q[6], sum_q[5], sum_q[4], sum_q[3], sum_q[2], sum_q[1], q2_0_}),  .i_value ({sum_i[23], sum_i[22], sum_i[21], sum_i[20], sum_i[19], sum_i[18], sum_i[17], sum_i[16], sum_i[15], sum_i[14], sum_i[13], sum_i[12], sum_i[11], sum_i[10], sum_i[9], sum_i[8], sum_i[7], sum_i[6], sum_i[5], sum_i[4], sum_i[3], sum_i[2], sum_i[1], i2_0_}),  .IN0 (IN16),  .IN1 (n41),  .IN2 (IN23),  .IN3 (IN25),  .IN4 (IN26),  .I ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 754295
+b1i_stream_acquisition_08_10_698_2048000_n1024000_05, "b1i_prn_gen_10 generator( .chip_index (code_index),  .clk (n14870_G8B1I1),  .rst_n (IN31),  .start (n_0_net_),  .valid (code_valid),  .chip (code_bit),  .prn ({1'b0, 1'b0, prn[3], prn[2], prn[1], prn[0]}),  .IN0 (IN13),  .IN1 (IN14),  .IN2 (IN15));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 788411
+b1i_receiver_channel_1_10_698_08_07_0b_6_2048000_n1024000_05, "b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_4 navigation( .cancel_valid (n440),  .IN0 (n646),  .IN1 (IN12),  .IN2 (IN28),  .IN3 (IN40),  .IN4 (IN41),  .clk (n1),  .rst_n (rst_n),  .initialize (n1912),  .nav_data (nav_data),  .nav_bit_valid (nav_valid),  .nav_ready (1'b0),  .bit_sync_valid (bit_sync_ok),  .corr_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .corr_code_periods (corr_code_periods),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_generation (corr_generation),  .tracking_valid (n_11_n ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 788443
+b1i_receiver_channel_1_10_698_08_07_0b_6_2048000_n1024000_05, "b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_4 tracking( .cancel_valid (n440),  .init_ready (init_ready),  .IN0 (acq_doppler[20]),  .IN1 (acq_doppler[20]),  .IN2 (acq_doppler[16]),  .corr_code_periods (corr_code_periods),  .clk (n1),  .rst_n (n729),  .init_valid (n441),  .sample_valid (1'b0),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_generation (corr_generation),  .corr_prn ({SYNOPSYS_UNCONNECTED_1203, SYNOPSYS_UNCONNECTED_1204, corr_prn[3], corr_prn[2], corr_prn[1], corr_prn[0]}),  .corr_valid (corr_valid_0_),  .corr_ready (corr_ready_0_),  .phase_locked (phase_locked_0_),  .min_prompt_energy ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1 ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 788617
+b1i_receiver_channel_1_10_698_08_07_0b_6_2048000_n1024000_05, "b1i_stream_acquisition_08_10_698_2048000_n1024000_05 capture( .handoff_phase (acq_handoff_phase),  .clk (n1_G5B1I2),  .rst_n (IN7),  .start (n_0_net_),  .abort (1'b0),  .busy (acq_busy),  .done (acq_result_valid),  .success (acq_success),  .result_doppler ({acq_doppler[31], acq_doppler[30], acq_doppler[29], acq_doppler[28], acq_doppler[27], acq_doppler[26], acq_doppler[25], acq_doppler[24], acq_doppler[23], acq_doppler[22], acq_doppler[21], acq_doppler[20], acq_doppler[19], acq_doppler[18], acq_doppler[17], acq_doppler[16], acq_doppler[15], acq_doppler[14], acq_doppler[13], SYNOPSYS_UNCONNECTED_1208, SYNOPSYS_UNCONNECTED_1209, SYNOPSYS_UNCONNECTED_1210, SYNOPSYS_UNCONNECTED_1211, SYNOPSYS_UNCONNECTED_1212, SYNOPSYS_UNCONNECTED_1213, SYNOPSYS_UNCONNECTED ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 792913
+b1i_d1_word_5, "b1i_bch15_10 decode_b( .information (information[10:0]),  .codeword ({tail[14], tail[13], tail[12], tail[11], tail[10], tail[9], tail[8], tail[7], tail[6], tail[5], tail[4], tail[3], tail[2], tail[1], raw_word[0]}));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 792919
+b1i_d1_word_5, "b1i_bch15_11 decode_a( .information (a),  .codeword ({n_0_net__14_, n_0_net__13_, n_0_net__12_, n_0_net__11_, n_0_net__10_, n_0_net__9_, n_0_net__8_, n_0_net__7_, n_0_net__6_, n_0_net__5_, n_0_net__4_, n_0_net__3_, n_0_net__2_, n_0_net__1_, n_0_net__0_}));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 793059
+b1i_d1_frame_sync_5, "b1i_d1_word_5 word_decoder( .first_word_BAR (collecting),  .information ({SYNOPSYS_UNCONNECTED_1221, SYNOPSYS_UNCONNECTED_1222, SYNOPSYS_UNCONNECTED_1223, SYNOPSYS_UNCONNECTED_1224, decoded[21], decoded[20], decoded[19], decoded[18], decoded[17], decoded[16], decoded[15], decoded[14], decoded[13], decoded[12], decoded[11], decoded[10], decoded[9], decoded[8], decoded[7], decoded[6], decoded[5], decoded[4], decoded[3], decoded[2], decoded[1], decoded[0]}),  .raw_word (normalized));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 826704
+b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_5, "b1i_d1_frame_sync_5 navigation( .IN0 (IN2),  .clk (n285_G7B1I1),  .rst_n (IN0),  .flush (n_1_net_),  .bit_valid (bit_valid),  .data_bit (n20),  .nav_ready (1'b0),  .bit_ready (bit_ready),  .generation ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .channel ({1'b0, 1'b0, 1'b0, 1'b0}),  .prn ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .bit_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .bit_code_epoch ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1' ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 826750
+b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_5, "b1i_nh_bit_sync_CONFIRM_BITS3_5 secondary( .corr_ready (sync_ready),  .nh_valid (n215),  .bit_sync_valid (bit_sync_valid),  .sync_lost (sync_lost),  .bit_valid (bit_valid),  .data_bit (data_bit),  .clk (n285_G7B2I1),  .rst_n (IN3),  .corr_valid (n_0_net_),  .locked (corr_locked),  .bit_ready (bit_ready),  .flush_BAR (n281),  .code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .code_epoch (corr_code_periods),  .window_end (corr_end_sample),  .window_start (corr_start_sample),  .prompt_q (corr_prompt_q),  .prompt_i (corr_prompt_i),  .IN0 (n20),  .IN1 (IN4),  .IN2 (IN5),  .IN3 (IN12),  .IN4 (IN13),  .c ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 827033
+b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_5, "b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_5 channels_0__channel( .IN0 (IN0),  .IN1 (IN1),  .IN2 (IN2),  .IN3 (IN3),  .IN4 (IN4),  .bit_sync_valid (bit_sync_valid[0]),  .nav_bit (nav_data[0]),  .nav_bit_valid (nav_bit_valid[0]),  .clk (clk),  .rst_n (rst_n),  .initialize (initialize),  .cancel (cancel_valid),  .corr_valid (corr_valid[0]),  .corr_locked (tracking_valid[0]),  .nav_ready (1'b0),  .corr_ready (corr_ready[0]),  .corr_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .corr_code_periods (corr_code_periods),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 841165
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_5, "b1i_unsigned_divider_5 ratio_unit( .clk (n7113),  .rst_n (n42),  .abort (n4433),  .start (n_0_net_),  .done (ratio_done),  .quotient ({SYNOPSYS_UNCONNECTED_1225, SYNOPSYS_UNCONNECTED_1226, SYNOPSYS_UNCONNECTED_1227, SYNOPSYS_UNCONNECTED_1228, SYNOPSYS_UNCONNECTED_1229, SYNOPSYS_UNCONNECTED_1230, SYNOPSYS_UNCONNECTED_1231, SYNOPSYS_UNCONNECTED_1232, SYNOPSYS_UNCONNECTED_1233, SYNOPSYS_UNCONNECTED_1234, SYNOPSYS_UNCONNECTED_1235, SYNOPSYS_UNCONNECTED_1236, SYNOPSYS_UNCONNECTED_1237, SYNOPSYS_UNCONNECTED_1238, SYNOPSYS_UNCONNECTED_1239, SYNOPSYS_UNCONNECTED_1240, SYNOPSYS_UNCONNECTED_1241, SYNOPSYS_UNCONNECTED_1242, SYNOPSYS_UNCONNECTED_1243, SYNOPSYS_UNCONNECTED_1244, SYNOPSYS_UNCONNECTED_1245, SYNOPSYS_UNCONNECTED_1246, SYNOPSYS_UNCONNECTED_1247, SYNOPSY ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 841252
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_5, "b1i_costas_angle_5 angle_unit( .clk (n7114),  .rst_n (IN102),  .abort (n4433),  .start (n571),  .done (angle_done),  .angle (angle_result),  .q_value ({IN50, prompt_q[22], prompt_q[21], IN44, IN42, IN40, IN38, IN36, IN35, IN32, IN31, IN28, IN26, IN24, IN23, IN21, IN18, IN16, IN14, IN12, IN10, IN8, IN6, IN4}),  .i_value ({IN98, IN96, IN94, IN92, IN90, IN88, IN86, IN84, IN82, IN80, IN78, IN76, IN74, IN72, IN70, IN68, IN66, IN64, IN62, IN60, IN58, IN56, IN54, IN52}),  .IN0 (IN46),  .IN1 (IN48),  .IN2 (IN104),  .IN3 (IN108),  .IN4 (IN109),  .IN5 (IN110),  .IN6 (IN116),  .IN7 (n7),  .clk_cts_0 (CTS_clk_CTO_delay61),  .cts_0 (CTS_clk_CTO_delay731),  .cts_0_1 (CTS_clk_CTO_delay781));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 857551
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_5, "HA1D0BWP40P140 DP_OP_320J19_131_5674_U58( .CO (DP_OP_320J19_131_5674_n56),  .B (DP_OP_320J19_131_5674_n119),  .A (DP_OP_320J19_131_5674_n57));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 857553
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_5, "HA1D0BWP40P140 DP_OP_320J19_131_5674_U57( .CO (DP_OP_320J19_131_5674_n55),  .B (DP_OP_320J19_131_5674_n118),  .A (DP_OP_320J19_131_5674_n56));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 857555
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_5, "HA1D0BWP40P140 DP_OP_320J19_131_5674_U56( .CO (DP_OP_320J19_131_5674_n54),  .B (DP_OP_320J19_131_5674_n117),  .A (DP_OP_320J19_131_5674_n55));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 857562
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_5, "HA1D0BWP40P140 DP_OP_321J19_134_6459_U64( .CO (DP_OP_321J19_134_6459_n62),  .B (DP_OP_321J19_134_6459_n126),  .A (DP_OP_321J19_134_6459_n63));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 857564
+b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_5, "HA1D0BWP40P140 DP_OP_321J19_134_6459_U55( .CO (DP_OP_321J19_134_6459_n53),  .B (DP_OP_321J19_134_6459_n117),  .A (DP_OP_321J19_134_6459_n54));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 870551
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_5, "b1i_epoch_fifo_WIDTH438_DEPTH4_5 result_fifo( .pop_ready (corr_ready),  .overflow (fifo_overflow),  .pop_valid (corr_valid),  .pop_data ({SYNOPSYS_UNCONNECTED_1257, SYNOPSYS_UNCONNECTED_1258, corr_prn[3], corr_prn[2], corr_prn[1], SYNOPSYS_UNCONNECTED_1259, corr_generation[15], corr_generation[14], corr_generation[13], corr_generation[12], corr_generation[11], corr_generation[10], corr_generation[9], corr_generation[8], corr_generation[7], corr_generation[6], corr_generation[5], corr_generation[4], corr_generation[3], corr_generation[2], corr_generation[1], corr_generation[0], SYNOPSYS_UNCONNECTED_1260, SYNOPSYS_UNCONNECTED_1261, SYNOPSYS_UNCONNECTED_1262, SYNOPSYS_UNCONNECTED_1263, SYNOPSYS_UNCONNECTED_1264, SYNOPSYS_UNCONNECTED_1265, SYNOPSYS_UNCONNEC ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 870818
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_5, "b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_5 loops( .overrun (loop_overrun),  .IN0 (n9094),  .IN1 (n10221),  .IN2 (n10221),  .clk (n11568),  .rst_n (n53),  .initialize (n10221),  .epoch_valid (n_4_net_),  .locked (locked),  .phase_locked (phase_locked),  .code_word ({SYNOPSYS_UNCONNECTED_1436, SYNOPSYS_UNCONNECTED_1437, code_word[29], code_word[28], code_word[27], code_word[26], code_word[25], code_word[24], code_word[23], code_word[22], code_word[21], code_word[20], code_word[19], code_word[18], code_word[17], code_word[16], code_word[15], code_word[14], code_word[13], code_word[12], code_word[11], code_word[10], code_word[9], code_word[8], code_word[7], code_word[6], code_word[5], code_word[4], code_word[3], code_word[2], code_word[1], code_word[0]}),  . ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 870984
+b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_5, "b1i_prn_gen_5 local_code( .chip_index (prn_index),  .clk (n11568_G8B1I1),  .rst_n (IN87),  .start (n_0_net_),  .valid (prn_valid),  .chip (prn_bit),  .prn ({1'b0, 1'b0, init_prn[3], init_prn[2], init_prn[1], 1'b0}),  .IN0 (IN65),  .IN1 (IN67),  .IN2 (IN68),  .IN3 (IN94));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 901703
+b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_5, "b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_5 channels_0__channel( .corr_valid (corr_valid[0]),  .IN0 (IN0),  .IN1 (IN1),  .IN2 (IN2),  .IN3 (IN3),  .corr_ready (corr_ready[0]),  .init_ready (init_ready),  .tracking_valid (tracking_valid[0]),  .phase_locked (phase_locked[0]),  .corr_code_periods (corr_code_periods),  .clk (clk),  .rst_n (rst_n),  .init_valid (init_valid),  .sample_valid (1'b0),  .cancel_valid (cancel_valid),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_generation (corr_generation),  .corr_prn ({SYNOPSYS_UNCONNECTED_1440, SYNOPSYS_UNCONNECTED_1441, corr_prn[3], corr_prn[2], corr_prn[1], SYNOPSYS_UNCONNECTED_ ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 912615
+b1i_stream_acquisition_08_10_16_2048000_n1024000_05, "b1i_unsigned_divider_WIDTH40_5 frequency_divider( .clk (CTS_clk_CTO_delay121),  .rst_n (IN5),  .abort (1'b0),  .start (frequency_divide_start),  .done (frequency_divide_done),  .quotient ({frequency_quotient[39], frequency_quotient[38], frequency_quotient[37], frequency_quotient[36], frequency_quotient[35], frequency_quotient[34], frequency_quotient[33], frequency_quotient[32], frequency_quotient[31], frequency_quotient[30], frequency_quotient[29], frequency_quotient[28], frequency_quotient[27], frequency_quotient[26], frequency_quotient[25], frequency_quotient[24], frequency_quotient[23], frequency_quotient[22], frequency_quotient[21], frequency_quotient[20], frequency_quotient[19], frequency_quotient[18], frequency_quotient[17], frequency_quotient[16] ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 912667
+b1i_stream_acquisition_08_10_16_2048000_n1024000_05, "b1i_costas_angle_11 frequency_estimator( .clk (CTS_clk_CTO_delay121),  .rst_n (n17),  .abort (1'b0),  .start (n_1_net_),  .done (angle_done),  .angle (measured_angle),  .q_value ({sum_q[23], sum_q[22], sum_q[21], sum_q[20], sum_q[19], sum_q[18], sum_q[17], sum_q[16], sum_q[15], sum_q[14], sum_q[13], sum_q[12], sum_q[11], sum_q[10], sum_q[9], sum_q[8], sum_q[7], sum_q[6], sum_q[5], sum_q[4], sum_q[3], sum_q[2], sum_q[1], q2_0_}),  .i_value ({sum_i[23], sum_i[22], sum_i[21], sum_i[20], sum_i[19], sum_i[18], sum_i[17], sum_i[16], sum_i[15], sum_i[14], sum_i[13], sum_i[12], sum_i[11], sum_i[10], sum_i[9], sum_i[8], sum_i[7], sum_i[6], sum_i[5], sum_i[4], sum_i[3], sum_i[2], sum_i[1], i2_0_}),  .IN0 (IN15),  .clk_cts_1 (CTS_clk_CTO_delay741));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 912683
+b1i_stream_acquisition_08_10_16_2048000_n1024000_05, "b1i_prn_gen_11 generator( .chip_index (code_index),  .clk (CTS_clk_CTO_delay491),  .rst_n (rst_n),  .start (n13358),  .valid (code_valid),  .chip (code_bit),  .prn ({1'b0, 1'b0, prn[3], prn[2], prn[1], 1'b0}),  .IN0 (IN1),  .IN1 (IN2),  .IN2 (IN3),  .IN3 (IN9),  .IN4 (IN14));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 946544
+b1i_receiver_channel_1_10_16_08_06_0b_6_2048000_n1024000_05, "b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_5 navigation( .cancel_valid (n433),  .IN0 (rst_n),  .IN1 (n43),  .IN2 (IN4),  .IN3 (n37),  .IN4 (n36),  .clk (clk),  .rst_n (n48),  .initialize (n1268),  .nav_data (nav_data),  .nav_bit_valid (nav_valid),  .nav_ready (1'b0),  .bit_sync_valid (bit_sync_ok),  .corr_code_phase ({1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0}),  .corr_code_periods (corr_code_periods),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_generation (corr_generation),  .tracking_valid (n_11_net__ ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 946582
+b1i_receiver_channel_1_10_16_08_06_0b_6_2048000_n1024000_05, "b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_5 tracking( .cancel_valid (n433),  .init_ready (init_ready),  .IN0 (acq_doppler[18]),  .IN1 (acq_doppler[18]),  .IN2 (n889),  .corr_code_periods (corr_code_periods),  .clk (n1_G5B1I1),  .rst_n (n48),  .init_valid (n434),  .sample_valid (1'b0),  .corr_prompt_q (corr_prompt_q),  .corr_prompt_i (corr_prompt_i),  .corr_end_sample (corr_end_sample),  .corr_start_sample (corr_start_sample),  .corr_generation (corr_generation),  .corr_prn ({SYNOPSYS_UNCONNECTED_1452, SYNOPSYS_UNCONNECTED_1453, corr_prn[3], corr_prn[2], corr_prn[1], SYNOPSYS_UNCONNECTED_1454}),  .corr_valid (corr_valid_0_),  .corr_ready (corr_ready_0_),  .phase_locked (phase_locked_0_),  .min_prompt_energy ({1'b0, 1'b0, 1'b0, 1'b0 ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 946745
+b1i_receiver_channel_1_10_16_08_06_0b_6_2048000_n1024000_05, "b1i_stream_acquisition_08_10_16_2048000_n1024000_05 capture( .handoff_phase (acq_handoff_phase),  .clk (n1_G5B1I1),  .rst_n (IN2),  .start (n_0_net_),  .abort (1'b0),  .busy (acq_busy),  .done (acq_result_valid),  .success (acq_success),  .result_doppler ({acq_doppler[31], acq_doppler[30], acq_doppler[29], acq_doppler[28], acq_doppler[27], acq_doppler[26], acq_doppler[25], acq_doppler[24], acq_doppler[23], acq_doppler[22], acq_doppler[21], acq_doppler[20], acq_doppler[19], acq_doppler[18], acq_doppler[17], acq_doppler[16], acq_doppler[15], acq_doppler[14], acq_doppler[13], SYNOPSYS_UNCONNECTED_1458, SYNOPSYS_UNCONNECTED_1459, SYNOPSYS_UNCONNECTED_1460, SYNOPSYS_UNCONNECTED_1461, SYNOPSYS_UNCONNECTED_1462, SYNOPSYS_UNCONNECTED_1463, SYNOPSYS_UNCONNECTED_ ... "
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 947626
+b1i_receiver_channel_1_10_16_08_06_0b_6_2048000_n1024000_05, "FA1D1BWP40P140 U1872( .CO (n1726),  .CI (n1630),  .A (intadd_4_B_0_),  .B (intadd_10_A_0_));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951031
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_3__pad_capture( .PAD (capture_ok[3]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (capture_core[3]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951033
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_3__pad_bit( .PAD (bit_sync_ok[3]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (bit_core[3]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951035
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_3__pad_data( .PAD (nav_data[3]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (data_core[3]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951037
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_3__pad_valid( .PAD (nav_valid[3]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (valid_core[3]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951039
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_4__pad_capture( .PAD (capture_ok[4]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (capture_core[4]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951041
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_4__pad_bit( .PAD (bit_sync_ok[4]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (bit_core[4]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951043
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_4__pad_data( .PAD (nav_data[4]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (data_core[4]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951045
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_4__pad_valid( .PAD (nav_valid[4]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (valid_core[4]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951047
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_5__pad_capture( .PAD (capture_ok[5]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (capture_core[5]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951049
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_5__pad_bit( .PAD (bit_sync_ok[5]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (bit_core[5]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951051
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_5__pad_data( .PAD (nav_data[5]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (data_core[5]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951053
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_5__pad_valid( .PAD (nav_valid[5]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (valid_core[5]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951065
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_0__pad_capture( .PAD (capture_ok[0]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (capture_core[0]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951067
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_0__pad_bit( .PAD (bit_sync_ok[0]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (bit_core[0]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951069
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_0__pad_data( .PAD (nav_data[0]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (data_core[0]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951071
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_0__pad_valid( .PAD (nav_valid[0]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (valid_core[0]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951073
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_1__pad_capture( .PAD (capture_ok[1]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (capture_core[1]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951075
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_1__pad_bit( .PAD (bit_sync_ok[1]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (bit_core[1]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951077
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_1__pad_data( .PAD (nav_data[1]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (data_core[1]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951079
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_1__pad_valid( .PAD (nav_valid[1]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (valid_core[1]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951081
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_2__pad_capture( .PAD (capture_ok[2]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (capture_core[2]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951083
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_2__pad_bit( .PAD (bit_sync_ok[2]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (bit_core[2]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951085
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_2__pad_data( .PAD (nav_data[2]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (data_core[2]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v, 951087
+bds_bb_6ch_pad_top, "PDDW04DGZ_H_G output_pads_2__pad_valid( .PAD (nav_valid[2]),  .REN (n_Logic1_),  .OEN (n_Logic0_),  .I (valid_core[2]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/runs/startup_gls_ss_hold_env_406452_qADRmD/tb_postroute_startup.sv, 12
+tb_postroute_startup, "b1i_sig6_2bit_source #(.MATCH_CURRENT(1)) source( .clk_16m368 (clk),  .rst_n (source_rst_n),  .enable (1'b1),  .if_sample (source_if),  .if_valid (source_valid));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+   ***   $sdf_annotate() version 1.2R
+   ***    SDF file: "design.sdf"
+   ***    Annotation scope: tb_postroute_startup.dut
+   ***    SDF Annotator log file: "sdf.log"
+   ***    MTM selection: "MAXIMUM"
+   ***    No SCALE FACTORS argument specified
+   ***    No SCALE TYPE argument specified
+   ***    SCALE FACTORS defaulted to "1.0:1.0:1.0":
+   ***    SCALE TYPE defaulted to: "FROM_MTM"
+   ***    Turnoff delay: "FROM_FILE"
+   ***    Approximation (mipd) policy: "MAXIMUM"
+
+   ***    SDF annotation begin: Sat Nov 28 09:45:50 2026
+
+
+SDF Info: +pulse_r/100, +pulse_e/100 in effect
+
+          Total errors: 0
+          Total warnings: 0
+   ***    SDF annotation completed: Sat Nov 28 09:46:08 2026
+
+
+
+Warning-[DRTZ] Detect delay value roundoff to 0
+  Delay from design or SDF file roundoff to 0 based on timescale
+  Please use switch -diag timescale to dump detailed information.
+
+Starting Overlap Optimizations ...
+Done Overlap Optimizations
+Notice: Ports coerced to inout, use -notice for details
+Starting vcs inline pass...
+
+Note-[VCS_PARAL] Parallel code-gen enabled
+  VCS is running with parallel code generation(-j)...
+
+213 modules and 3 UDPs read.
+recompiling module b1i_stream_acquisition_08_10_3426_2048000_n1024000_05
+recompiling module b1i_stream_acquisition_08_10_698_2048000_n1024000_05
+recompiling module b1i_receiver_channel_1_10_2062_08_09_0b_6_2048000_n1024000_05
+recompiling module b1i_d1_frame_sync_0
+recompiling module b1i_d1_frame_sync_4
+recompiling module b1i_unsigned_divider_0
+recompiling module b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_0
+recompiling module b1i_costas_angle_6
+recompiling module b1i_costas_angle_1
+recompiling module b1i_nco_word_13
+recompiling module b1i_nh_bit_sync_CONFIRM_BITS3_2
+recompiling module b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_2
+recompiling module b1i_nco_word_8
+recompiling module b1i_epoch_fifo_WIDTH438_DEPTH4_3
+recompiling module b1i_nco_word_3
+recompiling module b1i_unsigned_divider_WIDTH40_3
+recompiling module b1i_unsigned_divider_4
+recompiling module b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_4
+recompiling module b1i_costas_angle_10
+recompiling module b1i_costas_angle_5
+recompiling module b1i_nco_word_17
+recompiling module b1i_prn_gen_2
+recompiling module b1i_prn_gen_0
+recompiling module b1i_prn_gen_7
+recompiling module b1i_tracking_carrier_lut_9
+recompiling module b1i_tracking_carrier_lut_24
+recompiling module b1i_receiver_6ch_top_10_16_682_08_06_0b_2048000_n1024000_05
+recompiling module b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_4
+recompiling module EDFCNQD1BWP40P140
+recompiling module b1i_bch15_3
+recompiling module b1i_bch15_7
+recompiling module b1i_bch15_11
+recompiling module OAI33D1BWP40P140
+recompiling module b1i_d1_word_3
+recompiling module DFCNQD1BWP40P140
+recompiling module b1i_carrier_lut_3
+recompiling module b1i_carrier_lut_5
+recompiling module OAI32D2BWP40P140
+recompiling module DFQD1BWP40P140
+recompiling module OAI22D2BWP40P140
+recompiling module XOR3UD1BWP40P140
+recompiling module AOI211OPTREPBD2BWP40P140
+recompiling module HA1D0BWP40P140
+recompiling module AOI21OPTREPBD1BWP40P140
+recompiling module AO21D1BWP40P140
+recompiling module OA21D1BWP40P140
+recompiling module ND4D2BWP40P140
+recompiling module INR2D2BWP40P140
+recompiling module AN3D1BWP40P140
+recompiling module CKAN2D1BWP40P140
+recompiling module b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_1
+recompiling module b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_3
+recompiling module b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_5
+recompiling module TIEHBWP40P140
+recompiling module b1i_stream_acquisition_08_10_2744_2048000_n1024000_05
+recompiling module b1i_stream_acquisition_08_10_1380_2048000_n1024000_05
+recompiling module b1i_receiver_channel_1_10_1380_08_08_0b_6_2048000_n1024000_05
+recompiling module b1i_d1_frame_sync_1
+recompiling module b1i_d1_frame_sync_5
+recompiling module b1i_costas_angle_0
+recompiling module b1i_nco_word_12
+recompiling module b1i_nh_bit_sync_CONFIRM_BITS3_1
+recompiling module b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_1
+recompiling module b1i_nco_word_7
+recompiling module b1i_epoch_fifo_WIDTH438_DEPTH4_2
+recompiling module b1i_nco_word_2
+recompiling module b1i_unsigned_divider_WIDTH40_2
+recompiling module b1i_unsigned_divider_3
+recompiling module b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_3
+recompiling module b1i_costas_angle_9
+recompiling module b1i_costas_angle_4
+recompiling module b1i_nco_word_16
+recompiling module b1i_nh_bit_sync_CONFIRM_BITS3_5
+recompiling module b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_5
+recompiling module b1i_nco_word_11
+recompiling module b1i_prn_gen_4
+recompiling module b1i_prn_gen_6
+recompiling module b1i_prn_gen_3
+recompiling module b1i_tracking_carrier_lut_19
+recompiling module b1i_tracking_carrier_lut_29
+recompiling module b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_1
+recompiling module b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_2
+recompiling module b1i_bch15_0
+recompiling module b1i_bch15_4
+recompiling module b1i_bch15_8
+recompiling module AOI222D0BWP40P140
+recompiling module b1i_d1_word_0
+recompiling module b1i_d1_word_4
+recompiling module DFSNQD1BWP40P140
+recompiling module bds_bb_6ch_pad_top
+recompiling module b1i_carrier_lut_0
+recompiling module AOI221D1BWP40P140
+recompiling module AOI22D1P5BWP40P140
+recompiling module AO22D0BWP40P140
+recompiling module PDDW04DGZ_H_G
+recompiling module MAOI222D1BWP40P140
+recompiling module IAO21D1BWP40P140
+recompiling module MUX2NUD1BWP40P140
+recompiling module IND4D1BWP40P140
+recompiling module XOR2UD1BWP40P140
+recompiling module NR4D1BWP40P140
+recompiling module ND3OPTPAD6BWP40P140
+recompiling module ND2OPTPAD1BWP40P140
+recompiling module OR2D1BWP40P140
+recompiling module b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_1
+recompiling module b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_3
+recompiling module b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_5
+recompiling module TIELBWP40P140
+recompiling module b1i_stream_acquisition_08_10_16_2048000_n1024000_05
+recompiling module b1i_receiver_channel_1_10_3426_08_0b_0b_6_2048000_n1024000_05
+recompiling module b1i_receiver_channel_1_10_698_08_07_0b_6_2048000_n1024000_05
+recompiling module b1i_d1_frame_sync_2
+recompiling module b1i_nh_bit_sync_CONFIRM_BITS3_0
+recompiling module b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_0
+recompiling module b1i_nco_word_6
+recompiling module b1i_epoch_fifo_WIDTH438_DEPTH4_1
+recompiling module b1i_nco_word_1
+recompiling module b1i_unsigned_divider_WIDTH40_1
+recompiling module b1i_unsigned_divider_2
+recompiling module b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_2
+recompiling module b1i_costas_angle_8
+recompiling module b1i_costas_angle_3
+recompiling module b1i_nco_word_15
+recompiling module b1i_nh_bit_sync_CONFIRM_BITS3_4
+recompiling module b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_4
+recompiling module b1i_nco_word_10
+recompiling module b1i_epoch_fifo_WIDTH438_DEPTH4_5
+recompiling module b1i_nco_word_5
+recompiling module b1i_unsigned_divider_WIDTH40_5
+recompiling module b1i_prn_gen_8
+recompiling module b1i_prn_gen_5
+recompiling module b1i_prn_gen_11
+recompiling module b1i_tracking_carrier_lut_4
+recompiling module tb_postroute_startup
+recompiling module b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_5
+recompiling module b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_3
+recompiling module b1i_bch15_1
+recompiling module b1i_bch15_5
+recompiling module b1i_bch15_9
+recompiling module OAI222D1BWP40P140
+recompiling module b1i_d1_word_1
+recompiling module b1i_d1_word_5
+recompiling module XNR4D1BWP40P140
+recompiling module b1i_carrier_lut_2
+recompiling module b1i_carrier_lut_1
+recompiling module OAI221D0BWP40P140
+recompiling module MAOI22D2BWP40P140
+recompiling module OA22D1BWP40P140
+recompiling module AOI31D2BWP40P140
+recompiling module OAI211D2BWP40P140
+recompiling module OA211D1BWP40P140
+recompiling module OAI21OPTREPBD1BWP40P140
+recompiling module INR4D1BWP40P140
+recompiling module IND3D4BWP40P140
+recompiling module AN4D0BWP40P140
+recompiling module NR3OPTPAD2BWP40P140
+recompiling module NR2OPTPAD1BWP40P140
+recompiling module b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_0
+recompiling module b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_2
+recompiling module b1i_sync_nav_bank_CHANNELS1_CONFIRM_BITS3_4
+recompiling module DEL100MD1BWP40P140
+recompiling module b1i_stream_acquisition_08_10_2062_2048000_n1024000_05
+recompiling module b1i_receiver_channel_1_10_2744_08_0a_0b_6_2048000_n1024000_05
+recompiling module b1i_receiver_channel_1_10_16_08_06_0b_6_2048000_n1024000_05
+recompiling module b1i_d1_frame_sync_3
+recompiling module b1i_epoch_fifo_WIDTH438_DEPTH4_0
+recompiling module b1i_nco_word_0
+recompiling module b1i_unsigned_divider_WIDTH40_0
+recompiling module b1i_unsigned_divider_1
+recompiling module b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_1
+recompiling module b1i_costas_angle_7
+recompiling module b1i_costas_angle_2
+recompiling module b1i_nco_word_14
+recompiling module b1i_nh_bit_sync_CONFIRM_BITS3_3
+recompiling module b1i_tracking_loops_LOSS_CONFIRM_EPOCHS8_3
+recompiling module b1i_nco_word_9
+recompiling module b1i_epoch_fifo_WIDTH438_DEPTH4_4
+recompiling module b1i_nco_word_4
+recompiling module b1i_unsigned_divider_WIDTH40_4
+recompiling module b1i_unsigned_divider_5
+recompiling module b1i_tracking_channel_CHANNEL_ID0_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_5
+recompiling module b1i_costas_angle_11
+recompiling module b1i_prn_gen_10
+recompiling module b1i_prn_gen_9
+recompiling module b1i_prn_gen_1
+recompiling module b1i_tracking_carrier_lut_14
+recompiling module b1i_sig6_2bit_source
+recompiling module b1i_sync_nav_channel_CHANNEL_ID0_CONFIRM_BITS3_0
+recompiling module b1i_bch15_2
+recompiling module b1i_bch15_6
+recompiling module b1i_bch15_10
+recompiling module AOI33D0BWP40P140
+recompiling module b1i_d1_word_2
+recompiling package bdi_b1i_prn_pkg
+recompiling module XOR4D0BWP40P140
+recompiling module b1i_carrier_lut_4
+recompiling module AOI32D2BWP40P140
+recompiling module FA1D1BWP40P140
+recompiling module MOAI22D1BWP40P140
+recompiling module XNR3UD1BWP40P140
+recompiling module OAI31D2BWP40P140
+recompiling module AO211D1BWP40P140
+recompiling module IOA21D2BWP40P140
+recompiling module XNR2UD1BWP40P140
+recompiling module MUX2D0BWP40P140
+recompiling module INR3D2BWP40P140
+recompiling module IND2D2BWP40P140
+recompiling module OR4D1BWP40P140
+recompiling module OR3D1BWP40P140
+recompiling module b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_0
+recompiling module b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_2
+recompiling module b1i_tracking_bank_CHANNELS1_RESULT_DEPTH4_MIX_IF0_SAMPLE_STRIDE1_4
+recompiling module INVD9BWP40P140
+All of 213 modules done
+rm -f _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+if [ -x ../simv ]; then chmod -x ../simv; fi
+g++  -o ../simv    -Wl,-rpath-link=./ -Wl,-rpath='$ORIGIN'/simv.daidir/ -Wl,-rpath=./simv.daidir/ \
+-Wl,-rpath='$ORIGIN'/simv.daidir//scsim.db.dir  -rdynamic  -Wl,-rpath=/cad/synopsys/vcs-mx/O-2018.09-SP2-5/linux64/lib \
+-L/cad/synopsys/vcs-mx/O-2018.09-SP2-5/linux64/lib  /usr/lib64/libnuma.so.1   objs/amcQw_d.o \
+_195863_archive_1.so _196034_archive_1.so _196035_archive_1.so _196036_archive_1.so \
+objs/udps/df3ii.o objs/udps/JvR1L.o objs/udps/m6zeg.o  SIM_l.o      rmapats_mop.o \
+rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o          -lzerosoft_rt_stubs \
+-lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile -luclinative /cad/synopsys/vcs-mx/O-2018.09-SP2-5/linux64/lib/vcs_tls.o \
+-Wl,-whole-archive -lvcsucli -Wl,-no-whole-archive        _vcs_pli_stub_.o   /cad/synopsys/vcs-mx/O-2018.09-SP2-5/linux64/lib/vcs_save_restore_new.o \
+/cad/synopsys/verdi/S-2021.09-SP2/share/PLI/VCS/LINUX64/pli.a -ldl  -lc -lm -lpthread \
+-ldl 
+../simv up to date
+CPU time: 63.665 seconds to compile + 14.487 seconds to elab + 1.619 seconds to link

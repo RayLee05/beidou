@@ -1,0 +1,14 @@
+﻿# Stage 5: Global + Detail Routing (yj-style: fanout fix, then medium/low route_opt, hold settle)
+  CPU time: 46 sec, ELAPSE: 56 sec, memory: 4983480 kbytes
+  CPU time: 51 sec, ELAPSE: 61 sec, memory: 5243760 kbytes
+puts "INFO: route_opt -effort $ROUTE_EFFORT"
+INFO: route_opt -effort low
+route_opt -effort $ROUTE_EFFORT
+Information: Running detail route with timing driven mode save after iteration 1 (route_opt default). (ROPT-020)
+ROPT:    route_opt strategy for the design:
+Information: Running global route with timing driven mode true (route_opt default). (ROPT-020)
+Information: Running track_assign with timing driven mode true (route_opt default). (ROPT-020)
+Information: Running detail route with timing driven mode true (route_opt default). (ROPT-020)
+Information: Running global route with timing driven mode true (route_opt default). (ROPT-020)
+Information: Running track_assign with timing driven mode true (route_opt default). (ROPT-020)
+Information: Running detail route with timing driven mode true (route_opt default). (ROPT-020)

@@ -1,0 +1,68 @@
+generated_at: 2026-10-04T17:05:05+08:00
+python: 3.14.4
+platform: Windows-11-10.0.26300-SP0
+machine: AMD64
+git_revision: 9e2f2c5
+git_dirty: True
+
+--- 环境与工具链 [PASS] 0.22s ---
+== 环境 ==
+  generated_at    : 2026-10-04T17:05:05+08:00
+  python          : 3.14.4
+  platform        : Windows-11-10.0.26300-SP0
+  machine         : AMD64
+  git_revision    : 9e2f2c5
+  git_dirty       : True
+  workspace       : E:\code\eda
+== Python 模块 ==
+  numpy           : OK
+  matplotlib      : OK
+  pypdf           : OK
+  fitz            : OK
+  scipy           : MISSING
+  pytest          : OK
+== 外部工具 ==
+  git             : C:\Program Files\Git\cmd\git.EXE
+  python          : C:\Python314\python.EXE
+  node            : C:\Program Files\nodejs\node.EXE
+  iverilog        : MISSING
+  verilator       : MISSING
+  yosys           : MISSING
+  vcs             : MISSING
+  xrun            : MISSING
+  vlog            : C:\modeltech64_2020.4\win64\vlog.EXE
+  dc_shell        : MISSING
+  genus           : MISSING
+  innovus         : MISSING
+== 结论 ==
+  RTL 仿真器/综合器缺失不阻塞 P0/P1（架构与定点设计）阶段；
+  进入 P2（单通道 RTL）前必须在 docs/status.md 记录所选工具与版本。
+
+--- 参数一致性 [PASS] 0.16s ---
+params.py 版本 : b1i_ref.params
+svh 常量数     : 52
+sha256(svh)    : fb4e7f261d53441f28f6f5d00277735ce41091c1487d2cda4dbda95f1ad92d3f
+sha256(config) : 7f59ed51c7384c9aeff12b909d27d4111aac445fbf3dc0d392ec0f98a9e1036f
+[PASS] params 一致性: 67 checks passed, 0 failed
+
+--- 定点与周期预算 [PASS] 0.21s ---
+已生成 E:\code\eda\reports\fixed_point_budget.md
+已生成 E:\code\eda\reports\fixed_point_budget.json
+[PASS] 定点预算自洽性: 6 checks passed, 0 failed
+关键结论：
+  NCO 频率分辨率      : 0.003810972 Hz
+  CORR_ACC_W 需求/实配 : 26 / 26 bit
+  BIT_ACC_W  需求/实配 : 30 / 32 bit
+  1 样本对应距离      : 18.316 m
+  SAMPLE_INDEX 回绕   : 262.400 s
+  MAC 率              : 392.8 MMAC/s
+
+--- SKIP 架构图 ---
+--- 参考模型自检 [PASS] 1.29s ---
+已生成 E:\code\eda\reports\ref_model_results.md
+已生成 E:\code\eda\reports\ref_model_results.json
+捕获: doppler=1200 Hz  cp=123.000 chip
+跟踪末帧: cp_err=-0.0151 chip  fd_err=+1.35 Hz
+[PASS] 参考模型: 13 checks passed, 0 failed
+
+--- SKIP RTL 单元/系统测试 ---

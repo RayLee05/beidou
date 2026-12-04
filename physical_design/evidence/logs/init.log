@@ -1,0 +1,595 @@
+/cad/synopsys/icc/O-2018.06-SP5/linux64/syn/bin/galaxy_icc_exec: /app/synopsys/vc_static/U-2023.03/linux64/vcst/lib/etc/lib/libstdc++/LINUX64/libjpeg.so.62: no version information available (required by /lib64/libmng.so.1)
+/cad/synopsys/icc/O-2018.06-SP5/linux64/syn/bin/galaxy_icc_exec: /app/synopsys/vc_static/U-2023.03/linux64/vcst/lib/etc/lib/libstdc++/LINUX64/libjpeg.so.62: no version information available (required by /lib64/libtiff.so.3)
+
+                                IC Compiler (TM)
+                              IC Compiler-PC (TM)
+                              IC Compiler-XP (TM)
+                              IC Compiler-DP (TM)
+                              IC Compiler-AG (TM)
+
+               Version O-2018.06-SP5 for linux64 - Jan 17, 2019 
+
+                    Copyright (c) 1988 - 2019 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+Initializing...
+# Stage 1: Data Preparation & Initialization (init checkpoint)
+source /temp2/proj/zyf/beidou/physical_design/scripts/00_common.tcl
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ssg0p81v125c.db'
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ffg0p99vm40c.db'
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.db'
+Loading db file '/temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ffg0p99v1p98vm40c.db'
+file mkdir $ROOT/reports/init
+file mkdir $ROOT/results
+if {[file exists $MW_LIB]} {
+    file delete -force $MW_LIB
+}
+puts "INFO: Creating Milkyway library $MW_LIB"
+INFO: Creating Milkyway library /temp2/proj/zyf/beidou/physical_design/checkpoints/bds_6ch.mw
+create_mw_lib -technology $TECH -mw_reference_library [list $STD_MW $IO_MW] -open $MW_LIB
+Start to load technology file /temp2/proj/zyf/beidou/physical_design/references/tech/tsmcn28_9lm4X2Y2RUTRDL_9T_P140.tf.
+Warning: Layer 'AP' is missing the attribute 'minArea'. (line 1078) (TFCHK-012)
+Warning: DesignRule is missing the attribute 'cornerMinSpacing'. (line 3701) (TFCHK-012)
+Warning: DesignRule is missing the attribute 'cornerMinSpacing'. (line 3718) (TFCHK-012)
+Warning: Layer 'M1' has a pitch 0.14 that does not match the recommended wire-to-via pitch 0.18. (TFCHK-049)
+Warning: Layer 'M2' has a pitch 0.1 that does not match the recommended wire-to-via pitch 0.18 or 0.15. (TFCHK-049)
+Warning: Layer 'M3' has a pitch 0.1 that does not match the recommended wire-to-via pitch 0.18. (TFCHK-049)
+Warning: Layer 'M4' has a pitch 0.1 that does not match the recommended wire-to-via pitch 0.18 or 0.15. (TFCHK-049)
+Warning: Layer 'M5' has a pitch 0.1 that does not match the recommended wire-to-via pitch 0.18. (TFCHK-049)
+Warning: Layer 'M7' has a pitch 0.2 that does not match the recommended wire-to-via pitch 0.4 or 0.46. (TFCHK-049)
+Warning: Layer 'M9' has a pitch 1 that does not match the recommended wire-to-via pitch 2.75. (TFCHK-049)
+Warning: Layer 'AP' has a pitch 4.5 that does not match the recommended wire-to-via pitch 5. (TFCHK-049)
+Warning: Layer 'M3' has a pitch 0.1 that does not match the doubled pitch 0.28 or tripled pitch 0.42. (TFCHK-050)
+Warning: Layer 'M4' has a pitch 0.1 that does not match the doubled pitch 0.2 or tripled pitch 0.3. (TFCHK-050)
+Warning: Layer 'M5' has a pitch 0.1 that does not match the doubled pitch 0.2 or tripled pitch 0.3. (TFCHK-050)
+Warning: Layer 'M8' has a pitch 1 that does not match the doubled pitch 0.4 or tripled pitch 0.6. (TFCHK-050)
+Warning: Layer 'M9' has a pitch 1 that does not match the doubled pitch 0.4 or tripled pitch 0.6. (TFCHK-050)
+Warning: Layer 'AP' has a pitch 4.5 that does not match the doubled pitch 2 or tripled pitch 3. (TFCHK-050)
+Warning: CapModel sections are missing. Capacitance models should be loaded with a TLU+ file later. (TFCHK-084)
+Technology file /temp2/proj/zyf/beidou/physical_design/references/tech/tsmcn28_9lm4X2Y2RUTRDL_9T_P140.tf has been loaded successfully.
+Warning: Reference Library Inconsistent With Main Library
+Reference Library: /temp2/proj/zyf/beidou/physical_design/references/tcbn28hpcplusbwp40p140 (MWLIBP-300)
+Warning: Inconsistent Number Of Metal Layers:
+	10 (Main Library) <==> 11 (Reference Library). (MWLIBP-301)
+Warning: Inconsistent Data for Layer 85
+	Main Library (bds_6ch.mw)   |	Reference Library (tcbn28hpcplusbwp40p140)
+	Mask Name      via9         |	via10	 (MWLIBP-319)
+Warning: Inconsistent Data for Layer 74
+	Main Library (bds_6ch.mw)   |	Reference Library (tcbn28hpcplusbwp40p140)
+	Mask Name      metal10      |	metal11	 (MWLIBP-319)
+Warning: Inconsistent Data for Contact Code 67
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA4 (50, 50)     |	VIA3 (130, 50)
+	Lower Layer     M4 (25, 10)       |	M3 (20, 20)
+	Upper Layer     M5 (0, 30)        |	M4 (20, 20)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 68
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA4 (50, 50)     |	VIA3 (130, 50)
+	Lower Layer     M4 (30, 0)        |	M3 (10, 30)
+	Upper Layer     M5 (10, 25)       |	M4 (10, 30)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 48
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA2 (130, 50)    |	VIA7 (50, 50)
+	Lower Layer     M2 (40, 0)        |	M7 (0, 30)
+	Upper Layer     M3 (20, 20)       |	M8 (30, 0)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 49
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA2 (130, 50)    |	VIA7 (50, 50)
+	Lower Layer     M2 (40, 0)        |	M7 (20, 20)
+	Upper Layer     M3 (40, 0)        |	M8 (20, 20)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 50
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA2 (50, 50)     |	VIA7 (130, 50)
+	Lower Layer     M2 (25, 25)       |	M7 (10, 30)
+	Upper Layer     M3 (25, 25)       |	M8 (40, 0)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 51
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA2 (50, 50)     |	VIA7 (50, 130)
+	Lower Layer     M2 (25, 10)       |	M7 (0, 40)
+	Upper Layer     M3 (0, 30)        |	M8 (30, 10)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 52
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA2 (50, 50)     |	VIA7 (130, 50)
+	Lower Layer     M2 (30, 0)        |	M7 (40, 0)
+	Upper Layer     M3 (10, 25)       |	M8 (40, 0)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 53
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA3 (130, 50)    |	VIA7 (50, 50)
+	Lower Layer     M3 (20, 20)       |	M7 (30, 0)
+	Upper Layer     M4 (20, 20)       |	M8 (30, 0)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 54
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA3 (130, 50)    |	VIA8 (360, 360)
+	Lower Layer     M3 (10, 30)       |	M8 (80, 20)
+	Upper Layer     M4 (10, 30)       |	M9 (20, 80)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 55
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA3 (130, 50)    |	VIA8 (360, 360)
+	Lower Layer     M3 (20, 20)       |	M8 (80, 20)
+	Upper Layer     M4 (40, 0)        |	M9 (80, 20)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 56
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA3 (130, 50)    |	VIA9 (360, 360)
+	Lower Layer     M3 (40, 0)        |	M9 (20, 80)
+	Upper Layer     M4 (20, 20)       |	M10 (80, 20)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 57
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA3 (130, 50)    |	VIA9 (360, 360)
+	Lower Layer     M3 (40, 0)        |	M9 (80, 20)
+	Upper Layer     M4 (40, 0)        |	M10 (80, 20)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 58
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA3 (50, 50)     |	RV (3000, 3000)
+	Lower Layer     M3 (25, 25)       |	M10 (500, 500)
+	Upper Layer     M4 (25, 25)       |	AP (500, 500)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 59
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA3 (50, 50)     |	VIA2 (130, 50)
+	Lower Layer     M3 (10, 25)       |	M2 (20, 20)
+	Upper Layer     M4 (30, 0)        |	M3 (20, 20)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 60
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA3 (50, 50)     |	VIA2 (130, 50)
+	Lower Layer     M3 (0, 30)        |	M2 (10, 30)
+	Upper Layer     M4 (25, 10)       |	M3 (10, 30)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 61
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA4 (130, 50)    |	VIA2 (130, 50)
+	Lower Layer     M4 (20, 20)       |	M2 (20, 20)
+	Upper Layer     M5 (20, 20)       |	M3 (40, 0)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 62
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA4 (130, 50)    |	VIA2 (130, 50)
+	Lower Layer     M4 (10, 30)       |	M2 (40, 0)
+	Upper Layer     M5 (10, 30)       |	M3 (20, 20)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 63
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA4 (130, 50)    |	VIA2 (130, 50)
+	Lower Layer     M4 (20, 20)       |	M2 (40, 0)
+	Upper Layer     M5 (40, 0)        |	M3 (40, 0)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 64
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA4 (130, 50)    |	VIA2 (50, 50)
+	Lower Layer     M4 (40, 0)        |	M2 (25, 25)
+	Upper Layer     M5 (20, 20)       |	M3 (25, 25)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 65
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA4 (130, 50)    |	VIA2 (50, 50)
+	Lower Layer     M4 (40, 0)        |	M2 (25, 10)
+	Upper Layer     M5 (40, 0)        |	M3 (0, 30)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 66
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA4 (50, 50)     |	VIA2 (50, 50)
+	Lower Layer     M4 (25, 25)       |	M2 (30, 0)
+	Upper Layer     M5 (25, 25)       |	M3 (10, 25)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 215
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA5 (100, 100)   |	VIA5 (50, 50)
+	Lower Layer     M5 (15, 65)       |	M5 (0, 50)
+	Upper Layer     M6 (65, 0)        |	M6 (50, 0)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 216
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA6 (100, 100)   |	VIA6 (50, 50)
+	Lower Layer     M6 (65, 0)        |	M6 (50, 0)
+	Upper Layer     M7 (0, 65)        |	M7 (0, 50)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 45
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA2 (130, 50)    |	VIA6 (50, 130)
+	Lower Layer     M2 (20, 20)       |	M6 (30, 10)
+	Upper Layer     M3 (20, 20)       |	M7 (0, 40)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 46
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA2 (130, 50)    |	VIA6 (130, 50)
+	Lower Layer     M2 (10, 30)       |	M6 (40, 0)
+	Upper Layer     M3 (10, 30)       |	M7 (40, 0)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 47
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA2 (130, 50)    |	VIA6 (50, 50)
+	Lower Layer     M2 (20, 20)       |	M6 (30, 0)
+	Upper Layer     M3 (40, 0)        |	M7 (30, 0)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 156
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA6 (100, 100)   |	VIA6 (50, 50)
+	Lower Layer     M6 (40, 40)       |	M6 (30, 30)
+	Upper Layer     M7 (40, 40)       |	M7 (30, 30)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 103
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA5 (100, 100)   |	VIA5 (50, 50)
+	Lower Layer     M5 (15, 40)       |	M5 (0, 30)
+	Upper Layer     M6 (0, 40)        |	M6 (0, 30)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 104
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA6 (100, 100)   |	VIA6 (50, 50)
+	Lower Layer     M6 (0, 40)        |	M6 (0, 30)
+	Upper Layer     M7 (0, 40)        |	M7 (0, 30)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 115
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA1 (130, 50)    |	VIA5 (50, 50)
+	Lower Layer     M1 (10, 30)       |	M5 (10, 25)
+	Upper Layer     M2 (40, 0)        |	M6 (25, 10)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 116
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA2 (130, 50)    |	VIA6 (50, 50)
+	Lower Layer     M2 (40, 0)        |	M6 (25, 10)
+	Upper Layer     M3 (10, 30)       |	M7 (10, 25)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 117
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA3 (130, 50)    |	VIA7 (50, 50)
+	Lower Layer     M3 (10, 30)       |	M7 (10, 25)
+	Upper Layer     M4 (40, 0)        |	M8 (25, 10)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 118
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA4 (130, 50)    |	VIA1 (130, 50)
+	Lower Layer     M4 (40, 0)        |	M1 (10, 30)
+	Upper Layer     M5 (10, 30)       |	M2 (40, 0)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 155
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA5 (100, 100)   |	VIA5 (50, 50)
+	Lower Layer     M5 (40, 40)       |	M5 (30, 30)
+	Upper Layer     M6 (40, 40)       |	M6 (30, 30)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 36
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA5 (100, 100)   |	VIA5 (50, 50)
+	Lower Layer     M5 (15, 40)       |	M5 (0, 30)
+	Upper Layer     M6 (40, 0)        |	M6 (30, 0)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 37
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA5 (100, 100)   |	VIA5 (50, 50)
+	Lower Layer     M5 (40, 15)       |	M5 (20, 20)
+	Upper Layer     M6 (40, 0)        |	M6 (20, 20)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 38
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA6 (100, 100)   |	VIA5 (130, 50)
+	Lower Layer     M6 (40, 0)        |	M5 (10, 30)
+	Upper Layer     M7 (0, 40)        |	M6 (40, 0)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 39
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA6 (100, 100)   |	VIA5 (50, 130)
+	Lower Layer     M6 (40, 0)        |	M5 (0, 40)
+	Upper Layer     M7 (40, 0)        |	M6 (30, 10)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 40
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA7 (460, 460)   |	VIA5 (130, 50)
+	Lower Layer     M7 (20, 80)       |	M5 (40, 0)
+	Upper Layer     M8 (80, 20)       |	M6 (40, 0)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 41
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA7 (460, 460)   |	VIA5 (50, 50)
+	Lower Layer     M7 (80, 20)       |	M5 (30, 0)
+	Upper Layer     M8 (80, 20)       |	M6 (30, 0)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 42
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA8 (460, 460)   |	VIA6 (50, 50)
+	Lower Layer     M8 (80, 20)       |	M6 (30, 0)
+	Upper Layer     M9 (20, 80)       |	M7 (0, 30)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 43
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       VIA8 (460, 460)   |	VIA6 (50, 50)
+	Lower Layer     M8 (80, 20)       |	M6 (20, 20)
+	Upper Layer     M9 (80, 20)       |	M7 (20, 20)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 44
+	Main Library (bds_6ch.mw)         |	Reference Library (tcbn28hpcplusbwp40p140)
+	Cut Layer       RV (3000, 3000)   |	VIA6 (130, 50)
+	Lower Layer     M9 (500, 500)     |	M6 (40, 0)
+	Upper Layer     AP (500, 500)     |	M7 (10, 30)	 (MWLIBP-324)
+Warning: Reference Library Inconsistent With Main Library
+Reference Library: /temp2/proj/zyf/beidou/physical_design/references/tphn28hpcpgv18 (MWLIBP-300)
+Warning: Inconsistent Data for Layer 26
+	Main Library (bds_6ch.mw)   |	Reference Library (tphn28hpcpgv18)
+	Mask Name      implant      |	(null string)	 (MWLIBP-319)
+Warning: Inconsistent Data for Layer 25
+	Main Library (bds_6ch.mw)   |	Reference Library (tphn28hpcpgv18)
+	Mask Name      implant      |	(null string)	 (MWLIBP-319)
+Warning: Inconsistent Data for Contact Code 48
+	Main Library (bds_6ch.mw)         |	Reference Library (tphn28hpcpgv18)
+	Cut Layer       VIA2 (130, 50)    |	VIA7 (50, 50)
+	Lower Layer     M2 (40, 0)        |	M7 (0, 30)
+	Upper Layer     M3 (20, 20)       |	M8 (30, 0)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 54
+	Main Library (bds_6ch.mw)         |	Reference Library (tphn28hpcpgv18)
+	Cut Layer       VIA3 (130, 50)    |	VIA8 (460, 460)
+	Lower Layer     M3 (10, 30)       |	M8 (80, 20)
+	Upper Layer     M4 (10, 30)       |	M9 (20, 80)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 56
+	Main Library (bds_6ch.mw)         |	Reference Library (tphn28hpcpgv18)
+	Cut Layer       VIA3 (130, 50)    |	VIA9 (460, 460)
+	Lower Layer     M3 (40, 0)        |	M9 (20, 80)
+	Upper Layer     M4 (20, 20)       |	M10 (80, 20)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 36
+	Main Library (bds_6ch.mw)         |	Reference Library (tphn28hpcpgv18)
+	Cut Layer       VIA5 (100, 100)   |	VIA5 (50, 50)
+	Lower Layer     M5 (15, 40)       |	M5 (0, 30)
+	Upper Layer     M6 (40, 0)        |	M6 (30, 0)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 42
+	Main Library (bds_6ch.mw)         |	Reference Library (tphn28hpcpgv18)
+	Cut Layer       VIA8 (460, 460)   |	VIA6 (50, 50)
+	Lower Layer     M8 (80, 20)       |	M6 (30, 0)
+	Upper Layer     M9 (20, 80)       |	M7 (0, 30)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 10
+	Main Library (bds_6ch.mw)         |	Reference Library (tphn28hpcpgv18)
+	Lower Layer     M1 (30, 0)        |	M1 (40, 0)
+	Upper Layer     M2 (30, 0)        |	M2 (40, 0)	 (MWLIBP-324)
+Warning: Inconsistent Data for Contact Code 21
+	Main Library (bds_6ch.mw)         |	Reference Library (tphn28hpcpgv18)
+	Lower Layer     M2 (30, 0)        |	M2 (40, 0)
+	Upper Layer     M3 (30, 0)        |	M3 (40, 0)	 (MWLIBP-324)
+{bds_6ch.mw}
+puts "INFO: Importing pre-layout cleaned synthesis netlist $ROOT/inputs/final_prelayout_clean.v"
+INFO: Importing pre-layout cleaned synthesis netlist /temp2/proj/zyf/beidou/physical_design/inputs/final_prelayout_clean.v
+if {![import_designs -format verilog -top $TOP -cel init $ROOT/inputs/final_prelayout_clean.v]} {
+    error "FATAL: import_designs failed"
+}
+Warning: Unit conflict found: Milkyway technology file resistance unit is Ohm; main library resistance unit is kOhm. (IFS-007)
+Warning: Unit conflict found: Milkyway technology file power unit is mW; main library power unit is nW. (IFS-007)
+Warning: /temp2/proj/zyf/beidou/physical_design/references/tcbn28hpcplusbwp40p140: bus naming style _<%d> is not consistent with main lib. (MWNL-111)
+
+*****  Verilog HDL translation! *****
+
+*****    Start Pass 1 *****
+Compiling source file /temp2/proj/zyf/beidou/physical_design/inputs/final_prelayout_clean.v
+
+*****  Pass 1 Complete *****
+Elapsed =    0:00:04, CPU =    0:00:03
+
+*****  Verilog HDL translation! *****
+
+*****    Start Pass 2 *****
+Compiling source file /temp2/proj/zyf/beidou/physical_design/inputs/final_prelayout_clean.v
+
+*****  Pass 2 Complete *****
+
+*****   Verilog HDL translation completed! *****
+Elapsed =    0:00:04, CPU =    0:00:04
+Hierarchy Preservation is turned ON
+The quick-attach skip-search mode has been turned on.
+  Start axu naming escaping style change ...
+  End axu naming escaping style change, status is 1
+Checking single pin net for cell 'init.CEL' now...
+Total number of cell instances: 1468129
+Total number of nets: 1525402
+Total number of ports: 111 (include 0 PG ports)
+Total number of hierarchical cell instances: 92
+
+The quick-attach skip-search mode has been turned off.
+INFO:  total find 0 pg nets connected with tie net.
+Elapsed =    0:00:14, CPU =    0:00:14
+Information: Read verilog completed successfully.
+current_design $TOP
+bds_bb_6ch_pad_top
+if {![link]} {
+    error "FATAL: Initial link of $TOP failed"
+}
+if {[sizeof_collection [get_ports *]] != 111} {
+    error "FATAL: Expected 111 functional ports on $TOP"
+}
+uniquify_fp_mw_cel
+1
+if {![link]} {
+    error "FATAL: Post-uniquify link failed"
+}
+set rem_del [sizeof_collection [get_cells -quiet -hierarchical -filter "ref_name == DEL250MD1BWP40P140"]]
+0
+puts "INFO: DEL250MD1BWP40P140 cells in init = $rem_del"
+INFO: DEL250MD1BWP40P140 cells in init = 0
+if {$rem_del != 0} {
+    error "FATAL: Expected 0 DEL250MD1BWP40P140 cells in init, found $rem_del"
+}
+puts "INFO: Reading pre-CTS SDC $ROOT/inputs/design_prects.sdc"
+INFO: Reading pre-CTS SDC /temp2/proj/zyf/beidou/physical_design/inputs/design_prects.sdc
+read_sdc $ROOT/inputs/design_prects.sdc
+Loading db file '/cad/synopsys/icc/O-2018.06-SP5/libraries/syn/gtech.db'
+Loading db file '/cad/synopsys/icc/O-2018.06-SP5/libraries/syn/standard.sldb'
+Information: linking reference library : /temp2/proj/zyf/beidou/physical_design/references/tcbn28hpcplusbwp40p140. (PSYN-878)
+Information: linking reference library : /temp2/proj/zyf/beidou/physical_design/references/tphn28hpcpgv18. (PSYN-878)
+
+  Linking design 'bds_bb_6ch_pad_top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (92 designs)              init.CEL, etc
+  tcbn28hpcplusbwp40p140ssg0p81v125c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ssg0p81v125c.db
+  tphn28hpcpgv18ssg0p81v1p62v125c (library) /temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.db
+
+# GUI Debug: Building dc from empty. -- Time: 31sec 111ms
+ Info: hierarchy_separator was changed to /
+
+Reading SDC version 2.1...
+Warning: SDC version in file (2.0) does not match the version you requested
+	from read_sdc (2.1).  Some constraints and options may not function. (SDC-2)
+Warning: SDC version in file (2.0) does not match the version you requested
+	from read_sdc (2.1).  Some constraints and options may not function. (SDC-2)
+Using operating conditions 'ssg0p81v125c' found in library 'tcbn28hpcplusbwp40p140ssg0p81v125c'.
+Using operating conditions 'ffg0p99vm40c' found in library 'tcbn28hpcplusbwp40p140ffg0p99vm40c'.
+Current design is 'bds_bb_6ch_pad_top'.
+Current design is 'bds_bb_6ch_pad_top'.
+ Info: hierarchy_separator was changed to /
+1
+remove_propagated_clock -all
+1
+bds_setup_rc
+Information: No layer mapping file is specified. Assume layer names are the same between the technology library and the ITF. (RCEX-071)
+1
+redirect -file $ROOT/reports/init/tlu_check.rpt     {check_tlu_plus_files}
+INFO: mapping file is not provided
+INFO: ITF and Milkyway TF layer names should be the same
+redirect -file $ROOT/reports/init/mw_ref_libs.rpt   {report_mw_lib -mw_reference_library}
+redirect -file $ROOT/reports/init/check_design.rpt  {check_design}
+redirect -file $ROOT/reports/init/ports.rpt         {report_port -verbose}
+bds_pg_connect
+Information: top power port VDD created
+Information: top ground port VSS created
+Information: Total 2 ports created
+Information: connected 1468130 power ports and 1468130 ground ports
+reconnected total 0 tie highs and 0 tie lows
+Information: top power port VDDPST created
+Information: top ground port VSSPST created
+Information: Total 2 ports created
+Information: connected 112 power ports and 112 ground ports
+Information: connected 111 power ports and 0 ground ports
+1
+save_mw_cel -as init
+Information: Performing CEL netlist consistency check. (MWDC-118)
+Information: CEL consistency check PASSED. (MWDC-119)
+Information: linking reference library : /temp2/proj/zyf/beidou/physical_design/references/tcbn28hpcplusbwp40p140. (PSYN-878)
+Information: linking reference library : /temp2/proj/zyf/beidou/physical_design/references/tphn28hpcpgv18. (PSYN-878)
+
+  Linking design 'bds_bb_6ch_pad_top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (92 designs)              init.CEL, etc
+  tcbn28hpcplusbwp40p140ssg0p81v125c (library)
+                              /temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ssg0p81v125c.db
+  tphn28hpcpgv18ssg0p81v1p62v125c (library)
+                              /temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.db
+
+Warning: Cell g_input_pad_30__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_29__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_28__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_27__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_26__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_25__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_24__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_23__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_22__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_21__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_20__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_19__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_18__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_17__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_16__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_15__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_14__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_13__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_12__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_11__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_10__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_9__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_8__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_7__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_6__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_5__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_4__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_3__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_2__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_1__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_0__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_23__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_22__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_21__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_20__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_19__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_18__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_17__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_16__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_15__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_14__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_13__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_12__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_11__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_10__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_9__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_8__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_7__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_6__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_5__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_4__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_3__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_2__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_1__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_output_pad_0__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_86__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_85__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_84__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_83__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_82__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_81__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_80__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_79__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_78__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_77__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_76__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_75__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_74__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_73__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_72__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_71__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_70__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_69__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_68__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_67__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_66__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_65__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_64__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_63__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_62__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_61__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_60__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_59__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_58__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_57__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_56__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_55__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_54__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_53__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_52__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_51__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_50__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_49__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_48__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_47__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_46__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_45__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_44__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_43__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_42__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_41__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_40__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_39__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_38__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_37__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_36__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_35__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_34__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_33__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_32__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Warning: Cell g_input_pad_31__u_pad is of type padFiller, CornerPad, flipChip or Tap cellbut do not have location. (PSYN-900)
+Floorplan loading succeeded.
+# GUI Debug: Building dc for netlist invalid. -- Time: 2min 54sec 459ms
+Information: Saved design named init. (UIG-5)
+1
+bds_write_stage_reports init
+puts "STAGE_COMPLETE init"
+STAGE_COMPLETE init
+exit 0
+
+Memory usage for main task 4621 Mbytes.
+Memory usage for this session 4621 Mbytes.
+CPU usage for this session 1034 seconds ( 0.29 hours ).
+Elapsed time for this session 430 seconds ( 0.12 hours ).
+
+Thank you...
+Exit IC Compiler!
+	Command being timed: "icc_shell -64bit -f /temp2/proj/zyf/beidou/physical_design/scripts/01_init.tcl"
+	User time (seconds): 1034.91
+	System time (seconds): 37.82
+	Percent of CPU this job got: 248%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:11.05
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4871232
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 19214303
+	Voluntary context switches: 414606
+	Involuntary context switches: 1214
+	Swaps: 0
+	File system inputs: 1185376
+	File system outputs: 3083096
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -13,7 +13,8 @@
 | --- | --- | --- |
 | `metadata/` | 汇总 JSON、STA 摘要 MD、GLS/GDS 校验 | **是**（小文件） |
 | `figures/` | Floorplan～Route 截图 | **是** |
-| `sta/` | `summary.json`、覆盖率表头、check/violations | **是**（不含 20MB `coverage.rpt` 全文） |
+| `sta/` | `summary.json`、覆盖率表头、check/violations、`sta/logs/input_integrity.log` | **是**（不含 20MB `coverage.rpt` 全文） |
+| `gls/logs/` | `compile.log`, `sdf.log`, `sim.log`, `input_integrity.log` | **是** |
 | `large/` | GDS、SPEF、postroute 网表、完整 STA 报告 | **否**（`.gitignore`，本机用脚本拉取） |
 
 **不单独建仓的原因：** 签核大包约 **GDS 492MB + SPEF ~900MB + 网表 ~54MB**，超过 GitHub 单文件 100MB 限制；与主工程同仓便于报告引用路径，大文件只在本机/集群保留。

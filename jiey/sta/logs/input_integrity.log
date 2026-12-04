@@ -1,0 +1,10 @@
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v: OK
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.sdc: OK
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/inputs/sta_postroute.sdc: OK
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/inputs/design.sdc: OK
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.max: OK
+/temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ssg0p81v125c.db: OK
+/temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.db: OK
+/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.min: OK
+/temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ffg0p99vm40c.db: OK
+/temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ffg0p99v1p98vm40c.db: OK

@@ -1,0 +1,224 @@
+{
+  "ss": {
+    "spef": "/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.max",
+    "rc_corner": "rcworst",
+    "native_rc_role": "max",
+    "spef_header": [
+      "*SPEF \"1481-1998\"",
+      "*DESIGN \"bds_bb_6ch_pad_top\"",
+      "*DATE \"Sat Nov 28 09:33:07 2026\"",
+      "*VENDOR \"Synopsys, Inc.\"",
+      "*PROGRAM \"icc_shell\"",
+      "*VERSION \"O-2018.06-SP5\"",
+      "*DESIGN_FLOW \"PIN_CAP NONE\"",
+      "*DIVIDER /",
+      "*DELIMITER :",
+      "*BUS_DELIMITER [ ]",
+      "*T_UNIT 1 NS",
+      "*C_UNIT 1 FF",
+      "*R_UNIT 1 OHM",
+      "*L_UNIT 1 HENRY",
+      ""
+    ],
+    "std_pvt": "ssg0p81v125c",
+    "io_pvt": "ssg0p81v1p62v125c",
+    "std_db": "/temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ssg0p81v125c.db",
+    "io_db": "/temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ssg0p81v1p62v125c.db",
+    "timing": {
+      "max": {
+        "wns_ns": 24.143711,
+        "tns_ns": 0.0,
+        "violating_endpoints": 0
+      },
+      "min": {
+        "wns_ns": 0.065245,
+        "tns_ns": 0.0,
+        "violating_endpoints": 0
+      }
+    },
+    "warnings": [
+      "CMD-041",
+      "DES-070",
+      "ENV-003",
+      "LNK-034",
+      "LNK-045",
+      "LNK-046",
+      "LNK-047",
+      "PARA-107",
+      "PT-019",
+      "PT-054",
+      "PTE-003",
+      "PTE-018",
+      "PTE-139",
+      "RC-009"
+    ],
+    "timing_pass": true,
+    "constraints_pass": true,
+    "rc_calculation_valid": true,
+    "rc_failure_codes": [],
+    "functional_nets": 600503,
+    "rc_annotated_functional_nets": 600503,
+    "missing_functional_parasitics": 0,
+    "parasitics_pass": true,
+    "coverage": {
+      "setup": {
+        "total": 67260,
+        "met": 67260,
+        "violated": 0,
+        "untested": 0
+      },
+      "hold": {
+        "total": 67260,
+        "met": 67260,
+        "violated": 0,
+        "untested": 0
+      },
+      "recovery": {
+        "total": 34782,
+        "met": 34782,
+        "violated": 0,
+        "untested": 0
+      },
+      "removal": {
+        "total": 34782,
+        "met": 34782,
+        "violated": 0,
+        "untested": 0
+      },
+      "min_pulse_width": {
+        "total": 404772,
+        "met": 262248,
+        "violated": 0,
+        "untested": 142524
+      },
+      "out_setup": {
+        "total": 24,
+        "met": 24,
+        "violated": 0,
+        "untested": 0
+      },
+      "out_hold": {
+        "total": 24,
+        "met": 24,
+        "violated": 0,
+        "untested": 0
+      }
+    },
+    "untested_by_pin_and_reason": {
+      "CDN:no_clock": 142240,
+      "SDN:no_clock": 284
+    },
+    "overall_pass": true
+  },
+  "ff": {
+    "spef": "/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.min",
+    "rc_corner": "rcbest",
+    "native_rc_role": "min",
+    "spef_header": [
+      "*SPEF \"1481-1998\"",
+      "*DESIGN \"bds_bb_6ch_pad_top\"",
+      "*DATE \"Sat Nov 28 09:33:54 2026\"",
+      "*VENDOR \"Synopsys, Inc.\"",
+      "*PROGRAM \"icc_shell\"",
+      "*VERSION \"O-2018.06-SP5\"",
+      "*DESIGN_FLOW \"PIN_CAP NONE\"",
+      "*DIVIDER /",
+      "*DELIMITER :",
+      "*BUS_DELIMITER [ ]",
+      "*T_UNIT 1 NS",
+      "*C_UNIT 1 FF",
+      "*R_UNIT 1 OHM",
+      "*L_UNIT 1 HENRY",
+      ""
+    ],
+    "std_pvt": "ffg0p99vm40c",
+    "io_pvt": "ffg0p99v1p98vm40c",
+    "std_db": "/temp2/proj/yj/beidou/syn/lib/tsmc28/logic/selected_db/tcbn28hpcplusbwp40p140ffg0p99vm40c.db",
+    "io_db": "/temp2/proj/yj/beidou/syn/lib/tsmc28/pad/timing_nldm/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tphn28hpcpgv18_170a/tphn28hpcpgv18ffg0p99v1p98vm40c.db",
+    "timing": {
+      "max": {
+        "wns_ns": 26.643341,
+        "tns_ns": 0.0,
+        "violating_endpoints": 0
+      },
+      "min": {
+        "wns_ns": 0.000322,
+        "tns_ns": 0.0,
+        "violating_endpoints": 0
+      }
+    },
+    "warnings": [
+      "CMD-041",
+      "DES-070",
+      "ENV-003",
+      "LNK-034",
+      "LNK-045",
+      "LNK-046",
+      "LNK-047",
+      "PARA-107",
+      "PT-019",
+      "PT-054",
+      "PTE-003",
+      "PTE-018",
+      "PTE-139",
+      "RC-009"
+    ],
+    "timing_pass": true,
+    "constraints_pass": true,
+    "rc_calculation_valid": true,
+    "rc_failure_codes": [],
+    "functional_nets": 600503,
+    "rc_annotated_functional_nets": 600503,
+    "missing_functional_parasitics": 0,
+    "parasitics_pass": true,
+    "coverage": {
+      "setup": {
+        "total": 67260,
+        "met": 67260,
+        "violated": 0,
+        "untested": 0
+      },
+      "hold": {
+        "total": 67260,
+        "met": 67260,
+        "violated": 0,
+        "untested": 0
+      },
+      "recovery": {
+        "total": 34782,
+        "met": 34782,
+        "violated": 0,
+        "untested": 0
+      },
+      "removal": {
+        "total": 34782,
+        "met": 34782,
+        "violated": 0,
+        "untested": 0
+      },
+      "min_pulse_width": {
+        "total": 404772,
+        "met": 262248,
+        "violated": 0,
+        "untested": 142524
+      },
+      "out_setup": {
+        "total": 24,
+        "met": 24,
+        "violated": 0,
+        "untested": 0
+      },
+      "out_hold": {
+        "total": 24,
+        "met": 24,
+        "violated": 0,
+        "untested": 0
+      }
+    },
+    "untested_by_pin_and_reason": {
+      "CDN:no_clock": 142240,
+      "SDN:no_clock": 284
+    },
+    "overall_pass": true
+  }
+}

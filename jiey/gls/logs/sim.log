@@ -1,0 +1,24 @@
+Command: /temp2/proj/yj/beidou/post/experiments/util80_20261127/runs/startup_gls_ss_hold_env_406452_qADRmD/./simv +SDF=/temp2/proj/yj/beidou/post/experiments/util80_20261127/inputs/gls_checks/ss_hold_envelope.sdf +OBS_MS=2 +MAX_MS=20 +SUMMARY=/temp2/proj/yj/beidou/post/experiments/util80_20261127/runs/startup_gls_ss_hold_env_406452_qADRmD/summary.json +PROGRESS=/temp2/proj/yj/beidou/post/experiments/util80_20261127/runs/startup_gls_ss_hold_env_406452_qADRmD/progress.json +VCD=/temp2/proj/yj/beidou/post/experiments/util80_20261127/runs/startup_gls_ss_hold_env_406452_qADRmD/keys.vcd +sdfverbose -l sim.log
+Chronologic VCS simulator copyright 1991-2018
+Contains Synopsys proprietary information.
+Compiler version O-2018.09-SP2-5_Full64; Runtime version O-2018.09-SP2-5_Full64;  Nov 28 09:46 2026
+Doing SDF annotation ...... Done
+RESET_VERIFIED time_ns=3910.316
+PROGRESS elapsed_ms=1 capture_busy=000000 capture_ok=000000 sync=000000 window_cycles=0
+PROGRESS elapsed_ms=2 capture_busy=000000 capture_ok=000000 sync=000000 window_cycles=0
+PROGRESS elapsed_ms=3 capture_busy=000000 capture_ok=000000 sync=000000 window_cycles=0
+PROGRESS elapsed_ms=4 capture_busy=000000 capture_ok=000000 sync=000000 window_cycles=0
+PROGRESS elapsed_ms=5 capture_busy=000000 capture_ok=000000 sync=000000 window_cycles=0
+PROGRESS elapsed_ms=6 capture_busy=000000 capture_ok=000000 sync=000000 window_cycles=0
+PROGRESS elapsed_ms=7 capture_busy=000000 capture_ok=000000 sync=000000 window_cycles=0
+PROGRESS elapsed_ms=8 capture_busy=000000 capture_ok=000000 sync=000000 window_cycles=0
+CAPTURE_WINDOW_START cycles=130946 time_ns=8003925.140
+PROGRESS elapsed_ms=9 capture_busy=111111 capture_ok=000000 sync=000000 window_cycles=16366
+PROGRESS elapsed_ms=10 capture_busy=111111 capture_ok=000000 sync=000000 window_cycles=32734
+PASS POSTROUTE_STARTUP_CAPTURE_ONLY observation_cycles=32736; full sync/navigation NOT verified
+$finish called from file "/temp2/proj/yj/beidou/post/experiments/util80_20261127/runs/startup_gls_ss_hold_env_406452_qADRmD/tb_postroute_startup.sv", line 119.
+$finish at simulation time          10003898324
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 10003898324 ps
+CPU Time:   2638.900 seconds;       Data structure size: 226.9Mb
+Sat Nov 28 10:30:46 2026

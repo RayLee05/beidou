@@ -14,6 +14,12 @@ sync_small() {
   scp "${REMOTE}:${SRC_FINAL}/reports/sta/summary.json" "$ROOT/sta/summary.json"
   scp "${REMOTE}:${SRC_FINAL}/reports/sta/最终静态时序报告.md" "$ROOT/sta/"
   scp "${REMOTE}:${SRC_FINAL}/reports/gls/validated_summary.json" "$ROOT/gls/" 2>/dev/null || true
+  mkdir -p "$ROOT/gls/logs"
+  for f in compile.log sdf.log sim.log input_integrity.log; do
+    scp "${REMOTE}:${SRC_FINAL}/reports/gls/${f}" "$ROOT/gls/logs/" 2>/dev/null || true
+  done
+  mkdir -p "$ROOT/sta/logs"
+  scp "${REMOTE}:${SRC_FINAL}/reports/sta/input_integrity.log" "$ROOT/sta/logs/" 2>/dev/null || true
   scp "${REMOTE}:${SRC_FINAL}/reports/gds/independent_reader.json" "$ROOT/gds/" 2>/dev/null || true
   scp "${REMOTE}:${SRC_UTIL80}/delivery/最终结果汇总.md" "$ROOT/metadata/" 2>/dev/null || true
   scp "${REMOTE}:${SRC_FINAL}/final_summary.json" "$ROOT/metadata/" 2>/dev/null || true
