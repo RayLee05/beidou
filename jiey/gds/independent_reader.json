@@ -1,0 +1,14 @@
+{
+  "reader": "Synopsys ICC O-2018.06-SP5 read_stream",
+  "native_stream_in_pass": true,
+  "readback_library": "/temp2/proj/yj/beidou/post/experiments/util80_20261127/checkpoints/gds_readback_mw_406564",
+  "top": "bds_bb_6ch_pad_top",
+  "top_cell_created": true,
+  "expected_gds_structures": 520,
+  "created_milkyway_cells": 520,
+  "missing_nonempty_structures": [],
+  "empty_vendor_auxiliaries_not_materialized": [],
+  "gds_sha256": "d41beb0be5b5cb1a43c54d2abd3c32eabc88699c37e21b205eeeeae3ef25abc5",
+  "geometry_drc_lvs_signoff_performed": false,
+  "readback_layer_policy": "Preserve numeric GDS layer/datatype after vendor-mapped stream-out; no layers are filtered out"
+}

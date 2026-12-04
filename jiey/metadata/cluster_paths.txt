@@ -1,0 +1,11 @@
+# jiey util80 sign-off — cluster canonical paths (2026-11-28)
+
+final入口=/temp2/proj/yj/beidou/post/final
+util80工程=/temp2/proj/yj/beidou/post/experiments/util80_20261127
+GDS=/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/bds_bb_6ch_pad_top.gds
+postroute.v=/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.v
+SPEF_RCworst=/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.max
+SPEF_RCbest=/temp2/proj/yj/beidou/post/experiments/util80_20261127/results/postroute.min
+route_mw=/temp2/proj/yj/beidou/post/experiments/util80_20261127/checkpoints/submission_mw_406564
+STA_summary=/temp2/proj/yj/beidou/post/final/reports/sta/summary.json
+coverage_ss=/temp2/proj/yj/beidou/post/final/reports/sta/ss/coverage.rpt

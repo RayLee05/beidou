@@ -1,0 +1,10 @@
+# 集群同步的大体积签核产物（勿提交 GitHub）
+large/
+*.gds
+*.spef
+postroute.v
+postroute.min
+postroute.max
+**/coverage.rpt
+*.mw/
+*.CEL/

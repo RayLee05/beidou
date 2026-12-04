@@ -14,6 +14,7 @@ data/input/*
 /简化BDI信号模拟源及捕获成功判断标准/
 /reports/public_run/
 deliverables/**/*.zip
+jiey/large/
 student_rease/**/output/
 student_rease/**/build/
 student_rease/**/logs/

@@ -1,0 +1,40 @@
+{
+  "test_pass": true,
+  "scope": "postroute_startup_capture_only",
+  "full_function": false,
+  "synchronization_required": false,
+  "corner": "ss",
+  "reset_verified": true,
+  "cycles": 163682,
+  "observation_cycles": 32736,
+  "end_ns": 10003898.324,
+  "elapsed_changes": [
+    30686,
+    30686,
+    30686,
+    30686,
+    30686,
+    30686
+  ],
+  "energy_changes": [
+    30687,
+    30687,
+    30687,
+    30687,
+    30687,
+    30687
+  ],
+  "sdf_errors": 0,
+  "sdf_warnings": 0,
+  "input_integrity_pass": true,
+  "timing_checks_enabled": true,
+  "compile_warning_counts": {
+    "TFIPC": 181,
+    "DRTZ": 1
+  },
+  "negative_timing_check_fallbacks": 0,
+  "sdf_check_mode": "conservative_conditional_hold_envelope",
+  "original_check_windows_covered_conservatively": true,
+  "exact_original_check_values": false,
+  "conservatively_tightened_checks": 1698
+}

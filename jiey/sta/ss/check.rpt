@@ -1,0 +1,27 @@
+Information: Using automatic max wire load selection group 'WireAreaForZero'. (ENV-003)
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Warning: The drive-resistance for the timing arc (tphn28hpcpgv18ssg0p81v1p62v125c/PDDW04DGZ_H_G) input_pads_1__pad_if/PAD-->C (max falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (tphn28hpcpgv18ssg0p81v1p62v125c/PDDW04DGZ_H_G) input_pads_0__pad_if/PAD-->C (max falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (tcbn28hpcplusbwp40p140ssg0p81v125c/CKBD4BWP40P140) core/U106/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Information: Checking 'no_input_delay'.
+Information: Checking 'no_driving_cell'.
+Warning: There are 4 ports with parasitics but with no driving cell.
+
+Ports
+------------------------------------------------------------
+IF[0]
+IF[1]
+clk
+rst_n
+
+Information: Checking 'unconstrained_endpoints'.
+Information: Checking 'unexpandable_clocks'.
+Information: Checking 'latch_fanout'.
+Information: Checking 'no_clock'.
+Information: Checking 'partial_input_delay'.
+Information: Checking 'generic'.
+Information: Checking 'loops'.
+Information: Checking 'generated_clocks'.
+Information: Checking 'pulse_clock_non_pulse_clock_merge'.
+Information: Checking 'pll_configuration'.
+0
